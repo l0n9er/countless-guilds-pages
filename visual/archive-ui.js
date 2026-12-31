@@ -159,6 +159,44 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-tech-loadout","asset-tech-before-loadout"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-loadout","asset-tech-before-small-loadout"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-reading","asset-tech-before-reading"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-reading","asset-tech-before-small-reading"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-learned","asset-tech-before-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-learned","asset-tech-before-small-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-graduate","asset-tech-before-graduate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-graduate","asset-tech-before-small-graduate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-multi","asset-tech-before-multi"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-multi","asset-tech-before-small-multi"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-full","asset-tech-before-full"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-full","asset-tech-before-small-full"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-member","asset-tech-before-member"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-tech-small-member","asset-tech-before-small-member"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-inspect","asset-manualbar-before-inspect"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-small-inspect","asset-manualbar-before-small-inspect"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-replace","asset-manualbar-before-replace"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-small-replace","asset-manualbar-before-small-replace"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-swap","asset-manualbar-before-swap"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-small-swap","asset-manualbar-before-small-swap"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-returned","asset-manualbar-before-returned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-small-returned","asset-manualbar-before-small-returned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-job","asset-manualbar-before-job"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-manualbar-small-job","asset-manualbar-before-small-job"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-locked","asset-formstudy-before-locked"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-locked","asset-formstudy-before-small-locked"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-branch","asset-formstudy-before-branch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-branch","asset-formstudy-before-small-branch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-conflict","asset-formstudy-before-conflict"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-conflict","asset-formstudy-before-small-conflict"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-ultimate","asset-formstudy-before-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-ultimate","asset-formstudy-before-small-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-unknown","asset-formstudy-before-unknown"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-unknown","asset-formstudy-before-small-unknown"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-both","asset-formstudy-before-both"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-both","asset-formstudy-before-small-both"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-art","asset-formstudy-before-art"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formstudy-small-art","asset-formstudy-before-small-art"],"labels":["看新版","看旧版"]},
  {"ids":["asset-merit-entry","asset-merit-before-entry"],"labels":["看新版","看旧版"]},
  {"ids":["asset-merit-small-entry","asset-merit-before-small-entry"],"labels":["看新版","看旧版"]},
  {"ids":["asset-merit-inspect","asset-merit-before-inspect"],"labels":["看新版","看旧版"]},
@@ -289,7 +327,13 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
+ const skillSections=[
+  ["asset-tech-","技能研习",[["loadout","战技库"],["study","选书"],["reading","研习中"],["learned","学会坠星"],["comet","拖入新招"],["graduate","学会治疗"],["multi","同时入栏"],["full","全部掌握"],["member","成员概览"]]],
+  ["asset-manualbar-","四槽操作",[["inspect","点按查看"],["empty","先点空槽"],["replace","替换预览"],["swap","两招换位"],["hold","留招"],["returned","试演返回"],["job","转职预览"]]],
+  ["asset-formstudy-","天赋与终结",[["locked","查前置"],["branch","点亮变式"],["conflict","互斥检查"],["ultimate","空增幅"],["unknown","未学预览"],["both","分别增幅"],["art","切换终结"]]]
+ ]
  const sections=[
+  ...skillSections,
   ['asset-merit-','评级与签收',[["entry","首次登记"],["inspect","预览 B"],["back","返回原位"],["ledger","图书室返回"],["4","第 4 单"],["5","第 5 单"],["7","第 7 单"],["8","达到 S"],["receipts","签收凭据"],["past","回看 D"]]],
   ['asset-attr-','六属性',[["stats","六维"],["allocated","感知加点"],["preview","推荐预览"],["suggest","应用推荐"],["hover","敏捷预览"],["short","点数不足"],["solo","独自成组"],["lock","穿戴要求"],["refund","退点预览"],["bill","撤回前"]]],
   ['asset-claim-','战利品',[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]]
@@ -314,6 +358,11 @@ function wireComparison(t,v){
   }
   for(const [k,label] of steps)add(prefix+(small?'small-':'')+k,label)
   add(prefix+(t.id.includes('-before-')?'before-':'')+(small?'':'small-')+base,small?'看标准':'看小窗大字')
+  if(skillSections.includes(section)){
+   for(const [other,label,items] of skillSections){
+    if(other!==prefix)add(other+(small?'small-':'')+items[0][0],label)
+   }
+  }
   add('asset-kit-'+(small?'small-':'')+'bag','装备与背包')
   $('.left .imageTop').before(nav)
  }
