@@ -154,6 +154,14 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-midnight-report","asset-midnight-old"],"labels":["看新版月报","看旧版月报"]},
+ {"ids":["asset-midnight-due","asset-midnight-before"],"labels":["看新版预测","看旧版预测"]},
+ {"ids":["asset-midnight-hunt","asset-midnight-next"],"labels":["看第二笔","看次月"]},
+ {"ids":["asset-midnight-minute","asset-midnight-resume"],"labels":["看付款前","看付款后"]},
+ {"ids":["asset-midnight-map","asset-midnight-home"],"labels":["看暂停处","看下一站"]},
+ {"ids":["asset-midnight-two","asset-midnight-choose"],"labels":["看付款前","看两队入口"]},
+ {"ids":["asset-midnight-selected","asset-midnight-hold"],"labels":["看第二队","看付款回执"]},
+ {"ids":["asset-midnight-wait","asset-midnight-forest"],"labels":["看月报","看现场"]},
  {ids:['asset-fades-trip','asset-fades-old'],labels:['切到新版','切到旧版'],stops:[['出门遇敌',2.40],['折返接战',7.15]]},
  ...['guard','bell','last'].map(part=>({
   ids:['asset-lionmix-'+part,'asset-lionmix-'+part+'-old'],labels:['切到新版','切到旧版']
