@@ -141,7 +141,28 @@ function movieFrameTime(timing,pos,duration){
  return start+Math.max(0,end-start)*.25
 }
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
+// 两次同档出勤的分支时长不同。帧号从零开始，分支分别按实际操作和回执定位。
+const routeChapters={
+ 'w3route/turn.mp4':{frames:[0,156,245,393,506,588],action:'引路',count:639},
+ 'w3route/lead.mp4':{frames:[0,156,245,368,549,631],action:'交锋',count:682}
+}
+function routeMarks(v,timing){
+ const marks=routeChapters[v.key]
+ return marks&&marks.count===timing?.count&&timing.step===1/15?marks:null
+}
+function routeStage(marks,frame){
+ return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
+}
 const archivePairs=[
+ {ids:['asset-route-turn','asset-route-lead'],labels:['看引路','看交锋']},
+ {ids:['asset-route-guide','asset-route-aim'],labels:['看引路','看集火']},
+ {ids:['asset-route-settled','asset-route-old'],labels:['看新取景','看旧取景']},
+ {ids:['asset-route-wall','asset-route-roof'],labels:['看塔后','看屋后']},
+ {ids:['asset-route-canopy','asset-route-open'],labels:['看树冠','看开阔处']},
+ {ids:['asset-route-clear','asset-route-zoom'],labels:['看跟队','看拉近']},
+ {ids:['asset-route-stair','asset-route-drive'],labels:['引路回执','交锋回执']},
+ {ids:['asset-route-small','asset-route-plain'],labels:['大字引路','大字交锋']},
+ {ids:['asset-route-report','asset-route-ore'],labels:['林地详情','采场详情']},
  {ids:['asset-orders-pair','asset-orders-restored'],labels:['看集火','看撤回']},
  {ids:['asset-orders-ready','asset-orders-before'],labels:['看新版布阵','看旧版布阵']},
  {ids:['asset-orders-guard','asset-orders-stay'],labels:['看锁定','看离场']},
@@ -173,7 +194,9 @@ function wireComparison(t,v){
  const next=1-pair.ids.indexOf(t.id),target=byId.get(pair.ids[next])
  if(!target||target.views[0]?.kind!==v.kind)return
  const video=$('.media .film'),timing=archiveData.timing?.[v.key],other=archiveData.timing?.[target.views[0].key]
- if(video&&(!timing||!other||timing.count!==other.count||timing.step!==other.step||timing.at||other.at))return
+ const marks=routeMarks(v,timing),alt=routeMarks(target.views[0],other)
+ if(video&&(!timing||!other||timing.step!==other.step||timing.at||other.at))return
+ if(video&&timing.count!==other.count&&!(marks&&alt))return
  const button=document.createElement('button')
  button.textContent=pair.labels[next]
  button.dataset.compare=target.id
@@ -184,7 +207,13 @@ function wireComparison(t,v){
    if(video.readyState<1)return
    video.pause()
    const frame=movieIndex(timing,video.currentTime)
-   url+='/s'+Number((movieStart(other,frame)+other.step*.5).toFixed(6))
+   // 共享开场可以同帧比较。不同长度的行动按节点切换，返程后再对齐相对帧。
+   let dest=frame
+   if(marks&&alt&&frame>=253){
+    const stage=routeStage(marks,frame)
+    dest=alt.frames[stage]+(stage>=4?frame-marks.frames[stage]:0)
+   }
+   url+='/s'+Number((movieStart(other,dest)+other.step*.5).toFixed(6))
   }
   const gray=$('.media').classList.contains('gray')
   history.replaceState(null,'',url)
@@ -202,12 +231,41 @@ function wireAssetMovie(v){
   controls.forEach(button=>button.hidden=true)
   return
  }
+ const marks=routeMarks(v,timing)
+ const stops=[]
+ if(marks){
+  const bar=$('.variants')
+  bar.hidden=false
+  bar.replaceChildren()
+  bar.setAttribute('aria-label','出勤阶段')
+  bar.setAttribute('role','group')
+  const labels=['大厅','出发','岔路',marks.action,'返程','归队']
+  marks.frames.forEach((frame,i)=>{
+   const b=document.createElement('button')
+   b.textContent=labels[i]
+   b.dataset.stage=i
+   b.onclick=()=>{
+    video.pause()
+    video.currentTime=movieFrameTime(timing,frame,video.duration)
+    update()
+   }
+   bar.append(b)
+   stops.push(b)
+  })
+ }
  const index=()=>movieIndex(timing,video.currentTime||0)
  let last=-1
  const update=()=>{
   const pos=index()
   if(video.readyState>=1&&pos===last)return
   if(video.readyState>=1)last=pos
+  if(marks){
+   const selected=routeStage(marks,pos)
+   stops.forEach((b,i)=>{
+    b.disabled=video.readyState<1
+    b.setAttribute('aria-pressed',String(i===selected))
+   })
+  }
   counter.textContent=(pos+1)+' / '+timing.count+' 帧'
   for(const button of controls){
    button.disabled=!(video.readyState>=1)||(button.dataset.time==='-1'?pos===0:pos===timing.count-1)
