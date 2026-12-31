@@ -24,10 +24,10 @@ function clean(input){
  }
  return obj
 }
-const payload=()=>({format:storeKey,edition,last,reviews})
+const payload=()=>({format:storeKey,edition,last,reviews,...(trial?{trial}:{})})
 try{
  const data=localStorage.getItem(storeKey)
- if(data){const restored=JSON.parse(data);reviews=clean(restored);if(byId.has(restored.last))last=restored.last}
+ if(data){const restored=JSON.parse(data);reviews=clean(restored);trial=cleanTrial(restored.trial);if(byId.has(restored.last))last=restored.last}
 }catch{memory=true}
 function save(){
  try{localStorage.setItem(storeKey,JSON.stringify(payload()));memory=false}catch{memory=true}
@@ -39,7 +39,7 @@ function sync(){
  $('.counter').innerHTML=`<i style="--progress:${count*100/topics.length}%"></i><span>${count} / ${topics.length}</span>`
  $('#save').innerHTML=icon('cloud',18)+statusText()
  $('.export').innerHTML=icon('download',18)+'导出审阅'
- const marker=current?.asset||location.hash.startsWith('#archive')?'#archive':(current?.person||location.hash.startsWith('#cast'))?'#cast':current?(focusMode?'#home':'#rules'):location.hash.startsWith('#rules')?'#rules':location.hash==='#records'?'#records':'#home'
+ const marker=current?.asset||location.hash==='#listen'||location.hash.startsWith('#archive')?'#archive':(current?.person||location.hash.startsWith('#cast'))?'#cast':current?(focusMode?'#home':'#rules'):location.hash.startsWith('#rules')?'#rules':location.hash==='#records'?'#records':'#home'
  for(const a of $$('nav a')){
   const on=a.getAttribute('href')===marker
   a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')
@@ -238,7 +238,7 @@ function printBook(){
  const t=byId.get(id),r=row(id)
  return `<article><h3>${t.label}　·　${t.title}</h3><p>${t.rule}</p><p class="guide">${t.test}</p>${hasReview(r)?`<blockquote>${gradesUI[r.vote]}　${escapeHtml(referenceText(t,r))}<br>${escapeHtml(r.note)}</blockquote>`:''}</article>`
  }).join('')}</section>`)).join('')}`
- paper.insertAdjacentHTML('beforeend',peoplePrint()+archivePrint())
+ paper.insertAdjacentHTML('beforeend',peoplePrint()+archivePrint()+earPrint())
  document.body.append(paper)
  window.addEventListener('afterprint',()=>paper.remove(),{once:true})
  window.print()
@@ -257,11 +257,12 @@ function render(){
   const t=byId.get(page)
   detail(t,raw===undefined?(focusMode&&!reviews[t.id]?volumes[t.v].start:row(t.id).ref):val(+raw,t.views.length))
  }else if(page==='archive')library(raw,extra)
+ else if(page==='listen')audition()
  else if(page==='cast')castIndex(raw)
  else if(page==='rules')directoryPage(Math.max(0,volumes.findIndex(v=>v.key===raw)))
  else if(page==='records'){searchStatus=-2;records()}
  else home()
- document.title=(current?current.label:page==='archive'?'资产档案':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
+ document.title=(current?current.label:page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
  sync()
 }
 
@@ -272,7 +273,7 @@ function modal(title,inside,cls=''){
  box.scrollTop=0
 }
 function exportBox(){
- modal('导出审阅',`<p>重点审阅 ${done(leads)} / 4 项，规范 ${reviewed()} / 32 项。人物档案　${castSummary()}。　${archiveTotal()}。批注和选择保存在当前浏览器，导出备份可在其他设备继续。</p>
+ modal('导出审阅',`<p>重点审阅 ${done(leads)} / 4 项，规范 ${reviewed()} / 32 项。人物档案　${castSummary()}。　${archiveTotal()}。${trial?'盲听 '+trial.answers.length+' / '+trial.order.length+'。':''}批注和选择保存在当前浏览器，导出备份可在其他设备继续。</p>
  <div class="out"><button data-act="md"><b>审阅意见　.md</b><small>仅导出有记录的项目，含批注与样本链接</small></button>
  <button data-act="backup"><b>进度备份　.json</b><small>导入本页后继续审阅</small></button>
  <button data-act="print"><b>打印本机记录</b><small>规范、人物和资产的审阅记录</small></button>
@@ -298,7 +299,7 @@ function report(){
   if(r.note)md+=r.note.split('\n').map(line=>'> '+line.replace(/[<>]/g,x=>x==='<'?'＜':'＞')).join('\n')+'\n\n'
   if(!r.note)md+='\n'
  }
- return md
+ return md+earReport()
 }
 function download(json){
  const a=document.createElement('a')
@@ -311,11 +312,13 @@ $('#file').onchange=async e=>{
  if(!file)return
  try{
   if(file.size>32000000)throw Error()
-  pending=clean(JSON.parse((await file.text()).replace(/^\uFEFF/,'')))
+  const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+  pending=clean(data)
+  incomingTrial=cleanTrial(data.trial)
   const entries=Object.keys(pending)
-  if(!entries.length)throw Error()
+  if(!entries.length&&!incomingTrial)throw Error()
   const overlaps=entries.filter(k=>reviews[k]).length
-  modal('合并审阅记录',`<p>备份中有 ${entries.length} 项。与本机重合 ${overlaps} 项，其他已有意见会保留。</p><div class="out"><button data-act="merge">保留本机重合项</button><button data-act="replace">使用备份中的重合项</button></div>`)
+  modal('合并审阅记录',`<p>备份中有 ${entries.length} 项。${incomingTrial?'含盲听 '+incomingTrial.answers.length+' / 18。'+(trial?'本机也有一轮盲听。':''):''}与本机重合 ${overlaps} 项，其他已有意见会保留。</p><div class="out"><button data-act="merge">保留本机重合项</button><button data-act="replace">使用备份中的重合项</button></div>`)
  }catch{notify('请选用本页导出的有效进度备份')}
 }
 function pauseVisual(){
@@ -366,11 +369,14 @@ document.addEventListener('click',e=>{
   case 'export':exportBox();break
   case 'md':case 'backup':download(act==='backup');break
   case 'import':$('#file').click();break
-  case 'merge':case 'replace':reviews=act==='merge'?{...pending,...reviews}:{...reviews,...pending};pending=null;box.close();searchStatus=-2;save();render();notify('已合并审阅记录');break
+  case 'merge':case 'replace':
+   if(incomingTrial&&(!trial||act==='replace'))trial=incomingTrial
+   incomingTrial=null
+   reviews=act==='merge'?{...pending,...reviews}:{...reviews,...pending};pending=null;box.close();searchStatus=-2;save();render();notify('已合并审阅记录');break
   case 'print':if(box.open)box.close();$('.hardcopy')?.remove();printBook();break
  }
 })
 box.addEventListener('click',e=>{if(e.target===box)box.close();else if(box.className==='light'&&e.target.tagName==='IMG')box.classList.toggle('max')})
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);el.focus({preventScroll:true})})
-window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{reviews=clean(JSON.parse(e.newValue));if(document.activeElement!==$('#note'))render()}catch{}})
+window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{const restored=JSON.parse(e.newValue);reviews=clean(restored);trial=cleanTrial(restored.trial);if(document.activeElement!==$('#note'))render()}catch{}})
 render()

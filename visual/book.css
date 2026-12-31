@@ -482,3 +482,35 @@ body:has(.landing) footer{max-width:1220px}
 .groupGrid h3{font-size:1.05rem;margin:0 0 .25rem}
 @media(max-width:1100px){.groupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.groupGrid{grid-template-columns:1fr}.pagebar{flex-wrap:wrap}.pagebar span{font-size:.8rem}.pagebar button{font-size:.82rem;padding:.3rem}.groupGrid .sample{max-width:110px}}
+
+/* 武器盲听 */
+.ear{max-width:780px;margin:2rem auto 4rem}
+.earStage,.earResults{background:linear-gradient(145deg,#152f38,#101f28);border:1px solid var(--edge);border-radius:8px;padding:clamp(15px,3vw,34px)}
+.earStage{display:flex;align-items:center;flex-direction:column;gap:14px;text-align:center}
+.earStage p,.earResults p{color:var(--soft);margin:0}
+.earStage>svg,.earHead b{color:var(--gold)}
+.earHead{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.earHead h2{font-size:clamp(1.1rem,3vw,1.6rem)}
+.ear progress{width:100%;height:6px;appearance:none;background:#06171a;border:none;accent-color:var(--mint)}
+.ear progress::-webkit-progress-bar{background:#06171a}
+.ear progress::-webkit-progress-value{background:var(--mint)}
+.ear progress::-moz-progress-bar{background:var(--mint)}
+.earPlay{width:106px;height:106px;margin-top:10px;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 0 5px #d2b07521,inset 0 0 0 6px #0d2829;background:#1b5958;color:#ffe3a9}
+.earPlay:hover,.ear .ghost:not(:disabled):hover{background:#28625f}
+.ear button:disabled{opacity:.5;cursor:default}
+#earStatus{color:var(--gold)}
+.earStage label{align-self:flex-start;color:var(--soft)}
+#earMemo{box-sizing:border-box;margin-top:-8px;width:100%;height:auto;min-height:66px;padding:10px;background:#0a1a21;border:1px solid var(--edge);border-radius:5px;color:var(--white);font-size:1rem;resize:vertical}
+.earAnswers{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:9px}
+.ear button:not(.earPlay){min-height:44px;padding:8px 13px}
+.earResults ul{padding:0;list-style:none}
+.earResults li,.earScores{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.earResults li p{width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.earResults a:hover{text-decoration:underline}
+.earResults small{color:var(--soft);margin-right:1em}
+.earYes{color:var(--mint)}
+.earNo{color:var(--warn)}
+.earScores{color:var(--gold);margin-top:12px}
+@media(max-width:560px){.ear{margin:1rem auto}.earAnswers{grid-template-columns:1fr 1fr}.earPlay{width:82px;height:82px}.earStage{gap:10px}.earResults li{font-size:.95rem}.earResults li span{margin-left:auto}}
+.ear .sectionHead h1{display:flex;align-items:center;gap:.65rem}
+.ear .sectionHead small{margin-left:auto}
