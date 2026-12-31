@@ -159,6 +159,15 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-resume-start","asset-resume-old-start"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-resume-slots","asset-resume-old-slots"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-resume-named","asset-resume-compact"],"labels":["看命名档","看默认入口"]},
+ {"ids":["asset-resume-arrive","asset-resume-old-arrive"],"labels":["看到站队伍","看旧版"]},
+ {"ids":["asset-resume-cart","asset-resume-old-cart"],"labels":["看矿车焦点","看旧焦点"]},
+ {"ids":["asset-resume-hunt","asset-resume-general"],"labels":["看雾松口","看原入口"]},
+ {"ids":["asset-resume-bill","asset-resume-old-bill"],"labels":["看零点入口","看旧版"]},
+ {"ids":["asset-resume-preview","asset-resume-backup"],"labels":["看两份进度","看读回结果"]},
+ {"ids":["asset-resume-denied","asset-resume-retry"],"labels":["看写入受阻","看重试结果"]},
  {"ids":["asset-duet-first","asset-duet-old"],"labels":["看两处操作","看旧版"]},
  {"ids":["asset-duet-map","asset-duet-arrive"],"labels":["看全境","看采场队"]},
  {"ids":["asset-duet-cart","asset-duet-stuck"],"labels":["看修正后","看修正前"]},
