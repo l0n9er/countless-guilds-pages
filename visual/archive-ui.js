@@ -159,6 +159,22 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-ordersplay-ready","asset-ordersplay-before-ready"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-ready","asset-ordersplay-before-small-ready"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-pair","asset-ordersplay-before-pair"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-pair","asset-ordersplay-before-small-pair"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-split","asset-ordersplay-before-split"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-split","asset-ordersplay-before-small-split"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-replay","asset-ordersplay-before-replay"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-replay","asset-ordersplay-before-small-replay"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-open","asset-lionplay-before-lion-open"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-open","asset-lionplay-before-small-lion-open"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-lock","asset-lionplay-before-lion-lock"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-lock","asset-lionplay-before-small-lion-lock"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-all","asset-lionplay-before-lion-all"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-all","asset-lionplay-before-small-lion-all"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-result","asset-lionplay-before-lion-result"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-result","asset-lionplay-before-small-lion-result"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roadplay-board","asset-roadplay-before-board"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roadplay-small-board","asset-roadplay-before-small-board"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roadplay-carry","asset-roadplay-before-carry"],"labels":["看新版","看旧版"]},
@@ -428,7 +444,7 @@ function wireComparison(t,v){
   ['asset-attr-','六属性',[["stats","六维"],["allocated","感知加点"],["preview","推荐预览"],["suggest","应用推荐"],["hover","敏捷预览"],["short","点数不足"],["solo","独自成组"],["lock","穿戴要求"],["refund","退点预览"],["bill","撤回前"]]],
   ['asset-claim-','战利品',[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]]
  ]
- const journeys=[["asset-roadplay-","双队与商路",[["board","驿路总览"],["follow","伊芙同行"],["dispatch","伙伴派遣"],["carry","带物资"],["one","首队出发"],["second","伊芙出发"],["both","两队并行"],["take","接管罗恩队"],["minute","封路前"],["hold","封路时"],["caravan","五会商路"],["blocked","受阻商队"],["close","跟随"],["preview","预览改道"],["order","承接协运"],["restore","返回小队"],["back","交还行军"],["site","到达林口"]]]]
+ const journeys=[["asset-ordersplay-","雾松口指挥",[["ready","进入现场"],["pair","两人集火"],["split","临时改令"],["release","撤回一人"],["help","指挥帮助"],["solo","只派米娅"],["contact","推进到交锋"],["back","带回战果"],["receipt","两队归账"],["flow","驱兽凭据"],["replay","旧战回看"],["seek","拖到交手"],["report","查看战况"]]],["asset-lionplay-","负钟狮远征",[["lion-open","出战整备"],["lion-pause","自动开场"],["lion-lock","芙蕾守位"],["lion-immune","钟扣护体"],["lion-group","五人集火"],["lion-release","交还一人"],["lion-part","交还乙组"],["lion-all","交还余下三人"],["lion-result","结算与成长"],["lion-rewards","核对分账"],["lion-review","回看"],["lion-windup","起手"],["lion-strike","出手"],["lion-impact","收势"]]],["asset-roadplay-","双队与商路",[["board","驿路总览"],["follow","伊芙同行"],["dispatch","伙伴派遣"],["carry","带物资"],["one","首队出发"],["second","伊芙出发"],["both","两队并行"],["take","接管罗恩队"],["minute","封路前"],["hold","封路时"],["caravan","五会商路"],["blocked","受阻商队"],["close","跟随"],["preview","预览改道"],["order","承接协运"],["restore","返回小队"],["back","交还行军"],["site","到达林口"]]]]
  const section=journeys.concat(sections).find(([prefix])=>t.id.startsWith(prefix))
  if(section){
   const [prefix,title,steps]=section
@@ -466,6 +482,12 @@ function wireComparison(t,v){
   jump.textContent='双队与商路'
   jump.href=linkTo(byId.get('asset-roadplay-'+(globalThis.innerWidth<700?'small-':'')+'board'),0)
   nav.append(jump)
+  for(const [key,label,start] of [['ordersplay','雾松口指挥','ready'],['lionplay','负钟狮远征','lion-open']]){
+   const point=document.createElement('a')
+   point.textContent=label
+   point.href=linkTo(byId.get('asset-'+key+'-'+(globalThis.innerWidth<700?'small-':'')+start),0)
+   nav.append(point)
+  }
   $('.left .imageTop').before(nav)
  }
  if(t.id.startsWith('asset-kit-')||t.id==='asset-refit-nico'){
