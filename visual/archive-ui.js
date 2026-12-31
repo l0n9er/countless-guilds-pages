@@ -159,6 +159,16 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-kit-orders","asset-kit-before-orders"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-small-orders","asset-kit-before-small-orders"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-bag","asset-kit-before-bag"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-gear","asset-kit-before-gear"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-small-bag","asset-kit-before-small-bag"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-small-gear","asset-kit-before-small-gear"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-kit-hint","asset-kit-worn"],"labels":["看悬停","看换装后"]},
+ {"ids":["asset-kit-small-hint","asset-kit-small-worn"],"labels":["看悬停","看换装后"]},
+ {"ids":["asset-kit-arts","asset-kit-small-arts"],"labels":["看标准","看大字"]},
+ {"ids":["asset-kit-smith","asset-kit-small-smith"],"labels":["看标准","看大字"]},
  {"ids":["asset-folio-first","asset-folio-old-first"],"labels":["看新版","看旧版"]},
  {"ids":["asset-folio-hover","asset-folio-home"],"labels":["看井口集合的备份","看交班前"]},
  {"ids":["asset-folio-found","asset-folio-old-found"],"labels":["看新版结果","看旧版结果"]},
@@ -253,7 +263,24 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
- if(t.id==="asset-refit-nico")return refitNico()
+ if(t.id.startsWith('asset-kit-')||t.id==='asset-refit-nico'){
+  if(t.id==='asset-kit-nico')refitNico()
+  const nav=document.createElement('div')
+  nav.setAttribute('role','navigation')
+  nav.className='folioSteps'
+  nav.setAttribute('aria-label','装备与背包分项审阅')
+  const steps=[['nico','新版交互稿'],['bag','实机总览'],['gear','主武器'],['hint','悬停'],['worn','换装后'],['small-bag','小窗'],['small-gear','小窗武器'],['small-hint','小窗对照'],['arts','战技'],['smith','工艺'],['orders','小组方针'],['small-orders','小窗方针'],['pendant','普通伙伴']]
+  for(const [key,label] of steps){
+   const entry=byId.get('asset-kit-'+key)
+   if(!entry)continue
+   const link=document.createElement('a')
+   link.href=linkTo(entry,0)
+   link.textContent=label
+   if(t.id===entry.id)link.setAttribute('aria-current','page')
+   nav.append(link)
+  }
+  $('.left .imageTop').before(nav)
+ }
  if(t.origin)return wireOrigin(t,v)
  const pair=archivePairs.find(p=>p.ids.includes(t.id))
  if(!pair)return
@@ -433,125 +460,157 @@ function archivePrint(){
  }).join('')
 }
 
-// 手册中的独立交互稿。道具与画稿来自公开图集，试换只保留到离开本条目。
+// 手册中的独立交互稿
+// 交互稿只处理实物归属。每件实物在身上、包内二者中只出现一次。
 function refitNico(){
- const arms=['猎弓','远弦弓','短弓']
- const wear=[['主武器','猎弓','猎弓'],['头饰','蓝羽发簪','pin'],['护甲','海蓝鳞甲','scale'],['披风','绯叶短披风','mantle'],
-  ['下装','行旅长裤','breeches'],['靴子','踏蓝靴','indigo'],['指环','翠枝戒','band'],['饰品','铰盘扣','capstan']]
- const ranges=[4,5,3]
+ const parts=['主武器','头饰','护甲','披风','下装','靴子','指环','饰品']
+ const items={
+  '猎弓':[0,'猎弓','射程　标准'],'远弦弓':[0,'远弦弓','射程　远'],'短弓':[0,'短弓','射程　近　·　疾行'],
+  pin:[1,'蓝羽发簪','力量 +1'],cap:[1,'林地毡帽','感知 +2'],
+  scale:[2,'海蓝鳞甲','体质 +2'],aster:[2,'夜巡星衣','敏捷 +2'],hide:[2,'山林皮衣','体质 +1'],
+  mantle:[3,'绯叶短披风','魅力 +1'],fleece:[3,'雪线斗篷','体质 +2'],
+  breeches:[4,'行旅长裤','敏捷 +1'],greaves:[4,'银甲护腿','体质 +2'],
+  indigo:[5,'踏蓝靴','体质 +2'],spur:[5,'流星战靴','敏捷 +2'],
+  band:[6,'翠枝戒','智力 +1'],seal:[6,'狮心指环','力量 +2'],
+  capstan:[7,'铰盘扣','力量 +2'],glass:[7,'测星镜','力量 +2'],spool:[7,'双生线轴','敏捷 +2']
+ }
+ const worn=['猎弓','pin','scale','mantle','breeches','indigo','band','capstan']
+ const bag=['aster','远弦弓','glass','seal','greaves','spur','fleece','spool','短弓','cap','hide',...Array(9).fill(null)]
  const wrap=document.createElement('div')
  wrap.className='refit'
- wrap.innerHTML=`
- <section class="fitStage" aria-label="妮可换弓交互稿">
+ wrap.innerHTML=`<section class="fitStage" aria-label="装备与背包交互稿">
   <div class="fitHero">
-   <div class="fitName"><strong>妮可</strong><span>猎弓手　/　突破</span></div>
+   <div class="fitName"><strong>妮可</strong><span>猎弓手</span><button aria-label="关闭装备" data-close="0">×</button></div>
    <div class="fitBust"><img src="../g2/nico.png" alt="蓝羽发簪的妮可" draggable="false"></div>
-   <div class="fitSlots">${wear.map(([place,name,key],i)=>`<button data-slot="${i}" aria-label="${place} · ${name}" title="${place} · ${name}">${relic(key)}</button>`).join('')}</div>
-   <div class="fitWorn"><span>主武器</span><b>猎弓</b></div>
+   <div class="fitSlots">${parts.map((_,i)=>`<button data-slot="${i}"></button>`).join('')}</div>
+   <div class="fitWorn"></div>
   </div>
   <div class="fitBag">
-   <div class="fitTitle"><strong>随身背包</strong><span>主武器</span></div>
-   <div class="fitBows">${arms.map((key,i)=>`<button data-arm="${i}" draggable="true">${relic(key)}<b>${key}</b><small></small></button>`).join('')}</div>
-   <div class="fitChanges" aria-live="polite" aria-atomic="true"></div>
-   <button class="fitLink" aria-expanded="false"></button>
-   <div class="fitRules" hidden>
-    <div>个人战术　·　第一顺位</div>
-    <button data-rule="0">${relic('pull')}<span>精英在场</span>→  横牵 <b></b></button>
-    <button data-rule="1">${relic('interrupt')}<span>敌人蓄力</span>→  打断 <b></b></button>
-   </div>
-   <div class="fitActions"><button class="fitBack">↶　撤销</button><button class="fitUse"></button></div>
+   <div class="fitTitle"><strong>随身背包</strong><span></span><button aria-label="关闭背包" data-close="1">×</button></div>
+   <div class="fitCells">${bag.map((_,i)=>`<button data-cell="${i}"></button>`).join('')}</div>
+   <div class="fitReceipt" role="status"></div>
   </div>
+  <div class="fitTip" hidden></div>
  </section>
- <div class="fitCaption"><span>交互提案　·　仅试换主武器与第一条战术</span><button>批注 ↓</button></div>`
+ <div class="fitCaption"><span>交互提案　·　装备与背包</span><button data-open="0" hidden>打开装备</button><button data-open="1" hidden>打开背包</button><button class="fitNote">批注 ↓</button></div>`
  $('.reader').before(wrap)
- $('.left .imageTop small').textContent='标注底图　·　换弓前'
+ $('.left .imageTop small').textContent='标注底图　·　装备与背包'
  const get=q=>wrap.querySelector(q),all=q=>Array.from(wrap.querySelectorAll(q))
- const slots=all('[data-slot]'),bows=all('[data-arm]'),rules=all('[data-rule]')
- const link=get('.fitLink'),back=get('.fitBack'),use=get('.fitUse'),tray=get('.fitRules')
- let arm=0,rule=0,preview=1,inspected=0,dragged=null
- const history=[]
- function inspect(i){
-  const [part,name]=wear[i]
-  get('.fitWorn span').textContent=part
-  get('.fitWorn b').textContent=i?name:arms[arm]
-  slots.forEach((s,j)=>s.classList.toggle('selected',i===j))
+ const slots=all('[data-slot]'),cells=all('[data-cell]'),tip=get('.fitTip'),stage=get('.fitStage')
+ const panes=[get('.fitHero'),get('.fitBag')]
+ const groups=[slots,cells],inventory=[worn,bag]
+ let dragged=null,picked=null
+ function clear(){
+  tip.hidden=true;picked=null;dragged=null
+  for(const el of [...cells,...slots])el.classList.remove('destination','carrying')
  }
- function changes(){
-  const id=preview
-  const blocked=id===1&&rule===0
-  const value=(v,b)=>v===b?'<b>'+b+'</b>':`<span>${v}</span><i>→</i><b>${b}</b>`
-  const speed=i=>i===2?'轻快':'常速'
-  const span=i=>['标准','远','近'][i]
-  const change=(a,b)=>b===a?'':b>a?'plus':'minus'
-  const bar='<span class="fitScale" aria-hidden="true">'+[1,2,3,4,5].map(k=>`<i class="${k<=ranges[id]?k<=ranges[arm]?'hit':'gain':k<=ranges[arm]?'loss':''}"></i>`).join('')+'</span>'
-  get('.fitChanges').innerHTML=`
-   <div class="${change(ranges[arm],ranges[id])}">普攻射程 ${bar} ${value(span(arm),span(id))}</div>
-   <div class="${change(arm===2,id===2)}">移动速度 ${value(speed(arm),speed(id))}</div>
-   <div class="${change(arm!==1,id!==1)}">横牵 ${value(arm===1?'停用':'可用',id===1?'停用':'可用')}</div>`
-  bows.forEach((b,i)=>{
-   b.classList.toggle('preview',i===id)
-   b.classList.toggle('equipped',i===arm)
-   b.setAttribute('aria-pressed',i===preview)
-   b.querySelector('small').textContent=i===arm?'✓ 已装备':i===id?'预览':''
-  })
-  link.classList.toggle('blocked',blocked)
-  link.innerHTML=relic(rule?'interrupt':'pull')+`<span>${rule?'敌人蓄力 → 打断':'精英在场 → 横牵'}</span><b>${blocked?(arm===id?'已暂停':'将暂停'):'生效'}</b><i aria-hidden="true">${tray.hidden?'›':'⌄'}</i>`
-  rules.forEach((b,i)=>{
-   b.setAttribute('aria-pressed',i===rule)
-   b.querySelector('b').textContent=i===rule?'✓':i===0&&id===1?'暂停':''
-  })
-  use.textContent=id===arm?'已装备 · '+arms[id]:'换上'+arms[id]
-  use.disabled=id===arm
-  back.disabled=history.length===0
- }
- function restore(a,r){
-  arm=a;rule=r;preview=arm;inspected=0
-  slots[0].innerHTML=relic(arms[arm])
-  slots[0].title='主武器 · '+arms[arm]
-  slots[0].setAttribute('aria-label',slots[0].title)
-  inspect(0);changes()
- }
- function apply(a,r){
-  if(a===arm&&r===rule)return
-  history.push([arm,rule])
-  restore(a,r)
- }
- function choose(i){
-  preview=i;inspected=0;inspect(0);changes()
- }
- slots.forEach((s,i)=>{
-  s.onclick=()=>{inspected=i;inspect(i);if(!i)bows[preview].focus({preventScroll:true})}
-  s.onpointerenter=()=>inspect(i)
-  s.onpointerleave=()=>inspect(inspected)
-  s.onfocus=()=>inspect(i)
-  s.onblur=()=>inspect(inspected)
- })
- function endDrag(){dragged=null;wrap.classList.remove('fitDragging')}
- bows.forEach((b,i)=>{
-  b.onclick=()=>choose(i)
-  b.ondblclick=()=>apply(i,rule)
-  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&dragged===null)choose(i)}
-  b.onfocus=()=>choose(i)
-  b.ondragstart=e=>{choose(i);dragged=i;e.dataTransfer.setData('text/plain',arms[i]);wrap.classList.add('fitDragging')}
-  b.ondragend=endDrag
-  b.onkeydown=e=>{
-   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();bows[(i+(e.key==='ArrowRight'?1:2))%3].focus()}
+ function show(group,index,active=false){
+  if(dragged||picked&&!active)return
+  const key=inventory[group][index],el=groups[group][index]
+  tip.hidden=true
+  if(!key)return
+  const [part,name,effect]=items[key]
+  const other=worn[part]
+  const label=group?'穿戴':'卸下'
+  tip.innerHTML=`<div>${relic(key)}<div><small>${parts[part]}　·　${group?'随身':'已装备'}</small><strong>${name}</strong><span>${effect}</span></div></div>`+
+   (group&&other?`<div>${relic(other)}<div><small>已装备</small><strong>${items[other][1]}</strong><span>${items[other][2]}</span></div></div>`:'')+
+   (active?'<button class="fitMove">'+label+'</button>':'')
+  if(active)get('.fitMove').onclick=()=>move(group,index)
+  tip.hidden=false
+  tip.classList.toggle('active',active)
+  const s=stage.getBoundingClientRect(),b=el.getBoundingClientRect()
+  let left=b.left-s.left-tip.offsetWidth-12,top=b.top-s.top-4
+  if(left<4)left=b.right-s.left+10
+  if(left+tip.offsetWidth>s.width-8){
+   left=(s.width-tip.offsetWidth)*.5
+   top=b.top-s.top-tip.offsetHeight-9
+   if(top<4)top=b.bottom-s.top+8
   }
- })
- slots[0].ondragover=e=>{if(dragged!==null)e.preventDefault()}
- slots[0].ondrop=e=>{if(dragged===null)return;e.preventDefault();apply(dragged,rule);endDrag()}
- link.onclick=()=>{tray.hidden=!tray.hidden;link.setAttribute('aria-expanded',!tray.hidden);changes()}
- rules.forEach((b,i)=>b.onclick=()=>{
-  if(i!==rule){history.push([arm,rule]);rule=i}
-  tray.hidden=true;link.setAttribute('aria-expanded',false);changes();link.focus({preventScroll:true})
- })
- use.onclick=()=>{apply(preview,rule);link.focus({preventScroll:true})}
- back.onclick=()=>{if(history.length)restore(...history.pop())}
- get('.fitCaption button').onclick=()=>$('#note').focus()
- wrap.onkeydown=e=>{
-  if(e.key!=='Escape')return
-  e.preventDefault()
-  if(!tray.hidden){link.click();link.focus()}else choose(arm)
+  tip.style.left=Math.floor(left)+'px'
+  tip.style.top=Math.max(4,Math.min(top,s.height-tip.offsetHeight-8))+'px'
  }
- inspect(0);changes()
+ function render(note=''){
+  clear()
+  groups.forEach((buttons,g)=>buttons.forEach((b,i)=>{
+   const key=inventory[g][i]
+   b.innerHTML=key?relic(key):g?'':'<span>'+parts[i]+'</span>'
+   const words=key?parts[items[key][0]]+' · '+items[key][1]+' · '+items[key][2]:(g?'背包空格':'未装备 · '+parts[i])
+   b.setAttribute('aria-label',words)
+   b.draggable=!!key;b.classList.toggle('fitEmpty',!key)
+  }))
+  get('.fitWorn').textContent='已穿戴　'+worn.filter(Boolean).length+' / 8'
+  get('.fitTitle span').textContent=bag.filter(Boolean).length+' / '+bag.length
+  get('.fitReceipt').textContent=note
+ }
+ function move(g,i,to=-1){
+  const key=inventory[g][i]
+  if(!key){clear();return}
+  const [part,name]=items[key]
+  const dest=g?part:to<0?bag.indexOf(null):to
+  if(dest<0||(!g&&bag[dest])||(g&&to>=0&&to!==part)){clear();return}
+  const removed=inventory[1-g][dest]
+  inventory[g][i]=removed
+  inventory[1-g][dest]=key
+  render((g?'已穿戴　':'已卸下　')+name+(removed?'　·　'+items[removed][1]+' 已入包':''))
+  groups[g][i].focus({preventScroll:true})
+  tip.hidden=true
+ }
+ groups.forEach((buttons,g)=>buttons.forEach((b,i)=>{
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')show(g,i)}
+  b.onpointerleave=()=>{if(!picked)tip.hidden=true}
+  b.onfocus=()=>{if(b.matches(':focus-visible'))show(g,i)}
+  b.onblur=()=>{if(!picked)tip.hidden=true}
+  b.onclick=()=>{
+   if(picked&&picked[0]!==g){move(...picked,i);return}
+   if(!inventory[g][i]||picked&&picked[0]===g&&picked[1]===i){clear();return}
+   clear();picked=[g,i];b.classList.add('carrying')
+   show(g,i,true)
+  }
+  b.ondblclick=e=>{e.preventDefault();move(g,i)}
+  b.onkeydown=e=>{
+   if(e.key==='Enter'){e.preventDefault();if(!e.repeat)move(g,i);return}
+   const cols=getComputedStyle(b.parentElement).gridTemplateColumns.split(' ').length
+   const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key]
+   if(offset){e.preventDefault();clear();buttons[i+offset]?.focus()}
+  }
+  b.ondragstart=e=>{
+   const key=inventory[g][i]
+   if(!key){e.preventDefault();return}
+   clear();dragged=[g,i]
+   e.dataTransfer.setData('text/plain',items[key][1])
+   b.classList.add('carrying')
+   if(g)slots[items[key][0]].classList.add('destination')
+   else cells.forEach((el,j)=>el.classList.toggle('destination',!bag[j]))
+  }
+  b.ondragend=clear
+  b.ondragover=e=>{
+   if(!dragged)return
+   const [src,j]=dragged
+   if(src===g?g:!g?items[bag[j]][0]===i:!bag[i])e.preventDefault()
+  }
+  b.ondrop=e=>{
+   if(!dragged)return
+   e.preventDefault()
+   const [src,j]=dragged
+   if(src!==g)move(src,j,i)
+   else if(g){[bag[j],bag[i]]=[bag[i],bag[j]];render()}
+   else clear()
+  }
+ }))
+ function toggle(i,hide){
+  clear()
+  panes[i].hidden=hide;get('[data-open="'+i+'"]').hidden=!hide
+  stage.classList.toggle('single',panes.some(p=>p.hidden))
+  stage.classList.toggle('shut',panes.every(p=>p.hidden))
+  ;(hide?get('[data-open="'+i+'"]'):groups[i][0]).focus({preventScroll:true})
+ }
+ panes.forEach((pane,i)=>{
+  get('[data-close="'+i+'"]').onclick=()=>toggle(i,true)
+  get('[data-open="'+i+'"]').onclick=()=>toggle(i,false)
+ })
+ wrap.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();clear()}}
+ wrap.onpointerdown=e=>{if(!e.target.closest('button,.fitTip'))clear()}
+ wrap.onfocusout=e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))clear()}
+ get('.fitNote').onclick=()=>$('#note').focus()
+ render()
 }

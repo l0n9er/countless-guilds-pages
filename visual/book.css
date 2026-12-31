@@ -544,10 +544,10 @@ body:has(.landing) footer{max-width:1220px}
 .fitHero,.fitBag{position:relative;border:1px solid #cea560a8;box-shadow:0 14px 35px #03141bb8,0 0 0 4px #08121888;isolation:isolate;font-size:clamp(15px,1.38cqw,19px);overflow:hidden}
 .fitHero{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 43%,#5d888a,#234453 55%,#132733 83%)}
 .fitHero:before{content:"";position:absolute;inset:13% 7% auto;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffdfa771 0deg .25deg,transparent .3deg 5deg);mask:radial-gradient(closest-side,transparent 90%,black 90.2% 95%,transparent 95.2%,black 96% 96.3%,transparent 96.6% 99%,black 99.3%);z-index:-2}
-.fitName,.fitTitle,.fitWorn,.fitCaption,.fitActions,.fitChanges>div{display:flex;align-items:center}
+.fitName,.fitTitle,.fitWorn,.fitCaption{display:flex;align-items:center}
 .fitName,.fitTitle{padding:4% 6%;gap:1em;position:relative}
 .fitName{background:linear-gradient(#09202a,transparent)}
-.fitName strong,.fitTitle strong,.fitWorn b,.fitBows b{font-family:var(--head);color:var(--pale);font-weight:700}
+.fitName strong,.fitTitle strong,.fitWorn b,.fitTip strong{font-family:var(--head);color:var(--pale);font-weight:700}
 .fitName strong{font-size:1.95em;letter-spacing:.12em}
 .fitName span,.fitTitle span{color:var(--gold)}
 .fitBust{position:absolute;inset:7% 0 0;display:flex;align-items:end;justify-content:center;z-index:-1}
@@ -555,74 +555,55 @@ body:has(.landing) footer{max-width:1220px}
 .fitSlots{display:grid;grid-template-columns:17% 17%;justify-content:space-between;gap:clamp(6px,1cqw,14px) 0;padding:0 5%}
 .fitStage button{border-radius:3px;color:var(--white);line-height:1.45}
 .fitStage button:focus-visible,.fitCaption button:focus-visible{outline:3px solid #fdedb8;outline-offset:2px}
-.fitSlots button,.fitBows button{aspect-ratio:1;position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#345364,#0c202c 80%);box-shadow:inset 0 0 0 3px #0b1920,0 4px 10px #060d164d}
+.fitSlots button,.fitCells button{min-width:0;min-height:0;width:100%;aspect-ratio:1;position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#345364,#0c202c 80%);box-shadow:inset 0 0 0 3px #0b1920,0 4px 10px #060d164d}
 .fitSlots .relic{width:83%}
-.fitSlots button.selected,.fitBows button.preview,.fitStage button:not(:disabled):hover{border-color:#f8d997;box-shadow:inset 0 0 0 2px #ffdb9028,0 0 14px #e2bd7840}
-.fitBows button.preview:before,.fitSlots button.selected:before{content:"";width:9px;height:9px;position:absolute;transform:rotate(45deg);top:-5px;left:calc(50% - 5px);background:#f9da94}
-.fitDragging [data-slot="0"]{outline:3px solid #86f0c7;border-color:#9df6cf}
+.fitSlots button.selected,.fitStage button:not(:disabled):hover{border-color:#f8d997;box-shadow:inset 0 0 0 2px #ffdb9028,0 0 14px #e2bd7840}
 .fitWorn{gap:1em;justify-content:center;padding:3.7% 0;background:linear-gradient(transparent,#08181ff0 32%);text-shadow:0 2px 4px #05101b}
-.fitWorn span{color:var(--mint)}
-.fitWorn b{font-size:1.3em}
 .fitBag{padding:0 6% 5%;background:linear-gradient(145deg,#203c43f5,#0a1b26fa 60%)}
 .fitTitle{padding:4% 0;margin-bottom:5%;border-bottom:1px solid var(--line);justify-content:space-between}
 .fitTitle strong{letter-spacing:.1em;font-size:1.42em}
-.fitBows{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.fitBows button{flex-direction:column;gap:0;aspect-ratio:auto;padding:5% 0;cursor:grab}
-.fitBows .relic{width:63%}
-.fitBows b{font-size:1.08em}
-.fitBows small{height:1.52em;color:#ffdb93;font-size:max(13px,.85em)}
-.fitBows button.equipped{background:radial-gradient(#24615a,#0b2d32);border-color:#79c6b0}
-.fitBows .equipped small{color:#9ce6c9}
-.fitChanges{margin:4% 0}
-.fitChanges>div{gap:.62em;padding:.27em 0;color:#dfe5e0}
-.fitChanges b{font-weight:500}
-.fitChanges>div>:first-child{margin-left:auto}
-.fitChanges i{font-style:normal;color:#8ba3a7}
-.fitChanges .plus b{color:#90f0c9}
-.fitChanges .minus b,.fitLink.blocked b{color:#ffa991}
-.fitScale{display:flex;gap:3px;width:32%}
-.fitScale i{flex:1;height:6px;background:#374a52}
-.fitScale .hit{background:#e3c488}
-.fitScale .gain{background:#8ce6c7}
-.fitScale .loss{background:repeating-linear-gradient(-45deg,#c37b66 0 2px,#5c3739 2px 4px)}
-.fitLink,.fitRules button{width:100%;justify-content:start;text-align:left;gap:.58em;background:#23433f90;border:1px solid #85cbb43b;padding:2% 2.5%;color:var(--mint)}
-.fitLink.blocked{background:#532e2e80;border-color:#c9836478}
-.fitLink b,.fitRules b{margin-left:auto;color:var(--mint);font-weight:500}
-.fitLink i:last-child{font-style:normal;font-size:1.4em}
-.fitLink .relic,.fitRules .relic{width:2.05em}
-.fitRules{padding:.6em 0}
-.fitRules>div{font-size:.86em;color:var(--gold);padding:.3em 0 .7em}
-.fitRules button{margin-top:3px}
-.fitRules button[aria-pressed="true"]{border-color:var(--mint)}
-.fitActions{gap:4%;margin-top:5%}
-.fitActions button{padding:.72em;border:1px solid var(--line)}
-.fitActions .fitBack{flex:1}
-.fitActions .fitUse{flex:2;font-family:var(--head);font-weight:700;color:#27211b;background:linear-gradient(120deg,#f4dea7,#d4ac69);box-shadow:inset 0 0 0 2px #62462540}
-.fitStage button:disabled{color:#a5b6b9;background:#15232b;border-color:#425256;cursor:default;box-shadow:none}
-.fitCaption{font-size:.94rem;color:var(--soft);justify-content:space-between;gap:1em;padding:.8em 0}
+.fitStage.single{grid-template-columns:minmax(300px,49%);justify-content:center}
+.fitStage.shut{min-height:200px}
+.fitCells{display:grid;aspect-ratio:5/4;grid-template-rows:repeat(4,minmax(0,1fr));grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.8cqw,11px)}
+.fitCells button{height:100%;aspect-ratio:auto}
+.fitCells .relic{width:85%}
+.fitCells .fitEmpty,.fitSlots .fitEmpty{background:#08192270;border:1px solid #9aaba532;box-shadow:inset 0 2px 6px #061823}
+.fitStage button.destination{border-color:#8befbf;outline:2px solid #8befbf}
+.fitStage .carrying{border-color:var(--gold);box-shadow:0 0 11px #ddb77477}
+.fitStage [draggable=true]{cursor:grab}
+.fitStage button span{color:#bac5c6;font-size:max(12px,.78em)}
+.fitStage button[data-close]{font:28px/1 var(--body);color:#e2cc9d;margin-left:auto;min-height:36px;min-width:36px}
+.fitTitle span{margin-left:auto}
+.fitTitle button[data-close]{margin-left:0}
+.fitWorn{color:#f0dfbd;min-height:3em}
+.fitReceipt{min-height:2.7em;display:flex;align-items:center;justify-content:center;color:var(--mint);font-size:.92em;margin-top:2%;text-align:center}
+.fitBag{padding-bottom:1.4%}
+.fitTip{position:absolute;border:1px solid #d2b57b;background:#0e202afc;width:min(242px,95%);box-shadow:0 8px 32px #000a;padding:10px 14px;color:var(--white);z-index:3;pointer-events:none;font-size:15px}
+.fitTip.active{pointer-events:auto}
+.fitTip>div{display:flex;gap:10px;line-height:1.55;align-items:center}
+.fitTip>div+div{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.fitTip strong{display:block;font-size:1.18em}
+.fitTip small{color:var(--mint);font-size:13px}
+.fitTip .relic{width:52px}
+.fitTip .fitMove{width:100%;margin-top:8px;color:#1e2420;background:#ebca88;min-height:40px;font-weight:700}
+.fitCaption{font-size:.94rem;color:var(--soft);justify-content:space-between;gap:.4em;flex-wrap:wrap;padding:.6em 0}
 .fitCaption button{color:var(--gold);flex-shrink:0;min-height:40px}
-@container (max-width:850px){
+@container(max-width:850px){
  .fitStage{padding:2%}
  .fitHero,.fitBag{font-size:14px}
- .fitBag{padding:0 4% 4%}
- .fitBows b{font-size:1em}
+ .fitBag{padding:0 4%}
 }
-@container (max-width:690px){
- .fitStage{grid-template-columns:1fr;gap:10px;padding:2.5%}
- .fitHero{height:clamp(180px,58cqw,256px)}
- .fitSlots{position:absolute;grid-template-columns:repeat(4,1fr);width:51%;gap:6px;padding:0;left:4%;bottom:26%}
- .fitBust{left:46%;right:-5%}
- .fitName{padding:1.5% 4%;gap:.5em;font-size:.9em}
+@container(max-width:690px){
+ .fitStage,.fitStage.single{grid-template-columns:1fr;gap:10px;padding:2%}
+ .fitHero{height:clamp(215px,63cqw,275px)}
+ .fitSlots{position:absolute;grid-template-columns:repeat(4,minmax(0,1fr));width:56%;gap:5px;padding:0;left:4%;bottom:23%}
+ .fitBust{left:46%;right:0}
+ .fitName{padding:1% 4%;gap:.5em;font-size:.9em}
  .fitName strong{font-size:1.52em}
- .fitWorn{justify-content:start;padding:3% 4%}
- .fitWorn b{font-size:1.1em}
- .fitTitle{padding:2% 0;margin-bottom:3%}
+ .fitWorn{justify-content:start;padding:2% 4%}
+ .fitTitle{padding:1% 0;margin-bottom:3%}
  .fitTitle strong{font-size:1.22em}
- .fitBows .relic{max-width:65px}
- .fitChanges,.fitActions{margin:2.6% 0}
- .fitActions{margin-bottom:0}
- .fitActions button{padding:.8em .1em}
- .fitLink,.fitRules button{gap:.38em;padding:2%;font-size:clamp(13px,4.2cqw,15px)}
+ .fitCells{max-width:420px;margin:auto}
  .fitCaption{font-size:.86rem}
 }
 @media print{.refit{display:none}}
