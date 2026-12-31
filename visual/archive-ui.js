@@ -159,6 +159,24 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-clearcast-loadout","asset-clearcast-before-loadout"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-loadout","asset-clearcast-before-small-loadout"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-choose","asset-clearcast-before-choose"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-choose","asset-clearcast-before-small-choose"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-bar","asset-clearcast-before-bar"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-bar","asset-clearcast-before-small-bar"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-pack","asset-clearcast-before-pack"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-pack","asset-clearcast-before-small-pack"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-filter","asset-clearcast-before-filter"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-filter","asset-clearcast-before-small-filter"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-book","asset-clearcast-before-book"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-book","asset-clearcast-before-small-book"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-reading","asset-clearcast-before-reading"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-reading","asset-clearcast-before-small-reading"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-learned","asset-clearcast-before-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-learned","asset-clearcast-before-small-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-full","asset-clearcast-before-full"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-clearcast-small-full","asset-clearcast-before-small-full"],"labels":["看新版","看旧版"]},
  {"ids":["asset-fieldstudy-skills","asset-fieldstudy-before-skills"],"labels":["看新版","看旧版"]},
  {"ids":["asset-fieldstudy-small-skills","asset-fieldstudy-before-small-skills"],"labels":["看新版","看旧版"]},
  {"ids":["asset-fieldstudy-learned","asset-fieldstudy-before-learned"],"labels":["看新版","看旧版"]},
@@ -345,6 +363,7 @@ function wireComparison(t,v){
   ["asset-formstudy-","天赋与终结",[["locked","查前置"],["branch","点亮变式"],["conflict","互斥检查"],["ultimate","空增幅"],["unknown","未学预览"],["both","分别增幅"],["art","切换终结"]]]
  ]
  const sections=[
+  ["asset-clearcast-","战技与背包",[["loadout","战技首页"],["choose","点选掩护"],["detail","招式详情"],["bar","拖入招式"],["ready","四槽齐备"],["pack","混合背包"],["filter","筛选物品"],["book","查看坠星"],["reading","开始研习"],["library","图书室"],["queue","队友预约"],["progress","在读提示"],["learned","学会新招"],["replace","装入坠星"],["full","全部掌握"]]],
   ["asset-fieldstudy-","伙伴训练",[["skills","战技库"],["learned","学会飞刃"],["equipped","拖入出战槽"],["ultimate","独立终结"],["heal","另选治愈"],["healer","装配治愈"],["guard","罗恩的招式"],["spring","学会春回"],["member","伙伴档案"]]],
   ...skillSections,
   ['asset-merit-','评级与签收',[["entry","首次登记"],["inspect","预览 B"],["back","返回原位"],["ledger","图书室返回"],["4","第 4 单"],["5","第 5 单"],["7","第 7 单"],["8","达到 S"],["receipts","签收凭据"],["past","回看 D"]]],
@@ -372,6 +391,7 @@ function wireComparison(t,v){
   for(const [k,label] of steps)add(prefix+(small?'small-':'')+k,label)
   add(prefix+(t.id.includes('-before-')?'before-':'')+(small?'':'small-')+base,small?'看标准':'看小窗大字')
   if(skillSections.includes(section)){
+   add('asset-clearcast-'+(small?'small-':'')+'loadout','本版战技')
    for(const [other,label,items] of skillSections){
     if(other!==prefix)add(other+(small?'small-':'')+items[0][0],label)
    }
@@ -385,7 +405,7 @@ function wireComparison(t,v){
   nav.setAttribute('role','navigation')
   nav.className='folioSteps'
   nav.setAttribute('aria-label','装备与背包分项审阅')
-  const steps=[['nico','新版交互稿'],['bag','实机总览'],['gear','主武器'],['hint','悬停'],['worn','换装后'],['small-bag','小窗'],['small-gear','小窗武器'],['small-hint','小窗对照'],['arts','战技'],['smith','工艺'],['orders','小组方针'],['small-orders','小窗方针'],['pendant','普通伙伴']]
+  const steps=[['nico','新版交互稿'],['bag','实机总览'],['gear','主武器'],['hint','悬停'],['worn','换装后'],['small-bag','小窗'],['small-gear','小窗武器'],['small-hint','小窗对照'],['arts','旧版战技'],['smith','工艺'],['orders','小组方针'],['small-orders','小窗方针'],['pendant','普通伙伴']]
   for(const [key,label] of steps){
    const entry=byId.get('asset-kit-'+key)
    if(!entry)continue
