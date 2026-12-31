@@ -140,8 +140,13 @@ function movieFrameTime(timing,pos,duration){
  const end=pos+1<timing.count?movieStart(timing,pos+1):duration
  return start+Math.max(0,end-start)*.25
 }
-// 同一段实录的新旧版本，或同一份订单在相同节点的两种选择。两边独立审阅。
+// 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 const archivePairs=[
+ {ids:['asset-roster-guard','asset-roster-token'],labels:['看立绘','看物件']},
+ {ids:['asset-roster-trail','asset-roster-stone'],labels:['看雾松口','看采场']},
+ {ids:['asset-roster-light','asset-roster-escort'],labels:['看派遣','看亲往']},
+ {ids:['asset-roster-sent','asset-roster-pair'],labels:['看一队','看两队']},
+ {ids:['asset-roster-paid','asset-roster-book'],labels:['看回执','看明细']},
  {ids:['asset-return-prior','asset-return-south'],labels:['旧版首帧','新版首帧']},
  {ids:['asset-follow-ride','asset-formation-ride'],labels:['旧版同帧','新版同帧']},
  {ids:['asset-follow-south','asset-formation-south'],labels:['旧版对照','新版对照']},
