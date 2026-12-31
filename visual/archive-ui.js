@@ -140,20 +140,22 @@ function movieFrameTime(timing,pos,duration){
  const end=pos+1<timing.count?movieStart(timing,pos+1):duration
  return start+Math.max(0,end-start)*.25
 }
-// 只配对已经核过机位、时间和操作的两次采集。两版各自保留批注与审阅状态。
+// 同一段实录的新旧版本，或同一份订单在相同节点的两种选择。两边独立审阅。
 const archivePairs=[
- ['asset-follow-ride','asset-formation-ride'],
- ['asset-follow-south','asset-formation-south']
+ {ids:['asset-follow-ride','asset-formation-ride'],labels:['旧版同帧','新版同帧']},
+ {ids:['asset-follow-south','asset-formation-south'],labels:['旧版对照','新版对照']},
+ {ids:['asset-fork-passed','asset-fork-changed'],labels:['切到北桥','切到南桥']},
+ {ids:['asset-fork-delivery','asset-fork-south'],labels:['切到北桥','切到南桥']}
 ]
 function wireComparison(t,v){
- const pair=archivePairs.find(ids=>ids.includes(t.id))
+ const pair=archivePairs.find(p=>p.ids.includes(t.id))
  if(!pair)return
- const newer=t.id===pair[1],target=byId.get(pair[newer?0:1])
+ const next=1-pair.ids.indexOf(t.id),target=byId.get(pair.ids[next])
  if(!target||target.views[0]?.kind!==v.kind)return
  const video=$('.media .film'),timing=archiveData.timing?.[v.key],other=archiveData.timing?.[target.views[0].key]
  if(video&&(!timing||!other||timing.count!==other.count||timing.step!==other.step||timing.at||other.at))return
  const button=document.createElement('button')
- button.textContent=(newer?'旧版':'新版')+(video?'同帧':'对照')
+ button.textContent=pair.labels[next]
  button.dataset.compare=target.id
  button.title=target.label
  button.onclick=()=>{
