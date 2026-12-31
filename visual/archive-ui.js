@@ -159,6 +159,20 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-roadplay-board","asset-roadplay-before-board"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-board","asset-roadplay-before-small-board"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-carry","asset-roadplay-before-carry"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-carry","asset-roadplay-before-small-carry"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-both","asset-roadplay-before-both"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-both","asset-roadplay-before-small-both"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-take","asset-roadplay-before-take"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-take","asset-roadplay-before-small-take"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-hold","asset-roadplay-before-hold"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-hold","asset-roadplay-before-small-hold"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-back","asset-roadplay-before-back"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-back","asset-roadplay-before-small-back"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-site","asset-roadplay-before-site"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-site","asset-roadplay-before-small-site"],"labels":["看新版","看旧版"]},
  {"ids":["asset-wearplay-bag","asset-wearplay-before-bag"],"labels":["看新版","看旧版"]},
  {"ids":["asset-wearplay-small-bag","asset-wearplay-before-small-bag"],"labels":["看新版","看旧版"]},
  {"ids":["asset-wearplay-choose","asset-wearplay-before-choose"],"labels":["看新版","看旧版"]},
@@ -414,7 +428,8 @@ function wireComparison(t,v){
   ['asset-attr-','六属性',[["stats","六维"],["allocated","感知加点"],["preview","推荐预览"],["suggest","应用推荐"],["hover","敏捷预览"],["short","点数不足"],["solo","独自成组"],["lock","穿戴要求"],["refund","退点预览"],["bill","撤回前"]]],
   ['asset-claim-','战利品',[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]]
  ]
- const section=sections.find(([prefix])=>t.id.startsWith(prefix))
+ const journeys=[["asset-roadplay-","双队与商路",[["board","驿路总览"],["follow","伊芙同行"],["dispatch","伙伴派遣"],["carry","带物资"],["one","首队出发"],["second","伊芙出发"],["both","两队并行"],["take","接管罗恩队"],["minute","封路前"],["hold","封路时"],["caravan","五会商路"],["blocked","受阻商队"],["close","跟随"],["preview","预览改道"],["order","承接协运"],["restore","返回小队"],["back","交还行军"],["site","到达林口"]]]]
+ const section=journeys.concat(sections).find(([prefix])=>t.id.startsWith(prefix))
  if(section){
   const [prefix,title,steps]=section
   const nav=document.createElement('div')
@@ -440,7 +455,17 @@ function wireComparison(t,v){
     if(other!==prefix)add(other+(small?'small-':'')+items[0][0],label)
    }
   }
-  add('asset-kit-'+(small?'small-':'')+'bag','装备与背包')
+  if(journeys.includes(section))add('asset-duet-map','两队同到')
+  else add('asset-kit-'+(small?'small-':'')+'bag','装备与背包')
+  $('.left .imageTop').before(nav)
+ }
+ if(t.id.startsWith('asset-duet-')||t.id.startsWith('asset-roster-')){
+  const nav=document.createElement('div')
+  nav.className='folioSteps'
+  const jump=document.createElement('a')
+  jump.textContent='双队与商路'
+  jump.href=linkTo(byId.get('asset-roadplay-'+(globalThis.innerWidth<700?'small-':'')+'board'),0)
+  nav.append(jump)
   $('.left .imageTop').before(nav)
  }
  if(t.id.startsWith('asset-kit-')||t.id==='asset-refit-nico'){
