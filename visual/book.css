@@ -444,8 +444,9 @@ body:has(.landing) footer{max-width:1220px}
 .tileActions [aria-pressed=true],.audition [aria-pressed=true]{background:#204b43;border-color:var(--mint);color:var(--mint)}
 .bigGlyph .relic,.sample .relic{width:34%;height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 7px 12px #0005)}
 .audition,.sample.audio{background:radial-gradient(ellipse at top,#224a48,transparent 76%),linear-gradient(150deg,#0d2027,#081419)}
+.audition,.audition>div{min-width:0;grid-template-columns:minmax(0,1fr)}
 .audition>div{width:min(85%,580px);display:grid;justify-items:center;gap:1rem}
-.audition audio{width:100%;max-width:100%}
+.audition audio{width:100%;min-width:0;max-width:100%}
 .listen{width:82%;justify-content:center;gap:1rem;flex-direction:column}
 .listen b{color:var(--gold);font-size:1.3rem}
 .wave{display:flex;gap:2px;width:100%;height:clamp(45px,6vw,88px);align-items:center}
@@ -466,7 +467,10 @@ body:has(.landing) footer{max-width:1220px}
  .findbar input,.findbar select#part{grid-column:1/-1;max-width:100%;width:100%}
  .findbar select,.findbar input,.findbar button{font-size:1rem;padding:.38rem}
  .pagebar{gap:.48rem;font-size:.875rem}.pagebar button{padding:.42rem}
- .vault .sectionHead{gap:.55rem}.vault h1{width:100%}.audition{min-height:250px}
+ .vault .sectionHead{gap:.55rem}.vault h1{width:100%}
+ /* 声音无需保持画面比例。否则 250px 的最低高度会把 16:9 容器撑到 444px。 */
+ .audition{aspect-ratio:auto;min-height:250px}
+ .audition>div{width:min(calc(100% - 1.5rem),580px)}
  nav{font-size:.88rem}.mast nav a{font-size:clamp(.71rem,3.56vw,.91rem);padding:0 .03rem}
  .brand{font-size:1.05rem}
 }
