@@ -154,6 +154,9 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ ...['guard','bell','last'].map(part=>({
+  ids:['asset-lionmix-'+part,'asset-lionmix-'+part+'-old'],labels:['切到新版','切到旧版']
+ })),
  {ids:['asset-route-turn','asset-route-lead'],labels:['看引路','看交锋']},
  {ids:['asset-route-guide','asset-route-aim'],labels:['看引路','看集火']},
  {ids:['asset-route-settled','asset-route-old'],labels:['看新取景','看旧取景']},
@@ -197,12 +200,19 @@ function wireComparison(t,v){
  const marks=routeMarks(v,timing),alt=routeMarks(target.views[0],other)
  if(video&&(!timing||!other||timing.step!==other.step||timing.at||other.at))return
  if(video&&timing.count!==other.count&&!(marks&&alt))return
+ const audio=$('.media audio')
  const button=document.createElement('button')
  button.textContent=pair.labels[next]
  button.dataset.compare=target.id
  button.title=target.label
  button.onclick=()=>{
   let url=linkTo(target,0)
+  const playing=audio&&!audio.paused&&!audio.ended
+  if(audio){
+   // 成对音频按相同采样切段。暂停时保留停点，听完切版则从头开始。
+   url+='/s'+Number((audio.ended?0:audio.currentTime).toFixed(6))
+   audio.pause()
+  }
   if(video){
    if(video.readyState<1)return
    video.pause()
@@ -218,6 +228,12 @@ function wireComparison(t,v){
   const gray=$('.media').classList.contains('gray')
   history.replaceState(null,'',url)
   render()
+  if(audio){
+   const replacement=$('.media audio')
+   replacement.loop=audio.loop
+   $('[data-loop]').setAttribute('aria-pressed',String(audio.loop))
+   if(playing)replacement.play().catch(()=>{})
+  }
   if(gray)$('[data-act="gray"]').click()
   $('[data-compare]')?.focus({preventScroll:true})
  }
