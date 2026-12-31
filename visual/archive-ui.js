@@ -154,6 +154,7 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {ids:['asset-fades-trip','asset-fades-old'],labels:['切到新版','切到旧版'],stops:[['出门遇敌',2.40],['折返接战',7.15]]},
  ...['guard','bell','last'].map(part=>({
   ids:['asset-lionmix-'+part,'asset-lionmix-'+part+'-old'],labels:['切到新版','切到旧版']
  })),
@@ -201,6 +202,25 @@ function wireComparison(t,v){
  if(video&&(!timing||!other||timing.step!==other.step||timing.at||other.at))return
  if(video&&timing.count!==other.count&&!(marks&&alt))return
  const audio=$('.media audio')
+ if(audio&&pair.stops){
+  const bar=$('.variants')
+  bar.hidden=false
+  bar.replaceChildren()
+  bar.setAttribute('role','group')
+  bar.setAttribute('aria-label','试听场景')
+  for(const [label,time] of pair.stops){
+   const jump=document.createElement('button')
+   jump.textContent=label
+   jump.dataset.listenAt=time
+   jump.onclick=()=>{
+    // 从转场前开始听。音源尚未就绪时，避免原有批注位置覆盖刚选的停点。
+    audio.onloadedmetadata=null
+    audio.currentTime=time
+    audio.play().catch(()=>{})
+   }
+   bar.append(jump)
+  }
+ }
  const button=document.createElement('button')
  button.textContent=pair.labels[next]
  button.dataset.compare=target.id
