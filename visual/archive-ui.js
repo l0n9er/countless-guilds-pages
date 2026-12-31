@@ -159,6 +159,12 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-attr-stats","asset-attr-before-stats"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-attr-small-stats","asset-attr-before-small-stats"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-attr-allocated","asset-attr-before-allocated"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-attr-small-allocated","asset-attr-before-small-allocated"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-attr-suggest","asset-attr-before-suggest"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-attr-small-suggest","asset-attr-before-small-suggest"],"labels":["看新版","看旧版"]},
  {"ids":["asset-claim-cape","asset-claim-before-cape"],"labels":["看新版","看旧版"]},
  {"ids":["asset-claim-small-cape","asset-claim-before-small-cape"],"labels":["看新版","看旧版"]},
  {"ids":["asset-claim-keep","asset-claim-before-keep"],"labels":["看新版","看旧版"]},
@@ -269,14 +275,16 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
- if(t.id.startsWith('asset-claim-')){
+ const attr=t.id.startsWith('asset-attr-')
+ if(attr||t.id.startsWith('asset-claim-')){
+  const prefix=attr?'asset-attr-':'asset-claim-'
   const nav=document.createElement('div')
   nav.className='folioSteps'
   nav.setAttribute('role','navigation')
-  nav.setAttribute('aria-label','战利品分项审阅')
-  const key=t.id.slice('asset-claim-'.length).replace(/^before-/,'')
+  nav.setAttribute('aria-label',attr?'六属性分项审阅':'战利品分项审阅')
+  const key=t.id.slice(prefix.length).replace(/^before-/,'')
   const small=key.startsWith('small-'),base=key.replace(/^small-/,'')
-  const steps=[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]
+  const steps=attr?[["stats","六维"],["allocated","感知加点"],["preview","推荐预览"],["suggest","应用推荐"],["hover","敏捷预览"],["short","点数不足"],["solo","独自成组"],["lock","穿戴要求"],["refund","退点预览"],["bill","撤回前"]]:[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]
   const add=(id,label)=>{
    const entry=byId.get(id)
    if(!entry)return
@@ -286,8 +294,8 @@ function wireComparison(t,v){
    if(t.id===id)link.setAttribute('aria-current','page')
    nav.append(link)
   }
-  for(const [k,label] of steps)add('asset-claim-'+(small?'small-':'')+k,label)
-  add('asset-claim-'+(t.id.includes('-before-')?'before-':'')+(small?'':'small-')+base,small?'看标准':'看小窗大字')
+  for(const [k,label] of steps)add(prefix+(small?'small-':'')+k,label)
+  add(prefix+(t.id.includes('-before-')?'before-':'')+(small?'':'small-')+base,small?'看标准':'看小窗大字')
   add('asset-kit-'+(small?'small-':'')+'bag','装备与背包')
   $('.left .imageTop').before(nav)
  }
@@ -305,6 +313,13 @@ function wireComparison(t,v){
    link.href=linkTo(entry,0)
    link.textContent=label
    if(t.id===entry.id)link.setAttribute('aria-current','page')
+   nav.append(link)
+  }
+  const stats=byId.get('asset-attr-'+(t.id.startsWith('asset-kit-small-')?'small-':'')+'stats')
+  if(stats){
+   const link=document.createElement('a')
+   link.href=linkTo(stats,0)
+   link.textContent='六属性'
    nav.append(link)
   }
   const claims=byId.get('asset-claim-'+(t.id.startsWith('asset-kit-small-')?'small-':'')+'cape')
