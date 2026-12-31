@@ -55,6 +55,23 @@ function sync(){
   for(const b of $$('[data-vote]'))b.setAttribute('aria-pressed',record.vote===+b.dataset.vote)
   const target=$('#reference')
   target.innerHTML=record.stale?'素材已更新，请复审':record.note||record.vote||record.picked||record.position?`<span>已关联 · ${titleOf(current,record.ref)}${escapeHtml(record.detail?' · '+reviewDetail(current,record):'')}</span>${record.ref===view?'':`<button data-view="${record.ref}">查看</button>`}`:''
+  if(current.asset&&record.ref===view&&!record.stale&&target.firstElementChild&&current.views[view].kind==='movie'){
+   const timing=archiveData.timing?.[current.views[view].key],sec=parseFloat(record.detail)
+   if(timing&&Number.isFinite(sec)&&record.detail.endsWith('秒')){
+    const back=document.createElement('button')
+    back.textContent='回看'
+    back.onclick=()=>{
+     const player=$('.media .film')
+     if(player.readyState<1)return
+     player.pause()
+     const at=movieFrameTime(timing,movieIndex(timing,sec),player.duration)
+     player.currentTime=at
+     history.replaceState(null,'',linkTo(current,view)+'/s'+Number(at.toFixed(6)))
+     player.scrollIntoView({block:'nearest'})
+    }
+    target.append(back)
+   }
+  }
  }
 }
 function notify(t){$('#toast').textContent=t;$('#toast').className='open';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2900)}
@@ -135,6 +152,7 @@ function detail(t,i){
  if(v.kind==='sprite')initMotion(v.asset)
  if(v.kind==='clip')initMovie(v.asset)
  if(t.asset&&v.kind==='movie')wireAssetMovie(v)
+ if(t.asset)wireComparison(t,v)
  if(['movie','audio'].includes(v.kind)&&(deep?.time!=null||r.ref===i&&r.detail.endsWith('秒'))){
   const player=$('video,audio'),sec=deep?.time??parseFloat(r.detail);player.onloadedmetadata=()=>{if(Number.isFinite(sec))player.currentTime=Math.min(player.duration,sec)};if(player.readyState)player.onloadedmetadata()
  }

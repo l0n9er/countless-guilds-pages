@@ -134,6 +134,44 @@ function movieIndex(timing,seconds){
  }
  return low
 }
+// 跳到帧内，防止时间取整后再次停在上一帧。
+function movieFrameTime(timing,pos,duration){
+ const start=movieStart(timing,pos)
+ const end=pos+1<timing.count?movieStart(timing,pos+1):duration
+ return start+Math.max(0,end-start)*.25
+}
+// 只配对已经核过机位、时间和操作的两次采集。两版各自保留批注与审阅状态。
+const archivePairs=[
+ ['asset-follow-ride','asset-formation-ride'],
+ ['asset-follow-south','asset-formation-south']
+]
+function wireComparison(t,v){
+ const pair=archivePairs.find(ids=>ids.includes(t.id))
+ if(!pair)return
+ const newer=t.id===pair[1],target=byId.get(pair[newer?0:1])
+ if(!target||target.views[0]?.kind!==v.kind)return
+ const video=$('.media .film'),timing=archiveData.timing?.[v.key],other=archiveData.timing?.[target.views[0].key]
+ if(video&&(!timing||!other||timing.count!==other.count||timing.step!==other.step||timing.at||other.at))return
+ const button=document.createElement('button')
+ button.textContent=(newer?'旧版':'新版')+(video?'同帧':'对照')
+ button.dataset.compare=target.id
+ button.title=target.label
+ button.onclick=()=>{
+  let url=linkTo(target,0)
+  if(video){
+   if(video.readyState<1)return
+   video.pause()
+   const frame=movieIndex(timing,video.currentTime)
+   url+='/s'+Number((movieStart(other,frame)+other.step*.5).toFixed(6))
+  }
+  const gray=$('.media').classList.contains('gray')
+  history.replaceState(null,'',url)
+  render()
+  if(gray)$('[data-act="gray"]').click()
+  $('[data-compare]')?.focus({preventScroll:true})
+ }
+ $('.imageTop>div').prepend(button)
+}
 function wireAssetMovie(v){
  const video=$('.film'),timing=archiveData.timing?.[v.key],counter=$('[data-counter]')
  const controls=$$('[data-time]')
@@ -156,10 +194,7 @@ function wireAssetMovie(v){
  for(const button of controls)button.onclick=()=>{
   video.pause()
   const pos=Math.min(timing.count-1,Math.max(0,index()+Number(button.dataset.time)))
-  const start=movieStart(timing,pos)
-  const end=pos+1<timing.count?movieStart(timing,pos+1):video.duration
-  // 跳到帧内，防止时间取整后再次停在上一帧。
-  video.currentTime=start+Math.max(0,end-start)*.25
+  video.currentTime=movieFrameTime(timing,pos,video.duration)
   update()
  }
  video.ontimeupdate=video.onseeked=video.onloadeddata=video.onpause=video.onended=update
