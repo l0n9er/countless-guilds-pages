@@ -159,6 +159,20 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-wearplay-bag","asset-wearplay-before-bag"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-bag","asset-wearplay-before-small-bag"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-choose","asset-wearplay-before-choose"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-choose","asset-wearplay-before-small-choose"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-wear","asset-wearplay-before-wear"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-wear","asset-wearplay-before-small-wear"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-compare","asset-wearplay-before-compare"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-compare","asset-wearplay-before-small-compare"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-bow","asset-wearplay-before-bow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-bow","asset-wearplay-before-small-bow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-borrow","asset-wearplay-before-borrow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-borrow","asset-wearplay-before-small-borrow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-books","asset-wearplay-before-books"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-wearplay-small-books","asset-wearplay-before-small-books"],"labels":["看新版","看旧版"]},
  {"ids":["asset-formplay-missing","asset-formplay-before-missing"],"labels":["看新版","看旧版"]},
  {"ids":["asset-formplay-small-missing","asset-formplay-before-small-missing"],"labels":["看新版","看旧版"]},
  {"ids":["asset-formplay-doctor","asset-formplay-before-doctor"],"labels":["看新版","看旧版"]},
@@ -389,6 +403,7 @@ function wireComparison(t,v){
   ["asset-formstudy-","天赋与终结",[["locked","查前置"],["branch","点亮变式"],["conflict","互斥检查"],["ultimate","空增幅"],["unknown","未学预览"],["both","分别增幅"],["art","切换终结"]]]
  ]
  const sections=[
+  ["asset-wearplay-","八件穿戴",[["bag","实机双窗"],["choose","点选皮衣"],["wear","穿上皮衣"],["compare","悬停比对"],["cursor","手柄浏览"],["replace","换上鳞甲"],["locked","锁定"],["takeoff","卸回行囊"],["bow","挑选主武器"],["borrow","借用远弦弓"],["books","书籍筛选"],["inspect","选书详情"],["mixed","混排查看"],["blueprints","工坊图样"],["origin","产地筛选"],["pack","独立背包"],["sole","唯一头饰"],["eight","八件齐备"]]],
   ["asset-formplay-","本人招式",[["missing","医师天赋"],["doctor","试转医师"],["known","原有招式"],["amps","两式增幅"],["book","从书研习"],["learned","完读之后"],["ampafter","增幅新增"],["unlocked","分支开放"],["white","试招白芷"],["load","拖入第四槽"]]],
   ["asset-pathplay-","天赋与战术",[["branch","对照变式"],["try","直接试招"],["swap","互换预览"],["live","出战槽位"],["rules","个人战术"],["refund","退回预览"],["route","整套试配"],["unique","独门进阶"],["job","职业预览"]]],
   ["asset-localplay-","短途招式",[["local-skills","出战盾击"],["local-choose","学新招"],["local-learned","学会飞刃"],["local-equipped","换上飞刃"],["local-ultimate","终结技"],["local-heal","选择治愈"],["local-healer","换上治愈"],["local-guard","罗恩原招"],["local-spring","拖入春回"]]],
