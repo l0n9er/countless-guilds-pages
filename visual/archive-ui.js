@@ -142,6 +142,14 @@ function movieFrameTime(timing,pos,duration){
 }
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 const archivePairs=[
+ {ids:['asset-orders-pair','asset-orders-restored'],labels:['看集火','看撤回']},
+ {ids:['asset-orders-ready','asset-orders-before'],labels:['看新版布阵','看旧版布阵']},
+ {ids:['asset-orders-guard','asset-orders-stay'],labels:['看锁定','看离场']},
+ {ids:['asset-orders-patrol','asset-orders-order'],labels:['看托管','看接管']},
+ {ids:['asset-orders-resend','asset-orders-handoff'],labels:['看交接失败','看回到地图']},
+ {ids:['asset-orders-retry','asset-orders-keep'],labels:['看重试','看保留']},
+ {ids:['asset-orders-hold','asset-orders-flank'],labels:['看盾前弓后','看分路']},
+ {ids:['asset-orders-caravan','asset-orders-caravanswap'],labels:['看贴车','看截击']},
  {ids:['asset-site-tracks','asset-site-old-mia'],labels:['看新焦点','看旧焦点']},
  {ids:['asset-site-choice','asset-site-old-fork'],labels:['看新路牌','看旧路牌']},
  {ids:['asset-site-paused','asset-site-other'],labels:['看林地队','看采场队']},
