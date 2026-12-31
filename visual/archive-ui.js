@@ -13,6 +13,11 @@ const assetView=(key,j)=>{
 const archiveGroups=Object.entries(archiveData.groups)
 const inventory=archiveData.items.map(([cat,section,key,label,media,rule,old,file,rev])=>{
  const t={asset:true,id:'asset-'+key,cat,section,label,old,file,rule,rev,title:archiveData.groups[cat]+' · '+section,views:media.map(assetView)}
+ const origin=archiveData.origins?.routes[key]
+ if(origin){
+  t.origin=origin
+  t.views.forEach((v,i)=>v.name=archiveData.origins.stages[i])
+ }
  byId.set(t.id,t)
  return t
 })
@@ -154,6 +159,14 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-duet-first","asset-duet-old"],"labels":["看两处操作","看旧版"]},
+ {"ids":["asset-duet-map","asset-duet-arrive"],"labels":["看全境","看采场队"]},
+ {"ids":["asset-duet-cart","asset-duet-stuck"],"labels":["看修正后","看修正前"]},
+ {"ids":["asset-duet-both","asset-duet-back"],"labels":["看接战前","看交还后"]},
+ {"ids":["asset-duet-patrol","asset-duet-order"],"labels":["看出发阵容","看集火与列盾"]},
+ {"ids":["asset-duet-leave","asset-duet-resume"],"labels":["看退出交锋","看回到矿车"]},
+ {"ids":["asset-duet-full","asset-duet-guard"],"labels":["看先交矿","看余下一队"]},
+ {"ids":["asset-duet-home","asset-duet-book"],"labels":["看两队归来","看归队簿"]},
  {"ids":["asset-midnight-report","asset-midnight-old"],"labels":["看新版月报","看旧版月报"]},
  {"ids":["asset-midnight-due","asset-midnight-before"],"labels":["看新版预测","看旧版预测"]},
  {"ids":["asset-midnight-hunt","asset-midnight-next"],"labels":["看第二笔","看次月"]},
@@ -200,7 +213,29 @@ const archivePairs=[
  {ids:['asset-fork-passed','asset-fork-changed'],labels:['切到北桥','切到南桥']},
  {ids:['asset-fork-delivery','asset-fork-south'],labels:['切到北桥','切到南桥']}
 ]
+// 切换身份时保留同一件事。每人使用自己的审阅记录，画面只引用既有城镇。
+function wireOrigin(t,v){
+ const stage=t.views.indexOf(v)
+ const [,heading,story]=t.origin.beats[stage]
+ const links=Object.entries(archiveData.origins.routes).map(([key,who])=>{
+  const other=byId.get('asset-'+key)
+  return `<a href="${linkTo(other,stage)}" ${other===t?'aria-current="page"':''}><b>${escapeHtml(who.hero)}</b><small>${escapeHtml(who.city)}</small></a>`
+ })
+ const panel=document.createElement('div')
+ panel.className='origin'
+ panel.innerHTML=`<div class="originTitle">剧情提案　/　雪地信号旗</div>
+  <div class="originPeople" role="navigation" aria-label="换主角看同一件事">${links.join('')}</div>
+  <section class="originBeat" aria-live="polite"><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(story)}</p></section>`
+ const bar=$('.left .variants')
+ bar.setAttribute('role','group')
+ bar.setAttribute('aria-label','选择开局或信号旗的去向')
+ panel.querySelector('.originBeat').before(bar)
+ $('.left .imageTop').before(panel)
+ $('.left .imageTop small').textContent='场景参考 · 已有画面'
+ $('.reader aside .byline').textContent='主线构想　/　待审'
+}
 function wireComparison(t,v){
+ if(t.origin)return wireOrigin(t,v)
  const pair=archivePairs.find(p=>p.ids.includes(t.id))
  if(!pair)return
  const next=1-pair.ids.indexOf(t.id),target=byId.get(pair.ids[next])
