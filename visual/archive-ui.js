@@ -159,6 +159,12 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-claim-cape","asset-claim-before-cape"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-claim-small-cape","asset-claim-before-small-cape"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-claim-keep","asset-claim-before-keep"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-claim-small-keep","asset-claim-before-small-keep"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-claim-shop","asset-claim-before-shop"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-claim-small-shop","asset-claim-before-small-shop"],"labels":["看新版","看旧版"]},
  {"ids":["asset-kit-orders","asset-kit-before-orders"],"labels":["看新版","看旧版"]},
  {"ids":["asset-kit-small-orders","asset-kit-before-small-orders"],"labels":["看新版","看旧版"]},
  {"ids":["asset-kit-bag","asset-kit-before-bag"],"labels":["看新版","看旧版"]},
@@ -263,6 +269,28 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
+ if(t.id.startsWith('asset-claim-')){
+  const nav=document.createElement('div')
+  nav.className='folioSteps'
+  nav.setAttribute('role','navigation')
+  nav.setAttribute('aria-label','战利品分项审阅')
+  const key=t.id.slice('asset-claim-'.length).replace(/^before-/,'')
+  const small=key.startsWith('small-'),base=key.replace(/^small-/,'')
+  const steps=[["cape","同位对比"],["keep","留用"],["kept","入包后"],["donate","捐献"],["store","公库"],["shop","商家"],["empty","空位"],["locked","锁定"],["full","满包"],["away","在途"],["sell","出售"],["book","技能书"]]
+  const add=(id,label)=>{
+   const entry=byId.get(id)
+   if(!entry)return
+   const link=document.createElement('a')
+   link.href=linkTo(entry,0)
+   link.textContent=label
+   if(t.id===id)link.setAttribute('aria-current','page')
+   nav.append(link)
+  }
+  for(const [k,label] of steps)add('asset-claim-'+(small?'small-':'')+k,label)
+  add('asset-claim-'+(t.id.includes('-before-')?'before-':'')+(small?'':'small-')+base,small?'看标准':'看小窗大字')
+  add('asset-kit-'+(small?'small-':'')+'bag','装备与背包')
+  $('.left .imageTop').before(nav)
+ }
  if(t.id.startsWith('asset-kit-')||t.id==='asset-refit-nico'){
   if(t.id==='asset-kit-nico')refitNico()
   const nav=document.createElement('div')
@@ -277,6 +305,13 @@ function wireComparison(t,v){
    link.href=linkTo(entry,0)
    link.textContent=label
    if(t.id===entry.id)link.setAttribute('aria-current','page')
+   nav.append(link)
+  }
+  const claims=byId.get('asset-claim-'+(t.id.startsWith('asset-kit-small-')?'small-':'')+'cape')
+  if(claims){
+   const link=document.createElement('a')
+   link.href=linkTo(claims,0)
+   link.textContent='战利品'
    nav.append(link)
   }
   $('.left .imageTop').before(nav)
