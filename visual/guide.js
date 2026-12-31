@@ -1,6 +1,6 @@
 'use strict'
 // 每个审点都有可单独打开的固定标识。版次不随浏览次序变化。
-const edition='1.3', baseURL=location.protocol?.startsWith('http')?new URL('./',location.href).href:'https://qixia-atlas-g1.wrok-1127-th-2125.chatgpt.site/visual/'
+const edition='1.3', baseURL=location.protocol?.startsWith('http')?new URL('./',location.href).href:'https://l0n9er.github.io/countless-guilds-pages/visual/'
 const chapters=[
 ['色彩与材质','palette','主辅色、形状、线条与光影',[
 ['palette','主辅色','让金色只指向下一步','墨青托住画面，象牙白用于正文，铜绿表示选中。大面积金色实底留给当前唯一的主操作，装饰与品级只用细边。','同一张委托卡切换深底和暖纸。先确认选中对象，再看主操作。正文对底色至少 4.5∶1，图形与焦点至少 3∶1。旧炭灰经营页可保留在场景外层。','整备与经营色板','墨青主面|palette:ink','暖纸对照|palette:paper','项目现色|palette:old'],
