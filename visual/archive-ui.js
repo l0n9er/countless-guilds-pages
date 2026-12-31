@@ -159,6 +159,18 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-fieldstudy-skills","asset-fieldstudy-before-skills"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-skills","asset-fieldstudy-before-small-skills"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-learned","asset-fieldstudy-before-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-learned","asset-fieldstudy-before-small-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-equipped","asset-fieldstudy-before-equipped"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-equipped","asset-fieldstudy-before-small-equipped"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-ultimate","asset-fieldstudy-before-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-ultimate","asset-fieldstudy-before-small-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-guard","asset-fieldstudy-before-guard"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-guard","asset-fieldstudy-before-small-guard"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-member","asset-fieldstudy-before-member"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-fieldstudy-small-member","asset-fieldstudy-before-small-member"],"labels":["看新版","看旧版"]},
  {"ids":["asset-tech-loadout","asset-tech-before-loadout"],"labels":["看新版","看旧版"]},
  {"ids":["asset-tech-small-loadout","asset-tech-before-small-loadout"],"labels":["看新版","看旧版"]},
  {"ids":["asset-tech-reading","asset-tech-before-reading"],"labels":["看新版","看旧版"]},
@@ -333,6 +345,7 @@ function wireComparison(t,v){
   ["asset-formstudy-","天赋与终结",[["locked","查前置"],["branch","点亮变式"],["conflict","互斥检查"],["ultimate","空增幅"],["unknown","未学预览"],["both","分别增幅"],["art","切换终结"]]]
  ]
  const sections=[
+  ["asset-fieldstudy-","伙伴训练",[["skills","战技库"],["learned","学会飞刃"],["equipped","拖入出战槽"],["ultimate","独立终结"],["heal","另选治愈"],["healer","装配治愈"],["guard","罗恩的招式"],["spring","学会春回"],["member","伙伴档案"]]],
   ...skillSections,
   ['asset-merit-','评级与签收',[["entry","首次登记"],["inspect","预览 B"],["back","返回原位"],["ledger","图书室返回"],["4","第 4 单"],["5","第 5 单"],["7","第 7 单"],["8","达到 S"],["receipts","签收凭据"],["past","回看 D"]]],
   ['asset-attr-','六属性',[["stats","六维"],["allocated","感知加点"],["preview","推荐预览"],["suggest","应用推荐"],["hover","敏捷预览"],["short","点数不足"],["solo","独自成组"],["lock","穿戴要求"],["refund","退点预览"],["bill","撤回前"]]],
