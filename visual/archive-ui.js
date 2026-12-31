@@ -142,6 +142,12 @@ function movieFrameTime(timing,pos,duration){
 }
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 const archivePairs=[
+ {ids:['asset-site-tracks','asset-site-old-mia'],labels:['看新焦点','看旧焦点']},
+ {ids:['asset-site-choice','asset-site-old-fork'],labels:['看新路牌','看旧路牌']},
+ {ids:['asset-site-paused','asset-site-other'],labels:['看林地队','看采场队']},
+ {ids:['asset-site-home','asset-site-retry'],labels:['看归群','看重试']},
+ {ids:['asset-site-risk','asset-site-wagon'],labels:['看兽群','看窑路']},
+ {ids:['asset-site-half','asset-site-full'],labels:['看半车','看满车']},
  {ids:['asset-roster-guard','asset-roster-token'],labels:['看立绘','看物件']},
  {ids:['asset-roster-trail','asset-roster-stone'],labels:['看雾松口','看采场']},
  {ids:['asset-roster-light','asset-roster-escort'],labels:['看派遣','看亲往']},
