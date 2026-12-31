@@ -159,6 +159,32 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-formplay-missing","asset-formplay-before-missing"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formplay-small-missing","asset-formplay-before-small-missing"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formplay-doctor","asset-formplay-before-doctor"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formplay-small-doctor","asset-formplay-before-small-doctor"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formplay-amps","asset-formplay-before-amps"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-formplay-small-amps","asset-formplay-before-small-amps"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-branch","asset-pathplay-before-branch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-branch","asset-pathplay-before-small-branch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-try","asset-pathplay-before-try"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-try","asset-pathplay-before-small-try"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-swap","asset-pathplay-before-swap"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-swap","asset-pathplay-before-small-swap"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-rules","asset-pathplay-before-rules"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-rules","asset-pathplay-before-small-rules"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-job","asset-pathplay-before-job"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-job","asset-pathplay-before-small-job"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-local-skills","asset-localplay-before-local-skills"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-small-local-skills","asset-localplay-before-small-local-skills"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-local-learned","asset-localplay-before-local-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-small-local-learned","asset-localplay-before-small-local-learned"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-local-equipped","asset-localplay-before-local-equipped"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-small-local-equipped","asset-localplay-before-small-local-equipped"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-local-ultimate","asset-localplay-before-local-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-small-local-ultimate","asset-localplay-before-small-local-ultimate"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-local-guard","asset-localplay-before-local-guard"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-localplay-small-local-guard","asset-localplay-before-small-local-guard"],"labels":["看新版","看旧版"]},
  {"ids":["asset-clearcast-loadout","asset-clearcast-before-loadout"],"labels":["看新版","看旧版"]},
  {"ids":["asset-clearcast-small-loadout","asset-clearcast-before-small-loadout"],"labels":["看新版","看旧版"]},
  {"ids":["asset-clearcast-choose","asset-clearcast-before-choose"],"labels":["看新版","看旧版"]},
@@ -363,6 +389,9 @@ function wireComparison(t,v){
   ["asset-formstudy-","天赋与终结",[["locked","查前置"],["branch","点亮变式"],["conflict","互斥检查"],["ultimate","空增幅"],["unknown","未学预览"],["both","分别增幅"],["art","切换终结"]]]
  ]
  const sections=[
+  ["asset-formplay-","本人招式",[["missing","医师天赋"],["doctor","试转医师"],["known","原有招式"],["amps","两式增幅"],["book","从书研习"],["learned","完读之后"],["ampafter","增幅新增"],["unlocked","分支开放"],["white","试招白芷"],["load","拖入第四槽"]]],
+  ["asset-pathplay-","天赋与战术",[["branch","对照变式"],["try","直接试招"],["swap","互换预览"],["live","出战槽位"],["rules","个人战术"],["refund","退回预览"],["route","整套试配"],["unique","独门进阶"],["job","职业预览"]]],
+  ["asset-localplay-","短途招式",[["local-skills","出战盾击"],["local-choose","学新招"],["local-learned","学会飞刃"],["local-equipped","换上飞刃"],["local-ultimate","终结技"],["local-heal","选择治愈"],["local-healer","换上治愈"],["local-guard","罗恩原招"],["local-spring","拖入春回"]]],
   ["asset-clearcast-","战技与背包",[["loadout","战技首页"],["choose","点选掩护"],["detail","招式详情"],["bar","拖入招式"],["ready","四槽齐备"],["pack","混合背包"],["filter","筛选物品"],["book","查看坠星"],["reading","开始研习"],["library","图书室"],["queue","队友预约"],["progress","在读提示"],["learned","学会新招"],["replace","装入坠星"],["full","全部掌握"]]],
   ["asset-fieldstudy-","伙伴训练",[["skills","战技库"],["learned","学会飞刃"],["equipped","拖入出战槽"],["ultimate","独立终结"],["heal","另选治愈"],["healer","装配治愈"],["guard","罗恩的招式"],["spring","学会春回"],["member","伙伴档案"]]],
   ...skillSections,
