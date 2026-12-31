@@ -121,6 +121,60 @@ function listGrid(){
   save();listGrid();$('.vault .sectionHead small').textContent=archiveTotal()
  })
 }
+// 资产录像按原片时间定位。保留以秒为单位的历史批注和分享地址。
+function movieStart(timing,index){
+ return timing.at?timing.at[index]:timing.start+index*timing.step
+}
+function movieIndex(timing,seconds){
+ let low=0,high=timing.count
+ while(low+1<high){
+  const mid=Math.floor((low+high)/2)
+  if(movieStart(timing,mid)<=seconds+1e-6)low=mid
+  else high=mid
+ }
+ return low
+}
+function wireAssetMovie(v){
+ const video=$('.film'),timing=archiveData.timing?.[v.key],counter=$('[data-counter]')
+ const controls=$$('[data-time]')
+ if(!timing){
+  counter.textContent=v.name
+  controls.forEach(button=>button.hidden=true)
+  return
+ }
+ const index=()=>movieIndex(timing,video.currentTime||0)
+ let last=-1
+ const update=()=>{
+  const pos=index()
+  if(video.readyState>=1&&pos===last)return
+  if(video.readyState>=1)last=pos
+  counter.textContent=(pos+1)+' / '+timing.count+' 帧'
+  for(const button of controls){
+   button.disabled=!(video.readyState>=1)||(button.dataset.time==='-1'?pos===0:pos===timing.count-1)
+  }
+ }
+ for(const button of controls)button.onclick=()=>{
+  video.pause()
+  const pos=Math.min(timing.count-1,Math.max(0,index()+Number(button.dataset.time)))
+  const start=movieStart(timing,pos)
+  const end=pos+1<timing.count?movieStart(timing,pos+1):video.duration
+  // 跳到帧内，防止时间取整后再次停在上一帧。
+  video.currentTime=start+Math.max(0,end-start)*.25
+  update()
+ }
+ video.ontimeupdate=video.onseeked=video.onloadeddata=video.onpause=video.onended=update
+ if(video.requestVideoFrameCallback){
+  let pending=null
+  const frame=()=>{
+   pending=null
+   if(!video.isConnected||video.paused)return
+   update()
+   pending=video.requestVideoFrameCallback(frame)
+  }
+  video.onplay=()=>{if(pending===null)pending=video.requestVideoFrameCallback(frame)}
+ }
+ update()
+}
 function assetSample(v,t){
  if(v.kind==='glyph')return `<div class="bigGlyph">${assetGlyph(v.key)}</div>`
  if(v.kind==='movie')return `<video class="film" controls playsinline preload="metadata" src="${v.asset}"></video><div class="transport"><button data-time="-1">‹ 上一帧</button><button data-act="slow">慢放</button><button data-time="1">下一帧 ›</button></div>`

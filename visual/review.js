@@ -9,6 +9,12 @@ const val=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0
 const reviewed=()=>topics.filter(t=>row(t.id).vote).length
 const linkTo=(t,i=row(t.id).ref)=>'#'+t.id+'/'+i
 const titleOf=(t,index)=>t.views[index].name
+function reviewDetail(t,r){
+ const v=t.views[r.ref],seconds=parseFloat(r.detail)
+ const timing=t.asset&&v?.kind==='movie'&&archiveData.timing?.[v.key]
+ if(timing&&!r.stale&&r.detail.endsWith('秒')&&Number.isFinite(seconds))return '第 '+(movieIndex(timing,seconds)+1)+' 帧'
+ return r.detail
+}
 const statusText=()=>memory?'本页暂存，请导出备份':'自动保存至此浏览器'
 function clean(input){
  if(!input||input.format!==storeKey||typeof input.reviews!=='object'||!input.reviews||Array.isArray(input.reviews))throw Error()
@@ -48,7 +54,7 @@ function sync(){
   const record=row(current.id)
   for(const b of $$('[data-vote]'))b.setAttribute('aria-pressed',record.vote===+b.dataset.vote)
   const target=$('#reference')
-  target.innerHTML=record.stale?'素材已更新，请复审':record.note||record.vote||record.picked||record.position?`<span>已关联 · ${titleOf(current,record.ref)}${escapeHtml(record.detail?' · '+record.detail:'')}</span>${record.ref===view?'':`<button data-view="${record.ref}">查看</button>`}`:''
+  target.innerHTML=record.stale?'素材已更新，请复审':record.note||record.vote||record.picked||record.position?`<span>已关联 · ${titleOf(current,record.ref)}${escapeHtml(record.detail?' · '+reviewDetail(current,record):'')}</span>${record.ref===view?'':`<button data-view="${record.ref}">查看</button>`}`:''
  }
 }
 function notify(t){$('#toast').textContent=t;$('#toast').className='open';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2900)}
@@ -104,7 +110,7 @@ function detail(t,i){
  const label=next?(t.person?'下一位':focusMode?'下一项 · '+volumes[next.v].short:'下一项'):t.asset?'返回列表':dest==='#records'?'查看记录':'下一册'
  el.innerHTML=`<div class="sectionHead readerTitle"><a href="${back}">‹　${parent}</a><span>/</span><h1>${t.person?t.person.name:focusMode?vol.short+' · '+vol.prompt:t.label}</h1><small>${idx+1} / ${items.length}</small></div>
  <div class="reader"><section class="left">
- <div class="imageTop"><small>${typeOf(v.kind)}　·　${v.name}</small><div>
+ <div class="imageTop"><small>${t.asset?archiveData.groups[t.cat]:typeOf(v.kind)}　·　${t.asset&&v.kind==='movie'?'<span data-counter></span>':v.name}</small><div>
  ${!focusMode&&!['draft','audio'].includes(v.kind)?'<button data-act="gray" aria-pressed="false">去色</button>':''}
  ${['img','local','portrait','guide','map','bench','sheet'].includes(v.kind)?'<button data-act="pin" aria-pressed="false">标点</button>':''}
  ${sourceOf(v)&&!['clip','movie','audio'].includes(v.kind)?`<button data-act="zoom">${icon('zoom',17)} 放大</button>`:''}</div></div>
@@ -128,6 +134,7 @@ function detail(t,i){
  $('#note').oninput=e=>{const ref=reference();const prev=row(current.id);reviews[current.id]={...prev,note:e.target.value,...((!prev.note&&!prev.vote&&!prev.position&&!prev.picked)?ref:{})};save()}
  if(v.kind==='sprite')initMotion(v.asset)
  if(v.kind==='clip')initMovie(v.asset)
+ if(t.asset&&v.kind==='movie')wireAssetMovie(v)
  if(['movie','audio'].includes(v.kind)&&(deep?.time!=null||r.ref===i&&r.detail.endsWith('秒'))){
   const player=$('video,audio'),sec=deep?.time??parseFloat(r.detail);player.onloadedmetadata=()=>{if(Number.isFinite(sec))player.currentTime=Math.min(player.duration,sec)};if(player.readyState)player.onloadedmetadata()
  }
@@ -139,6 +146,7 @@ function reference(){
  const v=current.views[view],vid=$('video,audio')
  let hint=''
  if(v.kind==='clip'&&vid)hint='第 '+(Math.min(v.asset==='shield'?26:34,Math.floor(vid.currentTime*30))+1)+' 帧'
+ else if(current.asset&&v.kind==='movie'&&vid)hint=Number((vid.currentTime||0).toFixed(6))+' 秒'
  else if(['movie','audio'].includes(v.kind)&&vid)hint=Number(vid.currentTime||0).toFixed(2)+' 秒'
  else if(motion)hint=$('.moves output').textContent
  const old=row(current.id)
@@ -216,7 +224,7 @@ function initMovie(id){
  show()
 }
 function referenceText(t,r){
- return [titleOf(t,r.ref),r.detail,r.position?'标点 '+r.position.map(x=>x.toFixed(1)+'%').join(' / '):''].filter(Boolean).join(' · ')
+ return [titleOf(t,r.ref),reviewDetail(t,r),r.position?'标点 '+r.position.map(x=>x.toFixed(1)+'%').join(' / '):''].filter(Boolean).join(' · ')
 }
 function records(){
  const chosen=t=>searchStatus===-2?hasReview(row(t.id)):searchStatus===-1||row(t.id).vote===searchStatus||searchStatus===4&&row(t.id).note||searchStatus===5&&row(t.id).stale
@@ -339,7 +347,6 @@ document.addEventListener('click',e=>{
  }
  if(!b)return
  const d=b.dataset,act=d.act
- if('time' in d){const v=$('video');v.pause();v.currentTime=Math.max(0,v.currentTime+Number(d.time)/(current.views[view].key.startsWith('@atlas/fx/')?24:30));return}
  if('loop' in d){const v=$('audio');v.loop=!v.loop;b.setAttribute('aria-pressed',v.loop);return}
  if('filter' in d){searchStatus=+d.filter;records();return}
  if('view' in d){

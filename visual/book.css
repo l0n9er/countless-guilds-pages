@@ -161,6 +161,8 @@ dialog::backdrop{background:#030b10cf;backdrop-filter:blur(4px)}
 .access div,.ratios div{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;border:1px solid #86989355;border-radius:6px;padding:12% 0}
 .access span,.ratios code{width:100%}.ratios span{padding:.28rem .8rem}.protan{filter:url(#protan)}.deutan{filter:url(#deutan)}
 .transport{background:#10252b;padding:12px;justify-content:center;border-bottom:1px solid var(--edge)}
+.transport button:disabled{opacity:.5;cursor:default}
+[data-counter]{font-variant-numeric:tabular-nums}
 .transport output{font-size:.9rem;color:var(--gold)}
 .transport button{min-height:35px;padding:.35rem .72rem}
 .walk>div{display:flex;gap:6%;justify-content:center;align-items:end;width:100%}
