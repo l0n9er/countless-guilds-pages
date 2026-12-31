@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 960 540">
+<defs>
+ <radialGradient id="glade"><stop stop-color="#b1bd73"/><stop offset=".58" stop-color="#719b69"/><stop offset="1" stop-color="#26564a"/></radialGradient>
+ <linearGradient id="path" x2="0" y2="1"><stop stop-color="#c0b571"/><stop offset=".55" stop-color="#ddba77"/><stop offset="1" stop-color="#927448"/></linearGradient>
+ <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#fff8bd" stop-opacity=".32"/><stop offset="1" stop-color="#fff8bd" stop-opacity="0"/></linearGradient>
+ <g id="pine">
+  <ellipse rx="54" ry="14" fill="#112e35" opacity=".46"/><path d="M-8-106H7L10 0H-12Z" fill="#483134"/>
+  <path d="M0-205L-45-122H-29L-58-73H-37L-69-20Q0 8 67-21L39-73H56L27-122H43Z" fill="#122e37"/>
+  <path d="M0-208L-45-130L-24-133L-59-80L-36-84L-69-28L-37-31L-29-21L-4-25L13-14L44-28L67-29L35-83L56-80L24-133L43-130Z" fill="#24534a"/>
+  <path d="M0-208L-45-130L-6-150L-16-123L19-141L43-130Z M-25-127L-59-80L-10-104L-17-85L21-105L54-81L28-126L7-109Z M-36-81L-69-28L-30-54L-38-40L-3-67L12-46L24-54L58-37L34-82L12-68L-7-79L-22-62Z" fill="#397462"/>
+  <path d="M0-208L-32-151L-5-176L8-170Z M-28-122L-51-91L-17-118Z M-41-74L-58-43L-26-74Z" fill="#83ab77"/>
+ </g>
+ <g id="edge">
+  <use xlink:href="#pine" transform="translate(78 98) scale(.95)"/><use xlink:href="#pine" transform="translate(6 166) scale(1.3)"/>
+  <use xlink:href="#pine" transform="translate(85 223) scale(.84)"/><use xlink:href="#pine" transform="translate(6 290)"/>
+  <use xlink:href="#pine" transform="translate(65 466) scale(.75)"/><use xlink:href="#pine" transform="translate(6 569) scale(1.17)"/>
+  <use xlink:href="#pine" transform="translate(101 596) scale(.81)"/>
+ </g>
+ <g id="fern" fill="#d2db80"><path d="M0 0l-11-14 9 5 2-11 3 14 9-7-8 13Z"/><circle cx="-7" cy="-14" r="3" fill="#ffdb74"/><circle cx="6" cy="-16" r="2.5" fill="#fffadc"/></g>
+ <pattern id="grass" width="177" height="133" patternUnits="userSpaceOnUse"><path fill="#234e42" opacity=".28" d="M10 32l-5-7 8 5 6-9-3 11Z M115 102l-4-6 6 3 4-8-1 11Z M151 47l-3-6 8 6Z"/><path fill="#f5e39a" opacity=".56" d="M68 71l4-3 6 2-5 2Z M25 111l5-2 3 2Z M93 22l-4-6 6 5 3-5-1 6Z"/></pattern>
+</defs>
+<rect width="960" height="540" fill="url(#glade)"/>
+<path d="M0 425Q234 413 445 299Q562 236 654 0H504Q490 198 362 247Q147 334 0 300Z M388 290Q615 273 839 540H960V412Q709 199 503 203Z" fill="url(#path)"/>
+<path d="M29 379Q392 345 495 216T570 0M459 271Q684 242 932 512M477 242Q715 226 961 485" stroke="#845938" stroke-width="4" opacity=".26" fill="none"/>
+<rect width="960" height="540" fill="url(#grass)"/>
+<use xlink:href="#edge"/><use xlink:href="#edge" transform="translate(960 0) scale(-1 1)"/>
+<path d="M240 0H390L0 448V270Z M450 0H496L92 530H9Z M753 0H881L355 526H252Z" fill="url(#ray)"/>
+<use xlink:href="#fern" x="87" y="245"/><use xlink:href="#fern" x="105" y="266"/><use xlink:href="#fern" x="873" y="312"/><use xlink:href="#fern" x="841" y="400"/><use xlink:href="#fern" x="120" y="449"/>
+</svg>

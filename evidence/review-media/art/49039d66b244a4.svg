@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+<title>无尽公会 · 钥匙灯</title>
+<desc>伊芙的红绶带系在蓝釉提灯上，灯心透过公会钥匙的四芒纹。内部审阅稿。</desc>
+<defs>
+  <!-- 冷釉、旧铜和局部灯火分别受光。 -->
+  <linearGradient id="brass" x1="0" x2="1" y1="0" y2=".11">
+    <stop stop-color="#81502e"/><stop offset=".054" stop-color="#d79649"/>
+    <stop offset=".169" stop-color="#fff5bd"/><stop offset=".246" stop-color="#fbcc77"/>
+    <stop offset=".43" stop-color="#ce7b39"/><stop offset=".5" stop-color="#fff1a2"/>
+    <stop offset=".608" stop-color="#e69b49"/><stop offset=".78" stop-color="#86411c"/>
+    <stop offset=".916" stop-color="#f7b34e"/><stop offset="1" stop-color="#fff5b4"/>
+  </linearGradient>
+  <linearGradient id="rise" x1=".25" y1="0" x2=".38" y2="1">
+    <stop stop-color="#ffe79f"/><stop offset=".16" stop-color="#fdc86f"/>
+    <stop offset=".39" stop-color="#a24e23"/><stop offset=".52" stop-color="#ffbf60"/>
+    <stop offset=".65" stop-color="#fffbc5"/><stop offset=".8" stop-color="#ca7437"/>
+    <stop offset="1" stop-color="#58282a"/>
+  </linearGradient>
+  <linearGradient id="patina" x1=".12" y1=".1" x2=".84" y2=".87">
+    <stop stop-color="#8fdcd7"/><stop offset=".15" stop-color="#20747b"/>
+    <stop offset=".38" stop-color="#0a4454"/><stop offset=".71" stop-color="#0a2238"/>
+    <stop offset=".9" stop-color="#0a394d"/><stop offset="1" stop-color="#60bdb4"/>
+  </linearGradient>
+  <linearGradient id="night" x1="0" x2=".2" y1="0" y2="1">
+    <stop stop-color="#080f20"/><stop offset=".38" stop-color="#185367"/>
+    <stop offset=".67" stop-color="#0b3448"/><stop offset=".93" stop-color="#10182c"/>
+    <stop offset="1" stop-color="#116267"/>
+  </linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2=".6" y2="1">
+    <stop stop-color="#feffdf"/><stop offset=".28" stop-color="#86f7cf"/>
+    <stop offset=".52" stop-color="#159696"/><stop offset=".8" stop-color="#005168"/>
+    <stop offset="1" stop-color="#102637"/>
+  </linearGradient>
+  <linearGradient id="silk" x1=".28" y1="0" x2=".58" y2="1">
+    <stop stop-color="#902332"/><stop offset=".3" stop-color="#ec5340"/>
+    <stop offset=".49" stop-color="#ff8863"/><stop offset=".6" stop-color="#db3b25"/>
+    <stop offset=".9" stop-color="#71162a"/><stop offset="1" stop-color="#480f22"/>
+  </linearGradient>
+  <radialGradient id="glass" cx=".5" cy=".36" r=".64">
+    <stop stop-color="#fffec3"/><stop offset=".28" stop-color="#ffdf61"/>
+    <stop offset=".51" stop-color="#fc8d29"/><stop offset=".68" stop-color="#c74a14"/>
+    <stop offset=".81" stop-color="#7a281c"/><stop offset=".95" stop-color="#351826"/>
+    <stop offset="1" stop-color="#101a28"/>
+  </radialGradient>
+  <linearGradient id="side" x1="0" x2=".23" y1="0" y2="1">
+    <stop stop-color="#792525"/><stop offset=".27" stop-color="#ff8e22"/>
+    <stop offset=".54" stop-color="#fff08b"/><stop offset=".77" stop-color="#f57520"/><stop offset="1" stop-color="#661e1b"/>
+  </linearGradient>
+  <radialGradient id="heart">
+    <stop stop-color="#fff"/><stop offset=".35" stop-color="#ffffd0"/>
+    <stop offset=".6" stop-color="#ffc129"/><stop offset=".92" stop-color="#cd4913"/>
+    <stop offset="1" stop-color="#761e14"/>
+  </radialGradient>
+  <radialGradient id="glint">
+    <stop stop-color="#ffffdf"/><stop offset=".19" stop-color="#ffec88" stop-opacity=".73"/>
+    <stop offset=".48" stop-color="#ffd04d" stop-opacity=".27"/><stop offset="1" stop-color="#ff811c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fire" x1=".36" y1=".04" x2=".6" y2="1">
+    <stop stop-color="#fffcda"/><stop offset=".36" stop-color="#ffd35c"/>
+    <stop offset=".72" stop-color="#d76320"/><stop offset="1" stop-color="#ffda67"/>
+  </linearGradient>
+  <path id="spine" d="M236 186Q172 186 121 199L146 383Q178 405 236 418Q294 405 326 383L351 199Q300 186 236 186Z"/>
+  <path id="bow" d="M236 191C253 211 274 205 290 221C304 235 301 255 322 272C301 291 304 311 289 325C274 340 253 336 236 356C219 336 198 340 183 325C168 311 171 291 150 272C171 255 168 235 182 221C198 205 219 211 236 191Z"/>
+  <g id="wing">
+    <path d="M61 194L115 192L148 394L99 380Z" fill="#351821" stroke="#100e1b" stroke-width="8"/>
+    <path d="M76 209L110 207L134 376L109 364Z" fill="url(#side)"/>
+    <path d="M81 213L92 214L116 342Z" fill="#fff7a2" opacity=".8"/>
+    <path d="M52 188L75 195L103 316L103 345L123 382L92 371Z" fill="url(#rise)" stroke="#241426" stroke-width="5"/>
+    <path d="M56 195L68 203L100 362L94 368Z" fill="url(#patina)"/>
+    <path d="M58 201L87 319L64 202Z" fill="#abeddb"/>
+    <path d="M93 380L107 329L116 354L136 379L123 392Z" fill="url(#rise)" stroke="#2e1920" stroke-width="4"/>
+    <path d="M107 341L112 374L99 373Z" fill="#fff291"/>
+    <path d="M96 189L135 189L152 251L139 238C135 278 145 334 161 351L156 381L165 404L125 391C133 319 117 234 96 189Z" fill="#1f1620" stroke="#381910" stroke-width="3"/>
+    <path d="M105 197L128 193L147 238L133 223C130 295 142 339 155 359L149 370L152 385L132 384C137 324 125 229 105 197Z" fill="url(#fire)"/>
+    <path d="M111 201L120 198L134 224L131 239L145 362Q131 246 111 201Z" fill="#6a301e"/>
+    <path d="M124 222L132 234L136 295Z" fill="#fffcd1"/>
+    <path d="M125 385L127 325L141 355L155 329L164 373L177 401Z" fill="url(#patina)" stroke="#321621" stroke-width="4"/>
+    <path d="M127 341L142 367L154 343L157 372L150 364L143 378L136 366L129 370Z" fill="url(#rise)"/>
+    <path d="M134 377L144 372L156 385L142 391Z" fill="url(#facet)" stroke="#ffca64" stroke-width="2"/>
+  </g>
+  <g id="hood">
+    <path d="M53 179Q135 155 174 110L195 108Q147 162 111 173Z" fill="#44b0ac"/>
+    <path d="M112 162Q152 145 179 108L190 107Q175 133 112 162Z" fill="#a9e6d5"/>
+    <path d="M83 170Q146 151 182 106L171 102Q124 153 59 176Z" fill="url(#rise)"/>
+    <path d="M133 168Q165 158 204 115L214 116L183 144L165 146L176 148Z" fill="#151124"/>
+    <path d="M117 174Q168 158 198 109L200 115Q180 150 164 157L159 155L152 165Z" fill="url(#brass)"/>
+    <path d="M159 165L174 159L200 134L184 160Z" fill="#58bebb"/>
+    <path d="M71 170L88 169L62 183L45 179Z" fill="#ffebaa"/>
+    <path d="M89 173L96 153L110 144L106 156L124 163L99 164Z" fill="url(#rise)" stroke="#452028" stroke-width="2.5"/>
+    <path d="M96 162L100 155L106 159Z" fill="#fff7b6"/>
+  </g>
+  <g id="foot">
+    <path d="M113 411L85 419L84 406L94 385L96 357Q139 392 194 398L239 422L236 458L170 448Z" fill="url(#night)" stroke="#151120" stroke-width="7"/>
+    <path d="M93 351Q125 380 190 393L222 421Q163 412 98 376Z" fill="url(#rise)" stroke="#341720" stroke-width="4"/>
+    <path d="M97 361Q144 389 188 396L203 408Q133 390 97 361Z" fill="#ffe696"/>
+    <path d="M102 388Q137 406 185 414L202 441L179 430L171 417L164 424L157 414L150 422L123 407L144 411Z" fill="url(#patina)"/>
+    <path d="M104 387Q131 408 175 413L156 414L150 420L145 411L120 405Z" fill="url(#brass)"/>
+    <path d="M99 393L114 405L103 411L94 404Z" fill="url(#facet)" stroke="#dd9441" stroke-width="2"/>
+    <path d="M114 421Q176 430 214 454L176 450Z" fill="#061021"/>
+  </g>
+</defs>
+<!-- 红绶带穿过提环，内外翻色不同。 -->
+<g stroke="#201123" stroke-width="9" stroke-linejoin="round">
+  <path d="M264 104C347 48 406 126 480 34C474 94 450 159 371 163L303 149Z" fill="url(#silk)"/>
+  <path d="M318 124C443 89 480 132 496 245L467 220L447 263C435 183 365 167 325 187Z" fill="url(#silk)"/>
+</g>
+<path d="M322 128C392 100 461 120 481 213C441 150 388 188 322 128Z" fill="#67142c"/>
+<path d="M350 126C408 130 455 136 479 193Q445 144 350 126Z" fill="#ed4737"/>
+<path d="M491 232L466 204L448 246Q430 184 375 157Q433 175 449 229L463 193Z" fill="#ffac5a"/>
+<path d="M458 109C416 177 340 129 303 124L309 105C371 101 425 129 458 109Z" fill="#511124"/>
+<path d="M295 97C350 70 413 115 469 57Q427 122 357 101Z" fill="#ffcd77"/>
+<path d="M430 112L441 99L442 104L454 98L444 110L444 105Z" fill="#ffd986"/>
+<!-- 环的内缘、内阴影、抛光亮边。 -->
+<path d="M190 109C151 1 321 1 282 109" fill="none" stroke="#10162a" stroke-width="41"/>
+<path d="M190 109C151 1 321 1 282 109" fill="none" stroke="url(#brass)" stroke-width="29"/>
+<path d="M197 107C163 14 309 14 275 107" fill="none" stroke="#6b3224" stroke-width="7"/>
+<path d="M178 87C168 17 252 -4 286 47C245 4 173 29 178 87Z" fill="#fff3b3"/>
+<path d="M190 95Q187 65 195 55L193 89Z" fill="#ffc35c"/>
+<path d="M215 14L236 7L257 14L251 32L236 37L220 32Z" fill="url(#brass)" stroke="#122232" stroke-width="5"/>
+<path d="M224 19L236 12L248 19L236 32Z" fill="url(#facet)" stroke="#573431" stroke-width="2"/>
+<path d="M222 20L236 12L233 28Z" fill="#fffdd9"/>
+<path d="M279 72L301 68L327 93L315 129L270 139L254 111Z" fill="url(#silk)" stroke="#29101d" stroke-width="7"/>
+<path d="M268 103L298 74L313 85L291 88Z" fill="#ffac60"/>
+<path d="M290 105L307 95L303 116L288 124Z" fill="#651527"/>
+<!-- 铜骨和斜切琥珀玻璃。 -->
+<path d="M44 175L428 175L374 382L381 432L236 483L91 432L98 382Z" fill="#101327" stroke="#070f1d" stroke-width="11"/>
+<use xlink:href="#spine" fill="url(#glass)"/>
+<path d="M126 205L164 217L211 270L174 365L146 379L158 292Z" fill="#fff278" opacity=".23"/>
+<path d="M344 206L316 223L288 280L318 370L331 303Z" fill="#ffd754" opacity=".28"/>
+<path d="M143 229L176 247L150 248L176 263L148 258Z M325 278L293 286L319 299L290 294L318 315Z" fill="#fff9c0" opacity=".65"/>
+<use xlink:href="#wing"/>
+<use xlink:href="#wing" transform="translate(472) scale(-1 1)"/>
+<!-- 参照标题题签的弧边菱形钥首。 -->
+<path d="M213 310H257V343H279V357H257V370H298V396H279V386H257V430L236 447L213 430Z" fill="url(#brass)" stroke="#361423" stroke-width="9"/>
+<path d="M226 337H241V426L235 435L226 426Z" fill="#0b2635"/>
+<path d="M224 331L234 350L224 370L229 434L218 421Z" fill="#ffe294"/>
+<path d="M252 346H275V350H252Z M250 374H294V380H250Z" fill="#fffacc"/>
+<path d="M207 344H263V357H207Z" fill="url(#brass)" stroke="#48211d" stroke-width="4"/>
+<use xlink:href="#bow" fill="url(#rise)" stroke="#33131a" stroke-width="12"/>
+<use xlink:href="#bow" transform="translate(236 272) scale(.875) translate(-236 -272)" fill="url(#night)" stroke="#49202a" stroke-width="4"/>
+<path d="M236 207C263 227 281 213 291 252L276 236L262 231L249 232L236 221L224 231L210 230L187 247Q193 221 215 222Z" fill="#56aea2"/>
+<g fill="url(#brass)">
+  <path d="M236 200L249 219L236 232L223 219Z M236 311L249 326L236 346L223 326Z"/>
+  <path d="M158 272L181 257L187 272L180 287Z M314 272L291 257L285 272L292 287Z"/>
+</g>
+<circle cx="236" cy="272" r="51" fill="url(#brass)" stroke="#120e1d" stroke-width="5"/>
+<circle cx="236" cy="272" r="44" fill="url(#heart)" stroke="#7b331e" stroke-width="3"/>
+<path d="M236 204Q243 254 257 262L300 272Q247 280 245 296L236 337Q230 288 217 282L172 272Q223 265 226 250Z" fill="#ffef68"/>
+<path d="M236 220L248 260L289 272L248 284L236 324L224 284L183 272L224 260Z" fill="#ffffea"/>
+<path d="M209 244L229 260L225 264Z M262 299L246 283L243 287Z M263 244L243 260L247 264Z M210 299L226 283L229 287Z" fill="#fff8b1"/>
+<path d="M190 228L204 223L218 220L197 228L181 246Z M168 267L175 262L163 278Z" fill="#ffffc6"/>
+<circle cx="236" cy="272" r="116" fill="url(#glint)" opacity=".72"/>
+<path d="M236 206L245 263L306 272L245 281L236 336L227 281L166 272L227 263Z" fill="#fffff3"/>
+<g fill="#fff8b7">
+  <path d="M155 219L157 227L164 229L157 230L155 239L153 230L147 229L153 227Z M302 296L303 302L311 305L303 306L302 314L300 306L294 305L300 302Z"/>
+  <circle cx="161" cy="248" r="2.3"/><circle cx="162" cy="308" r="2"/>
+  <circle cx="184" cy="355" r="3"/><circle cx="178" cy="366" r="1.5"/>
+  <circle cx="303" cy="218" r="2.3"/><circle cx="311" cy="237" r="1.8"/>
+</g>
+<!-- 屋脊与分瓣的灯檐。 -->
+<path d="M33 165Q126 153 177 90L295 90Q346 153 439 165L414 204Q309 202 236 174Q163 202 58 204Z" fill="url(#patina)" stroke="#0a1320" stroke-width="12" stroke-linejoin="round"/>
+<use xlink:href="#hood"/>
+<use xlink:href="#hood" transform="translate(472) scale(-1 1)"/>
+<path d="M29 164Q107 178 236 152Q365 178 443 164L425 190Q330 203 236 177Q142 203 47 190Z" fill="url(#brass)" stroke="#361827" stroke-width="6" stroke-linejoin="round"/>
+<path d="M37 169Q139 181 228 156L217 164Q105 187 37 169Z M433 168Q369 184 252 156Q324 172 433 168Z" fill="#fffbbe"/>
+<path d="M47 183Q118 192 223 165L205 178L134 192L53 188Z M425 183Q354 192 249 165L267 178L338 192L419 188Z" fill="#724023"/>
+<path d="M157 87L177 80L295 80L315 87L302 112L170 112Z" fill="url(#brass)" stroke="#171226" stroke-width="9" stroke-linejoin="round"/>
+<path d="M169 95H300L297 102H172Z" fill="#553024"/>
+<path d="M181 85H287L239 90H176Z" fill="#ffffd7"/>
+<path d="M199 80L236 61L273 80L268 123L294 152L267 149L236 192L205 149L178 152L204 123Z" fill="url(#night)" stroke="#3c1d20" stroke-width="4"/>
+<path d="M186 82L236 56L286 82L270 120L284 146L262 138L236 184L210 138L188 146L202 120Z" fill="url(#brass)" stroke="#211525" stroke-width="5"/>
+<path d="M200 86L236 65L272 86L261 114L269 133L259 125L236 164L213 125L203 133L211 114Z" fill="#0a2a3a"/>
+<path d="M236 73L259 94L236 146L213 94Z" fill="url(#facet)" stroke="#ca864c" stroke-width="4"/>
+<path d="M236 75L236 98L216 94Z" fill="#cbffef"/>
+<path d="M236 98L255 94L236 141Z" fill="#021d36"/>
+<path d="M236 98L253 94L243 114Z" fill="#4bb5b2"/>
+<path d="M236 75L227 92L214 94Z" fill="#ffffcc"/>
+<path d="M198 85L231 64L206 85L211 112Z" fill="#fff3b2"/>
+<!-- 折边底座和小菱坠。 -->
+<use xlink:href="#foot"/>
+<use xlink:href="#foot" transform="translate(472) scale(-1 1)"/>
+<path d="M81 404Q147 428 186 434L236 450L286 434Q325 428 391 404L398 430Q308 445 236 486Q164 445 74 430Z" fill="url(#brass)" stroke="#141320" stroke-width="8" stroke-linejoin="round"/>
+<path d="M80 425L148 437L204 460L234 456L269 461L327 437L392 425Q317 447 236 477Q159 449 80 425Z" fill="#763e29"/>
+<path d="M90 413Q131 428 183 439L194 449L153 435Q129 433 90 413Z M374 414L348 428L285 442Z" fill="#fff8ba"/>
+<path d="M174 398L207 409L236 395L265 409L298 398L280 429L293 446L264 471L236 502L208 471L179 446L192 429Z" fill="url(#brass)" stroke="#161522" stroke-width="7" stroke-linejoin="round"/>
+<path d="M191 410L218 431L236 408L254 431L281 410L270 432L278 446L236 487L194 446L202 432Z" fill="url(#night)" stroke="#682d1a" stroke-width="3"/>
+<path d="M208 441L236 419L264 441L236 477Z" fill="url(#brass)" stroke="#071527" stroke-width="3"/>
+<path d="M216 441L236 427L256 441L236 466Z" fill="url(#facet)"/>
+<path d="M236 427L237 443L216 441Z" fill="#e8ffd8"/>
+<path d="M236 443L256 441L236 466Z" fill="#063343"/>
+<path d="M209 460L225 474L236 495Z" fill="#ffeba1"/>
+<!-- 迎光面的镏金刮痕与细小亮斑。 -->
+<path fill="#fff8c7" d="M92 175L100 176L82 181Z M102 174L109 174L100 178Z M388 173L403 171L391 175Z M151 434L156 435L147 440Z M171 442L181 445L165 448Z M369 99L387 95L377 99Z"/>
+<path fill="#a65430" d="M115 178L141 175L122 179Z M151 171L165 170L144 175Z M316 175L341 175L329 177Z M341 432L364 421L354 429Z"/>
+<circle cx="93" cy="175" r="24" fill="url(#glint)" opacity=".56"/>
+<circle cx="355" cy="425" r="22" fill="url(#glint)" opacity=".68"/>
+<path d="M93 159L95 173L110 175L95 177L93 189L91 177L77 175L91 173Z M355 417L356 424L365 425L356 426L355 433L354 426L345 425L354 424Z" fill="#ffffeb"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="468" viewBox="0 0 550 156">
+ <defs>
+  <linearGradient id="outside" x2="0" y2="1"><stop stop-color="#87bfb7"/><stop offset="1" stop-color="#f9dc96"/></linearGradient>
+  <linearGradient id="coat" x2=".9" y2=".5"><stop stop-color="#d88343"/><stop offset="1" stop-color="#954530"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#f2bf7a"/><stop offset="1" stop-color="#bd7745"/></linearGradient>
+ </defs>
+ <path fill="#294941" d="M0 0h550v156H0z"/>
+ <path fill="url(#outside)" d="M24 0h385v119H24z"/>
+ <circle cx="292" cy="23" r="20" fill="#fff4bb"/>
+ <path fill="#e4ead0" d="M230 20q14-8 23-3 8-6 15 1l40 4zM304 36q12-7 26-6 14-13 30 0l27 6z"/>
+ <path fill="#5a9282" d="M24 22 70 55l75-25 37 27 32-8 37 15 45-11 39 7 36-29 40 12v78H24z"/>
+ <path fill="#426f64" d="M25 57 93 48l93 24 71 3 34-9 36 7 55-24 29-2v74H24z"/>
+ <path fill="#92c3b5" d="M268 74q102 4 23 20t55 27h-92q-21-14 23-24 70-16-9-23"/>
+ <path fill="#235249" d="M43 2 21 35l12-4-18 28 15-5-25 34h56L46 66l14 4-17-29 14 6zM368 18l-19 38 11-4-21 26 11-3-22 33h62l-20-33 13 5-15-27 10 4Z"/>
+ <g stroke="#614334" fill="none"><path d="M236 94l108-6" stroke-width="7"/><path d="M240 75v22m96-27v23m-44-17v16M240 78q23 9 52 0 28 4 44-6" stroke-width="3"/></g>
+ <path fill="#5f4031" d="M79 0h9v114h-9zM204 0h10v118h-10zM389 0h23v125h-23zM0 108h410v19H0z"/>
+ <path fill="#d9a469" d="M79 0h3v111h-3zM209 0h5v110h-5zM389 0h4v110h-4zM0 108h410v4H0z"/>
+ <path fill="#775540" d="M410 61h140v7H410zM418 2h4v114h-4z"/>
+ <path fill="#bd7242" d="M443 20h11v40h-11zM468 26l10-5 14 35-10 5z"/>
+ <path fill="#efd48d" d="M455 14h10v46h-10zM500 28h20v32h-20z"/>
+ <path fill="#e9a760" d="M0 116h550v40H0z"/><path fill="url(#wood)" d="M0 119h550v37H0z"/>
+ <path fill="#9d5c37" d="M0 136h126l84 1H0zM192 148l272-3-20 2-231 3zM277 123h248l-1 1z"/>
+ <!-- 斜挎旧工具包，绿色发带和袖口。 -->
+ <path fill="#634231" d="M47 112Q35 83 58 73L104 64l34 54-90 8z"/>
+ <path fill="#b4703e" d="M48 109 43 88l31-13 17 29z"/><path fill="#e6b35e" d="m53 98 8-4 3 9-7 3z"/>
+ <path fill="url(#coat)" stroke="#623632" stroke-width="2.5" d="M39 152q1-39 25-59l38-17 55 2 32 19 21 46-41 12z"/>
+ <path fill="#efad6d" d="M107 65h34l4 27-21 13-19-13z"/>
+ <path fill="#4c302b" d="M83 79q-9-14-6-30l-9 4 11-17-9-3Q93 0 116 8l-3-7q27 0 38 12l6-6 3 11q15 9 15 28l-7 19-20 14-38 8z"/>
+ <path fill="#8a5033" d="M90 40q6-18 25-23L98 34l24-13 17 1-23 4zM151 20q15 7 19 21l-10-12z"/>
+ <path fill="#f3b875" d="M100 39q26 8 50-8l18 11-5 16 6 8-7 2q-5 18-21 21-22 0-33-14l-9-17z"/>
+ <path fill="#ffcd87" d="M113 52q19-5 40-14l12 7-4 14 6 7-8 2q-1 15-18 18l-6-8z"/>
+ <path fill="#452b29" d="M95 37q6 25 18 29l-6-21 16-1 15-10 21-4-1-9-39 7z"/>
+ <path fill="#f3b875" d="M105 57q-18-12-13 6 5 13 16 8z"/>
+ <path fill="none" stroke="#623a31" stroke-width="2.4" stroke-linecap="round" d="M126 51q6-5 13-1m14-2 7 1m-22 25q6 4 13-1"/>
+ <g fill="#372929"><ellipse cx="135" cy="58" rx="3.3" ry="4.6"/><ellipse cx="157" cy="56" rx="2.6" ry="4.1"/></g>
+ <path fill="#e28a59" d="M120 64l17-1-10 5zM154 62h8l-5 3z"/>
+ <path fill="#79944f" stroke="#354e37" stroke-width="1.5" d="M74 42Q121 21 172 30l2 9Q130 30 78 53L61 75l5-21-17 2z"/>
+ <path fill="#c5cd73" d="M80 43q31-15 90-12l2 3Q115 31 80 46z"/>
+ <path fill="#33554c" d="m97 73 25 13 31 4 8 12-21 17-39-18-15-23z"/><path fill="#648558" d="m99 79 19 10 39 5-14 6-26-5z"/>
+ <path stroke="#754934" stroke-width="14" d="m75 88 69 66"/><path stroke="#df9e59" stroke-width="2" d="m71 90 65 64"/>
+ <path fill="#ffe6ad" stroke="#81513f" stroke-width="1.2" d="M202 126l91-8 52 21-98 11z"/>
+ <path fill="none" stroke="#b08054" stroke-width="2" d="m225 129 47-4m-36 8 46-4m-36 9 56-5"/>
+ <path fill="#eb9854" stroke="#924a32" stroke-width="2" d="M67 104q-17 19-11 36t92 14l4-27-51-5z"/>
+ <path fill="#774331" d="m132 126 18-1 5 29-24 1z"/>
+ <path fill="#ffc982" stroke="#95532e" stroke-width="1.4" d="M151 132q27-11 46-4l15-3q12-1 4 6l-25 9 22 3q7 2 1 6l-36 2-25-3z"/>
+ <path fill="#ffcd84" stroke="#95532e" stroke-width="1.4" d="M192 115q8-6 21-6l15 1 10 7q5 9-3 8l-16-3-19 6z"/>
+ <path fill="#b45835" d="m168 98 25-3 14 36-19 7z"/>
+ <path fill="#754533" d="m185 110 12-6 9 23-14 6z"/>
+ <path fill="#774235" d="m398 97 47-2-5 34q-20 9-37 1z"/><ellipse cx="421" cy="96" rx="24" ry="6" fill="#f4cd86"/><ellipse cx="421" cy="97" rx="20" ry="4.3" fill="#894b34"/>
+ <path stroke="#7a4836" fill="none" stroke-width="5" d="M443 104q25-8 13 10l-14 7"/>
+ <path fill="#ead59c" d="M401 108q25 7 42-4l-1 5q-21 9-41 4z"/>
+ <path fill="none" stroke="#fbe6b3" stroke-width="2" opacity=".7" d="M424 91q-13-5-1-13t3-15"/>
+</svg>

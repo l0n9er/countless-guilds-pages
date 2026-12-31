@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="768" viewBox="0 0 512 384">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2=".9" y2="1">
+    <stop stop-color="#69432b"/><stop offset=".19" stop-color="#d69c51"/>
+    <stop offset=".32" stop-color="#fff0b5"/><stop offset=".52" stop-color="#d8a654"/>
+    <stop offset=".72" stop-color="#805035"/><stop offset=".9" stop-color="#f1cc80"/><stop offset="1" stop-color="#905b42"/>
+  </linearGradient>
+  <linearGradient id="silver" x1=".1" y1="0" x2=".5" y2="1">
+    <stop stop-color="#fff6dc"/><stop offset=".34" stop-color="#a9bcc7"/>
+    <stop offset=".62" stop-color="#485c6c"/><stop offset="1" stop-color="#dbc7a5"/>
+  </linearGradient>
+  <linearGradient id="vellum" x1=".27" y1="0" x2=".51" y2="1">
+    <stop stop-color="#926547"/><stop offset=".16" stop-color="#f4dca7"/><stop offset=".72" stop-color="#c69c6e"/><stop offset="1" stop-color="#805238"/>
+  </linearGradient>
+  <linearGradient id="red" x1=".05" y1="0" x2=".65" y2="1">
+    <stop stop-color="#dd8758"/><stop offset=".4" stop-color="#90322b"/><stop offset="1" stop-color="#301722"/>
+  </linearGradient>
+  <radialGradient id="blue" cx=".37" cy=".22" r=".81">
+    <stop stop-color="#497180"/><stop offset=".52" stop-color="#1f3d53"/><stop offset=".93" stop-color="#0c1926"/><stop offset="1" stop-color="#6c7976"/>
+  </radialGradient>
+  <radialGradient id="amber" cx=".47" cy=".65" r=".68">
+    <stop stop-color="#fffde0"/><stop offset=".24" stop-color="#ffdd74"/><stop offset=".66" stop-color="#b15926"/><stop offset="1" stop-color="#421c17"/>
+  </radialGradient>
+  <linearGradient id="jade" x1=".1" y1="0" x2=".7" y2="1">
+    <stop stop-color="#fbffe6"/><stop offset=".35" stop-color="#8ddaca"/><stop offset=".65" stop-color="#168f87"/><stop offset="1" stop-color="#12333d"/>
+  </linearGradient>
+  <g id="ron">
+    <circle cx="64" cy="66" r="49" fill="#090f1c"/>
+    <circle cx="64" cy="63" r="48" fill="url(#gold)" stroke="#ecd48b" stroke-width="1"/>
+    <circle cx="64" cy="63" r="45" fill="url(#blue)" stroke="#613e28"/>
+    <circle cx="64" cy="63" r="40" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <circle cx="64" cy="63" r="34" fill="none" stroke="#858e7b" stroke-width=".7"/>
+    <path fill="#101d29" d="M64 19L78 49 108 63 78 77 64 107 50 77 20 63 50 49Z"/>
+    <path fill="url(#gold)" d="M64 15L74 53 112 63 74 73 64 111 54 73 16 63 54 53Z"/>
+    <path fill="#7f5029" d="M64 15V63L74 53ZM16 63H64L54 73ZM64 111V63L74 73ZM112 63H64L74 53Z"/>
+    <path fill="url(#gold)" d="M39 38L66 54 89 38 74 64 89 88 64 73 39 88 54 63Z"/>
+    <circle cx="64" cy="63" r="13" fill="url(#gold)" stroke="#271819"/>
+    <circle cx="64" cy="63" r="10" fill="url(#blue)"/>
+    <path fill="url(#silver)" d="M64 54L72 63 64 72 56 63Z"/>
+    <path stroke="#ffedbc" stroke-width="3.4" stroke-linecap="round" d="M34 33h.2M94 33h.2M34 93h.2M94 93h.2M49 23h.2M79 23h.2M49 103h.2M79 103h.2"/>
+  </g>
+  <g id="mia">
+    <path d="M14 42L84 112" stroke="#d6c8ac" fill="none"/>
+    <path d="M12 38L37 32Q66 18 82 44Q107 61 97 85L88 115L83 108Q100 67 74 52Q55 28 19 44Z" fill="#49253a" stroke="url(#gold)" stroke-width="2.8"/>
+    <path d="M28 38Q59 23 80 48Q105 67 90 95" fill="none" stroke="#c9895a" stroke-width="1.6"/>
+    <path fill="url(#gold)" d="M10 42L37 20 33 34 22 42 13 43ZM85 108L96 88 108 89 83 118Z"/>
+    <path d="M65 40L86 61M70 39L87 56" stroke="#f0d696" stroke-width="2"/>
+    <path d="M20 108L104 24" stroke="#181323" stroke-width="6"/>
+    <path d="M20 108L104 24" stroke="url(#gold)" stroke-width="3"/>
+    <path fill="url(#silver)" d="M115 13L104 43 99 29 85 24Z"/>
+    <path fill="#ffebbb" d="M115 13L99 29 85 24Z"/>
+    <path fill="url(#jade)" d="M17 111L23 87 48 63 40 87 65 79 41 104Z"/>
+    <path d="M17 111L43 85M24 99L29 84M30 93L35 78M28 106L43 100M35 99L50 93" stroke="#193539" stroke-width="1.5"/>
+    <path d="M50 73L55 78M54 69L59 74" stroke="#f1cc88" stroke-width="2"/>
+  </g>
+  <g id="dressing">
+    <path fill="#6e2420" d="M8 89L64 68 119 47 111 67 61 87 17 103Z"/>
+    <path fill="url(#vellum)" stroke="#4d3122" stroke-width="1.4" d="M12 84Q46 77 113 43L116 59Q71 84 20 99Z"/>
+    <path d="M22 94Q71 79 114 55M21 87Q73 69 111 49" fill="none" stroke="#774530" stroke-width=".9"/>
+    <path fill="#9a3b2e" d="M37 83L60 74 43 107 36 99 24 103ZM49 79L62 75 80 106 65 100 58 111Z"/>
+    <path fill="url(#vellum)" stroke="#462a28" d="M37 76L50 70 62 79 47 87Z"/>
+  </g>
+</defs>
+<!-- 伊芙的提灯 -->
+<g>
+  <path d="M50 37C38 9 86 9 74 37" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <path fill="url(#red)" d="M72 34Q99 38 108 18Q102 45 84 47Q114 66 110 84Q104 68 79 66Z"/>
+  <path fill="url(#gold)" d="M30 49L53 34 53 29H74V34L97 49L92 55 86 95 92 104 64 114 35 104 41 95 35 55Z"/>
+  <path fill="#282421" d="M35 51L93 51 85 96 64 104 43 96Z"/>
+  <path fill="url(#amber)" d="M40 55H88L81 94 64 100 47 94Z"/>
+  <path stroke="#51382a" stroke-width="2.6" d="M50 54L55 98M78 54L73 98"/>
+  <path fill="#fffbe4" d="M64 55L67 74 81 79 68 82 64 96 60 82 47 79 61 74Z"/>
+  <path d="M39 50L64 34 89 50M47 47H82M42 103L64 110 86 103" fill="none" stroke="#50392c" stroke-width="1.6"/>
+  <path d="M31 50H96M46 97L64 103 83 97" stroke="#ffebaf" stroke-width="1.5" fill="none"/>
+</g>
+<use xlink:href="#ron" x="128"/>
+<!-- 莉娜的账本与羽笔 -->
+<g transform="translate(256 0)">
+  <path fill="#2f1821" stroke="url(#gold)" stroke-width="2.2" d="M15 37L82 20 103 95 39 112Q30 115 27 102Z"/>
+  <path fill="url(#vellum)" d="M32 94L94 77 99 93 36 109Q26 108 32 94Z"/>
+  <path d="M35 101L95 85M36 105L96 89" stroke="#835331"/>
+  <path fill="url(#red)" stroke="url(#gold)" stroke-width="2" d="M15 37L82 20 99 81 36 98Q29 99 27 104Z"/>
+  <path d="M25 35L39 97M19 50L30 47M25 80L36 77M31 40L76 28 90 77 44 89Z" stroke="url(#gold)" stroke-width="1.7" fill="none"/>
+  <path fill="url(#gold)" d="M51 42L57 53 67 53 57 60 57 70 50 60 39 60 49 53Z"/>
+  <path fill="url(#jade)" d="M45 106L56 103 60 120 53 115 49 122Z"/>
+  <path fill="url(#silver)" stroke="#1c2937" stroke-width="1.3" d="M58 86Q57 58 76 44L72 55 83 36 113 9 111 40 102 49 109 46 98 64 80 67 92 69Z"/>
+  <path fill="url(#gold)" d="M44 111L62 76 104 26 66 79Z"/>
+  <path d="M74 65L89 60M81 56L97 48M88 47L102 39" stroke="#526276" fill="none"/>
+</g>
+<use xlink:href="#mia" x="384"/>
+<!-- 塞拉的晶石杖 -->
+<g transform="translate(0 128)">
+  <path fill="url(#gold)" d="M21 113L65 60 69 56 77 63 68 70 29 119Z"/>
+  <path fill="none" stroke="#674638" stroke-width="2" d="M31 110L66 67M44 84L52 92M49 79L57 87M54 74L62 82"/>
+  <path fill="url(#jade)" stroke="#fff6cf" d="M108 16L101 54 67 66 71 31Z"/>
+  <path fill="#e8f7db" d="M108 16L80 42 67 66 71 31Z"/>
+  <path fill="#086f71" d="M108 16L96 47 67 66 101 54Z"/>
+  <path fill="url(#gold)" d="M57 69Q43 40 60 15Q51 53 68 57Q81 74 114 57Q105 78 69 76L67 82 51 66Z"/>
+  <path fill="url(#silver)" d="M52 61Q28 59 24 28Q51 35 52 61M50 39Q34 30 41 11Q55 23 50 39M73 79Q92 77 102 98Q80 101 73 79M94 78Q108 67 116 84Q103 87 94 78"/>
+  <path d="M28 33L51 59M77 82L98 96" stroke="#5a584f"/>
+  <path fill="#fff8d3" d="M85 16L88 24 97 27 88 30 85 39 82 30 73 27 82 24Z"/>
+  <path fill="url(#jade)" d="M67 76Q65 95 51 105L59 86 42 95 57 73Z"/>
+</g>
+<!-- 阿葵的戏票 -->
+<g transform="translate(128 128)">
+  <path fill="url(#red)" stroke="url(#gold)" stroke-width="2" d="M16 20L113 48 109 61Q90 59 97 78L94 86 6 58 10 47Q24 50 19 34L14 32Z"/>
+  <path fill="url(#vellum)" stroke="#492c21" stroke-width="2" d="M7 69L100 23 108 37Q95 48 114 53L121 67 29 113 21 99Q35 85 14 83Z"/>
+  <path fill="none" stroke="#825034" stroke-width="1.8" d="M16 71L98 30 102 37Q93 54 111 58L114 64 31 105 28 99Q37 82 20 79Z"/>
+  <path fill="#724129" d="M31 58L49 97 46 97 28 58ZM82 34L101 73 98 74 79 34Z"/>
+  <path fill="url(#red)" d="M51 78L45 60Q64 48 75 47L90 64 66 70Z"/>
+  <path fill="#fce5b1" d="M50 67L55 57 65 68 69 52 80 61 69 59 65 72 56 63Z"/>
+  <path d="M56 85L88 69M56 81L70 74" stroke="#743827" stroke-width="2"/>
+</g>
+<!-- 小渡的车轮 -->
+<g transform="translate(256 128)">
+  <circle cx="64" cy="64" r="44" fill="none" stroke="url(#silver)" stroke-width="11"/>
+  <circle cx="64" cy="64" r="42" fill="none" stroke="#70422c" stroke-width="6"/>
+  <path d="M64 22V106M22 64H106M34 34L94 94M94 34L34 94" stroke="#b97842" stroke-width="6"/>
+  <path d="M64 22V106M22 64H106M34 34L94 94M94 34L34 94" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#f2cc8d" stroke-width="1.4"/>
+  <circle cx="64" cy="64" r="14" fill="url(#gold)" stroke="#462c23" stroke-width="2"/>
+  <circle cx="64" cy="64" r="7" fill="url(#silver)" stroke="#462c23" stroke-width="2"/>
+  <path fill="url(#jade)" d="M77 21Q68 39 89 54L77 49Q94 68 116 69Q90 51 89 22L80 12 68 16Z"/>
+  <path fill="#bb582d" d="M90 24L75 10 69 25 83 33Z"/>
+</g>
+<!-- 诺亚的蓝镜 -->
+<g transform="translate(384 128) rotate(-18 64 64)">
+  <path fill="url(#red)" stroke="url(#gold)" stroke-width="2" d="M8 57L20 27Q64 15 108 27L120 57 105 62 95 39H33L23 62Z"/>
+  <path fill="#5c3b2d" stroke="url(#gold)" stroke-width="2" d="M11 43L53 48 64 56 75 48 117 43 119 76 93 93 66 71 62 71 35 93 9 76Z"/>
+  <circle cx="37" cy="68" r="24" fill="url(#gold)"/><circle cx="91" cy="68" r="24" fill="url(#gold)"/>
+  <circle cx="37" cy="68" r="19" fill="url(#blue)" stroke="#4b2d28" stroke-width="3"/>
+  <circle cx="91" cy="68" r="19" fill="url(#blue)" stroke="#4b2d28" stroke-width="3"/>
+  <path fill="url(#silver)" d="M21 66Q27 49 44 53L26 72ZM75 66Q81 49 98 53L80 72Z"/>
+  <path d="M28 78L50 56M82 78L104 56" stroke="#c7efed" stroke-width="2"/>
+  <path d="M21 33Q64 22 107 33" stroke="#d39864" fill="none" stroke-width="2"/>
+</g>
+<!-- 药草商的药束 -->
+<g transform="translate(0 256)">
+  <path fill="none" stroke="url(#gold)" stroke-width="3" d="M38 112L88 21M49 115L79 65 104 44M33 103L53 70 34 27M44 93L57 23M54 82L97 73"/>
+  <path fill="url(#jade)" stroke="#26393a" d="M53 74Q23 70 17 40Q49 47 53 74M51 64Q44 28 71 13Q77 46 51 64M59 75Q81 46 115 68Q89 89 59 75M80 49Q87 21 114 24Q102 48 80 49M38 42Q24 31 34 16Q51 22 38 42Z"/>
+  <path fill="none" stroke="#faf3bf" stroke-width="1.2" d="M24 47L51 70M67 24L54 59M68 73L106 68M86 43L109 27"/>
+  <path fill="url(#gold)" d="M43 75L67 84 58 94 36 81Z"/>
+  <path fill="url(#red)" d="M51 83Q26 70 17 93Q34 97 51 86Q71 112 98 103Q77 83 51 83Z"/>
+  <circle cx="85" cy="28" r="8" fill="url(#amber)"/><circle cx="78" cy="38" r="6" fill="url(#red)"/>
+</g>
+<use xlink:href="#ron" x="128" y="256"/>
+<use xlink:href="#dressing" x="128" y="256"/>
+<use xlink:href="#mia" x="256" y="256"/>
+<use xlink:href="#dressing" x="256" y="256"/>
+</svg>

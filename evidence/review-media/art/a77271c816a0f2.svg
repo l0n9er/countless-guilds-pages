@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 400 400">
+ <!-- 上排米娅，下排罗恩。左侧平日，右侧失利。与头像共用 200 方格。 -->
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M94 78Q105 72 115 78M139 77L152 72" stroke="#733336" stroke-width="3"/>
+  <path d="M111 116Q125 121 136 112Q130 132 111 116Z" fill="#c65f55" stroke="#291d30" stroke-width="2"/>
+  <g transform="translate(200)">
+   <path d="M91 82Q105 81 115 72M139 69Q144 76 155 77" stroke="#733336" stroke-width="3.8"/>
+   <path d="M111 123Q119 116 130 118L136 120" stroke="#48212c" stroke-width="3"/>
+   <path d="M119 125L127 124" stroke="#c0694b" stroke-width="2"/>
+   <path d="M94 99Q99 105 108 104M145 100L152 98" stroke="#fff7dc" stroke-width="2.8"/>
+  </g>
+  <g transform="translate(0 200)" stroke="#251d27">
+   <path fill="#3f2731" stroke-width="2" d="M88 72L101 66L121 73L119 77L100 72ZM136 74L150 66L155 69L138 78Z"/>
+   <path stroke-width="3" d="M111 111Q125 118 140 109"/>
+  </g>
+  <g transform="translate(200 200)" stroke="#251d27">
+   <path fill="#3f2731" stroke-width="2" d="M88 75L102 70L119 65L122 70L105 75ZM135 67L152 72L154 76L138 73Z"/>
+   <path stroke-width="3.5" d="M110 115L120 111L137 112"/>
+   <path stroke="#a44a3a" stroke-width="2" d="M120 76L123 79M136 75L134 78"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1a21"><meta name="robots" content="noindex">
+<title>视觉审阅手册 · 无尽公会</title>
+<link rel="icon" href="../tower.svg"><link rel="stylesheet" href="book.css?v=14">
+<link rel="preload" href="art/GuildHeading-Bold.otf" as="font" type="font/otf" crossorigin>
+</head><body>
+<header><div class="wrap mast">
+<a class="brand" href="#home"><img src="../tower.svg" width="36" height="40" alt="">无尽公会</a>
+<nav aria-label="视觉手册"><a href="#home">重点审阅</a><a href="#rules">分册目录</a><a href="#cast">人物档案</a><a href="#archive">资产档案</a><a href="#records">审阅记录</a></nav>
+<div class="tools"><button class="counter" data-act="records" aria-label="查看审阅进度"></button><button class="export" data-act="export">导出</button></div></div>
+</header>
+<main id="content" class="wrap" tabindex="-1"></main>
+<footer class="wrap"><span id="save" role="status"></span><button data-act="import">导入记录</button><a href="#home">返回手册</a></footer>
+<dialog id="dialog" aria-label="审阅工具"></dialog>
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept="application/json,.json" hidden>
+<script src="../g2/relics.js"></script><script src="guide.js?v=14"></script><script src="samples.js?v=14"></script><script src="cast.js?v=14"></script><script src="roster.js?v=14"></script><script src="archive.js?v=14"></script><script src="archive-ui.js?v=14"></script><script src="review.js?v=14"></script>
+</body></html>

@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <pattern id="grid8" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0H0V8" fill="none" stroke="#53616a" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <g id="tiny-house" shape-rendering="crispEdges">
+      <rect x="8" y="32" width="88" height="56" fill="#252a31" stroke="#111820" stroke-width="8"/>
+      <path d="M4 36 52 4l48 32v52H4z" fill="#a65343" stroke="#111820" stroke-width="8"/>
+      <path d="M16 38 52 14l36 24v38H16z" fill="#c36b4f"/>
+      <rect x="42" y="58" width="20" height="30" fill="#18242b"/>
+      <rect x="24" y="48" width="14" height="14" fill="#f0c96b"/>
+      <rect x="68" y="48" width="14" height="14" fill="#f0c96b"/>
+      <rect x="46" y="63" width="12" height="10" fill="#ffdf8a"/>
+    </g>
+    <g id="pixel-scout" shape-rendering="crispEdges">
+      <rect x="24" y="0" width="24" height="8" fill="#d99b64"/>
+      <rect x="16" y="8" width="40" height="24" fill="#e3b47f"/>
+      <rect x="8" y="8" width="56" height="8" fill="#26303a"/>
+      <rect x="18" y="18" width="6" height="5" fill="#172127"/><rect x="42" y="18" width="6" height="5" fill="#172127"/>
+      <rect x="12" y="32" width="48" height="36" fill="#3e8791"/>
+      <rect x="20" y="32" width="32" height="8" fill="#efcf78"/>
+      <rect x="28" y="40" width="16" height="28" fill="#21505d"/>
+      <rect x="0" y="36" width="12" height="28" fill="#e3b47f"/><rect x="60" y="36" width="12" height="28" fill="#e3b47f"/>
+      <rect x="16" y="68" width="18" height="28" fill="#39434a"/><rect x="38" y="68" width="18" height="28" fill="#39434a"/>
+      <rect x="8" y="92" width="26" height="8" fill="#172127"/><rect x="38" y="92" width="26" height="8" fill="#172127"/>
+      <rect x="58" y="22" width="8" height="8" fill="#efcf78"/>
+      <path d="M0 60h8v12h8v12h-8v-8H0zM56 72h8v12h-8z" fill="#3e8791"/>
+      <rect x="60" y="40" width="8" height="8" fill="#efcf78"/>
+    </g>
+    <g id="pixel-archer" shape-rendering="crispEdges">
+      <rect x="24" y="0" width="24" height="8" fill="#8c5c48"/>
+      <rect x="16" y="8" width="40" height="24" fill="#e3b47f"/>
+      <rect x="8" y="8" width="56" height="8" fill="#29323c"/>
+      <rect x="18" y="18" width="6" height="5" fill="#172127"/><rect x="42" y="18" width="6" height="5" fill="#172127"/>
+      <rect x="12" y="32" width="48" height="36" fill="#c07a4f"/>
+      <rect x="20" y="32" width="32" height="8" fill="#efcf78"/>
+      <rect x="28" y="40" width="16" height="28" fill="#7b3f45"/>
+      <rect x="0" y="38" width="12" height="28" fill="#e3b47f"/><rect x="60" y="34" width="12" height="32" fill="#e3b47f"/>
+      <rect x="68" y="24" width="8" height="8" fill="#efcf78"/><rect x="76" y="32" width="8" height="8" fill="#efcf78"/>
+      <rect x="80" y="40" width="8" height="20" fill="#efcf78"/><rect x="76" y="60" width="8" height="8" fill="#efcf78"/><rect x="68" y="68" width="8" height="8" fill="#efcf78"/>
+      <rect x="16" y="68" width="18" height="28" fill="#39434a"/><rect x="38" y="68" width="18" height="28" fill="#39434a"/>
+      <rect x="8" y="92" width="26" height="8" fill="#172127"/><rect x="38" y="92" width="26" height="8" fill="#172127"/>
+      <path d="M64 24h8v8h8v8h8v8h-8v-8h-8v-8h-8z" fill="#e7a951"/>
+      <path d="M20 36h12v8H20zM40 36h12v8H40z" fill="#efcf78"/>
+    </g>
+    <g id="pixel-medic" shape-rendering="crispEdges">
+      <rect x="24" y="0" width="24" height="8" fill="#b47b55"/>
+      <rect x="16" y="8" width="40" height="24" fill="#ebbd8d"/>
+      <rect x="8" y="8" width="56" height="8" fill="#303c45"/>
+      <rect x="18" y="18" width="6" height="5" fill="#172127"/><rect x="42" y="18" width="6" height="5" fill="#172127"/>
+      <rect x="12" y="32" width="48" height="36" fill="#566f95"/>
+      <rect x="20" y="32" width="32" height="8" fill="#f3d98c"/>
+      <rect x="30" y="42" width="12" height="18" fill="#d95b52"/><rect x="26" y="46" width="20" height="10" fill="#fff1c9"/>
+      <rect x="0" y="38" width="12" height="28" fill="#ebbd8d"/><rect x="60" y="38" width="12" height="28" fill="#ebbd8d"/>
+      <rect x="16" y="68" width="18" height="28" fill="#39434a"/><rect x="38" y="68" width="18" height="28" fill="#39434a"/>
+      <rect x="8" y="92" width="26" height="8" fill="#172127"/><rect x="38" y="92" width="26" height="8" fill="#172127"/>
+      <path d="M68 28h8v64h-8zM60 24h24v8H60z" fill="#e0bd70"/>
+      <rect x="30" y="44" width="12" height="20" fill="#fff1c9"/><rect x="26" y="48" width="20" height="12" fill="#d95b52"/>
+    </g>
+  </defs>
+
+  <rect width="1800" height="1200" fill="#151b22"/>
+  <path d="M40 112H1760" stroke="#53616a" stroke-width="2"/>
+  <text x="48" y="62" fill="#f7e6bd" font-family="sans-serif" font-size="34" font-weight="700">P3 / 视觉候选 V10</text>
+  <text x="50" y="94" fill="#a8c5b7" font-family="sans-serif" font-size="17">轮廓优先的原创像素对照 | 发型 / 肩线 / 职业道具先读 | 仅供审核</text>
+
+  <g font-family="sans-serif">
+    <g id="visual-fixed-portrait" data-sample-role="fixed_portrait" data-anchor="center" data-reproduction-seed="p3-portrait-mara-v10" shape-rendering="crispEdges">
+      <rect x="48" y="140" width="390" height="460" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="68" y="178" fill="#f7e6bd" font-size="18" font-weight="700">01 / 固定角色立绘</text>
+      <rect x="72" y="204" width="342" height="310" fill="#5c7f82"/>
+      <rect x="72" y="204" width="342" height="310" fill="url(#grid8)" opacity=".22"/>
+      <rect x="72" y="204" width="342" height="310" fill="#334b4c"/>
+      <rect x="82" y="216" width="150" height="280" fill="#3c5a59"/><rect x="254" y="216" width="150" height="280" fill="#3c5a59"/>
+      <path d="M242 220v272" stroke="#b5cbc0" stroke-width="2" opacity=".55"/>
+      <g id="portrait-pixel-coarse" data-style-option="A" data-pixel-cluster="16" shape-rendering="crispEdges">
+        <rect x="104" y="468" width="112" height="12" fill="#18262b"/>
+        <path d="M106 432h16v-16h16v-8h48v8h16v16h16v36H106z" fill="#21464b"/>
+        <path d="M114 424h24v-8h48v8h24v16h-16v24h-64v-24h-16z" fill="#31616a"/>
+        <path d="M130 408h64v16h-16v16h-32v-16h-16z" fill="#477b72"/>
+        <rect x="98" y="432" width="16" height="36" fill="#21464b"/><rect x="202" y="432" width="16" height="36" fill="#21464b"/>
+        <rect x="122" y="440" width="16" height="28" fill="#3e8791"/><rect x="194" y="440" width="16" height="28" fill="#3e8791"/>
+        <rect x="138" y="448" width="16" height="20" fill="#d0ac6b"/><rect x="178" y="448" width="16" height="20" fill="#d0ac6b"/>
+        <rect x="154" y="384" width="24" height="24" fill="#b77955"/>
+        <path d="M130 312h8v-16h48v8h16v16h8v56h-8v24h-16v16h-48v-8h-16v-16h-8v-56h8v-16h8z" fill="#332a33"/>
+        <path d="M122 320h16v-8h48v8h16v16h8v40h-16v16h-64v-16h-8z" fill="#75443f"/>
+        <path d="M138 328h48v8h16v40h-16v16h-48v-16h-8v-32h8z" fill="#e0a06f"/>
+        <rect x="130" y="328" width="16" height="16" fill="#75443f"/><rect x="178" y="320" width="24" height="16" fill="#75443f"/>
+        <rect x="138" y="344" width="16" height="8" fill="#442d35"/><rect x="178" y="344" width="16" height="8" fill="#442d35"/>
+        <rect x="162" y="352" width="8" height="16" fill="#b96f55"/><rect x="154" y="376" width="24" height="8" fill="#7d3943"/>
+        <path d="M202 400h8v-8h8v8h8v8h8v32h-8v8h-24v-8h-8v-32h8z" fill="#d0ac6b"/>
+        <rect x="210" y="408" width="16" height="24" fill="#7d5944"/><rect x="202" y="392" width="24" height="8" fill="#efcf78"/>
+        <rect x="202" y="440" width="8" height="16" fill="#efcf78"/>
+      </g>
+      <g id="portrait-pixel-shape" data-style-option="B" data-pixel-cluster="8" shape-rendering="crispEdges">
+        <rect x="276" y="472" width="112" height="8" fill="#18262b"/>
+        <path d="M278 424h16v-16h16v-8h64v8h16v8h8v56H278z" fill="#21464b"/>
+        <path d="M286 416h24v-8h64v8h24v16h-8v40h-96v-40h-8z" fill="#31616a"/>
+        <path d="M302 400h64v8h16v16h-8v16h-80v-24h8z" fill="#477b72"/>
+        <path d="M286 432h16v40h-24v-32h8zM374 432h16v8h8v32h-24z" fill="#3e8791"/>
+        <rect x="302" y="448" width="24" height="24" fill="#d0ac6b"/><rect x="350" y="448" width="24" height="24" fill="#d0ac6b"/>
+        <rect x="334" y="384" width="24" height="16" fill="#b77955"/>
+        <path d="M310 304h8v-16h56v8h16v8h8v16h8v56h-8v16h-16v16h-56v-8h-16v-16h-8v-56h8z" fill="#332a33"/>
+        <path d="M302 312h16v-8h56v8h16v16h8v40h-8v16h-72v-8h-16z" fill="#75443f"/>
+        <path d="M318 320h48v8h16v40h-8v16h-56v-8h-8v-40h8z" fill="#e0a06f"/>
+        <path d="M302 328h16v40h-8v16h-8zM382 336h16v40h-16z" fill="#75443f"/>
+        <path d="M310 320h16v-8h24v16h-16v16h-24zM366 312h24v24h-16v8h-16v-16h8z" fill="#75443f"/>
+        <rect x="318" y="344" width="16" height="8" fill="#442d35"/><rect x="358" y="344" width="16" height="8" fill="#442d35"/>
+        <rect x="342" y="352" width="8" height="16" fill="#b96f55"/><rect x="334" y="376" width="24" height="8" fill="#7d3943"/>
+        <path d="M374 408h8v-8h16v8h8v8h8v40h-8v8h-32v-8h-8v-40h8z" fill="#d0ac6b"/>
+        <rect x="382" y="416" width="24" height="24" fill="#7d5944"/><rect x="374" y="400" width="32" height="8" fill="#efcf78"/>
+        <rect x="382" y="440" width="8" height="16" fill="#efcf78"/>
+      </g>
+      <circle cx="110" cy="486" r="6" fill="#e0bd70"/><path d="M264 486h12M270 480v12" stroke="#e0bd70" stroke-width="3"/>
+      <rect x="96" y="540" width="20" height="8" fill="#e0bd70"/><text x="124" y="550" fill="#b5cbc0" font-size="13">同一原创角色：16px 粗像素 / 8px 细像素</text>
+    </g>
+
+    <g id="visual-assembled-npc" data-sample-role="assembled_npc" data-anchor="feet" data-layer-order="back,body,role,prop,face" data-reproduction-seed="p3-npc-mara-v3" shape-rendering="crispEdges">
+      <rect x="458" y="140" width="390" height="460" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="478" y="178" fill="#f7e6bd" font-size="18" font-weight="700">02 / 可拼装 NPC</text>
+      <rect x="482" y="204" width="342" height="310" fill="#293a43"/>
+      <rect x="482" y="204" width="342" height="310" fill="url(#grid8)" opacity=".3"/>
+      <g id="npc-layer-back" data-npc-layer="back" transform="translate(574 252) scale(2.2)">
+          <path d="M8 38h56v58H8z" fill="#202b35"/>
+          <path d="M2 52h68v34H2z" fill="#263640"/>
+          <rect x="0" y="88" width="72" height="8" fill="#111a20"/>
+      </g>
+      <g id="npc-layer-body" data-npc-layer="body" transform="translate(574 252) scale(2.2)">
+          <rect x="12" y="34" width="48" height="36" fill="#a95f47"/>
+          <rect x="20" y="34" width="32" height="8" fill="#efcf78"/>
+          <rect x="28" y="42" width="16" height="28" fill="#6a3944"/>
+          <rect x="16" y="68" width="18" height="28" fill="#39434a"/><rect x="38" y="68" width="18" height="28" fill="#39434a"/>
+          <rect x="8" y="92" width="26" height="8" fill="#111a20"/><rect x="38" y="92" width="26" height="8" fill="#111a20"/>
+      </g>
+      <g id="npc-layer-role" data-npc-layer="role" transform="translate(574 252) scale(2.2)">
+          <rect x="16" y="42" width="40" height="8" fill="#3e8791"/>
+          <rect x="12" y="50" width="8" height="18" fill="#3e8791"/><rect x="52" y="50" width="8" height="18" fill="#3e8791"/>
+          <rect x="48" y="58" width="12" height="12" fill="#efcf78"/>
+      </g>
+      <g id="npc-layer-prop" data-npc-layer="prop" transform="translate(574 252) scale(2.2)">
+          <rect x="62" y="50" width="8" height="26" fill="#efcf78"/><rect x="66" y="46" width="12" height="12" fill="#e7a951"/>
+          <rect x="68" y="58" width="8" height="8" fill="#ffdf8a"/>
+      </g>
+      <g id="npc-layer-face" data-npc-layer="face" transform="translate(574 252) scale(2.2)">
+          <rect x="16" y="8" width="40" height="24" fill="#e3b47f"/>
+          <rect x="8" y="8" width="56" height="8" fill="#26303a"/>
+          <rect x="18" y="18" width="6" height="5" fill="#172127"/><rect x="42" y="18" width="6" height="5" fill="#172127"/>
+          <rect x="24" y="28" width="24" height="4" fill="#aa5b55"/>
+      </g>
+      <text x="492" y="548" fill="#b5cbc0" font-size="13">后层 / 身体 / 职责 / 道具 / 面部：固定层序</text>
+    </g>
+
+    <g id="visual-pixel-battle-unit" data-sample-role="pixel_battle_unit" data-anchor="feet" data-render-mode="crisp_edges" data-reproduction-seed="p3-battle-units-v10" shape-rendering="crispEdges">
+      <rect x="868" y="140" width="390" height="460" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="888" y="178" fill="#f7e6bd" font-size="18" font-weight="700">03 / 战斗单位</text>
+      <rect x="892" y="204" width="342" height="310" fill="#1d2b31"/>
+      <path d="M892 268H1234M892 332H1234M892 396H1234M956 204V514M1020 204V514M1084 204V514M1148 204V514M1212 204V514" stroke="#7e957d" stroke-width="2" opacity=".32"/>
+      <path d="M892 420H1234" stroke="#758565" stroke-width="16"/>
+      <path d="M892 396l62-28 54 10 40-18 76 18 54-22 56 16v142H892z" fill="#354b41"/>
+      <path d="M892 396h66v12h-66zM1144 374h90v12h-90z" fill="#8c7150"/>
+      <rect x="932" y="352" width="30" height="20" fill="#8c5c48" stroke="#26333a" stroke-width="4"/>
+      <rect x="1162" y="344" width="34" height="26" fill="#a65343" stroke="#26333a" stroke-width="4"/>
+      <path d="M920 316l24-24 24 24-24 24z" fill="#a65343" opacity=".46" stroke="#e87961" stroke-width="3"/>
+      <ellipse cx="960" cy="444" rx="24" ry="7" fill="#111a21" opacity=".76"/><ellipse cx="1052" cy="444" rx="24" ry="7" fill="#111a21" opacity=".76"/><ellipse cx="1144" cy="444" rx="24" ry="7" fill="#111a21" opacity=".76"/>
+      <g transform="translate(938 368) scale(.62)"><use href="#pixel-scout"/></g>
+      <g transform="translate(1030 368) scale(.62)"><use href="#pixel-archer"/></g>
+      <g transform="translate(1122 368) scale(.62)"><use href="#pixel-medic"/></g>
+      <rect x="940" y="380" width="40" height="5" fill="#3e8791"/><rect x="1032" y="380" width="40" height="5" fill="#c07a4f"/><rect x="1124" y="380" width="40" height="5" fill="#566f95"/>
+      <path d="M904 476h48v5h-48zM904 485h76v5h-76z" fill="#a9b7a0" opacity=".7"/>
+      <rect x="1090" y="476" width="12" height="12" fill="#d95b52"/><path d="M1096 478v8M1092 482h8" stroke="#fff1c9" stroke-width="1.5"/>
+      <text x="900" y="548" fill="#b5cbc0" font-size="13">32px 地面格 / 40px 单位 / 先读轮廓再读职业道具</text>
+    </g>
+
+    <g id="visual-ui-layer-icons" data-sample-role="ui_layer_icons" data-anchor="top_left" data-reproduction-seed="p3-ui-card-v3" shape-rendering="crispEdges">
+      <rect x="1278" y="140" width="474" height="460" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="1298" y="178" fill="#f7e6bd" font-size="18" font-weight="700">04 / UI 图层与图标</text>
+      <rect x="1302" y="204" width="426" height="310" fill="#e6d7b5"/>
+      <rect x="1318" y="222" width="394" height="66" fill="#27333b" stroke="#111820" stroke-width="6"/>
+      <rect x="1334" y="238" width="34" height="34" fill="#3e8791"/><path d="M1342 246h18v18h-18z" fill="#e9d27f"/>
+      <rect x="1382" y="238" width="34" height="34" fill="#c07a4f"/><path d="M1390 246h18v18h-18z" fill="#efcf78"/>
+      <rect x="1430" y="238" width="34" height="34" fill="#566f95"/><path d="M1438 246h18v18h-18z" fill="#fff1c9"/>
+      <text x="1484" y="258" fill="#f7e6bd" font-size="15" font-weight="700">职业 / 状态 / 行动</text>
+      <rect x="1318" y="316" width="394" height="154" fill="#f5e8c8" stroke="#26333a" stroke-width="6"/>
+      <rect x="1336" y="338" width="112" height="34" fill="#26333a"/><text x="1352" y="361" fill="#f7e6bd" font-size="14" font-weight="700">斥候</text>
+      <rect x="1460" y="338" width="112" height="34" fill="#26333a"/><text x="1476" y="361" fill="#f7e6bd" font-size="14" font-weight="700">弓手</text>
+      <rect x="1584" y="338" width="110" height="34" fill="#26333a"/><text x="1598" y="361" fill="#f7e6bd" font-size="14" font-weight="700">医师</text>
+      <rect x="1336" y="400" width="220" height="10" fill="#3e8791"/><rect x="1568" y="400" width="126" height="10" fill="#b8a67d"/>
+      <rect x="1336" y="430" width="184" height="10" fill="#c07a4f"/><rect x="1532" y="430" width="162" height="10" fill="#b8a67d"/>
+      <text x="1318" y="548" fill="#b5cbc0" font-size="13">图标表达状态，边框保持克制</text>
+    </g>
+
+    <g id="visual-location" data-sample-role="location_scene" data-anchor="ground_line" data-reproduction-seed="p3-rookford-location-v3" shape-rendering="crispEdges">
+      <rect x="48" y="630" width="850" height="520" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="68" y="668" fill="#f7e6bd" font-size="18" font-weight="700">05 / 洛克福德俯视场景</text>
+      <rect x="72" y="694" width="802" height="382" fill="#46665b"/>
+      <path d="M72 850H874M450 694V1076" stroke="#5d7c6a" stroke-width="8" opacity=".72"/>
+      <path d="M72 940H874" stroke="#9a7a55" stroke-width="42"/><path d="M420 694V1076" stroke="#9a7a55" stroke-width="42"/>
+      <path d="M72 940H874M420 694V1076" stroke="#d0ad6b" stroke-width="6" stroke-dasharray="18 14"/>
+      <rect x="88" y="710" width="786" height="366" fill="url(#grid8)" opacity=".3"/>
+      <g transform="translate(130 736) scale(1.38)"><use href="#tiny-house"/></g>
+      <g transform="translate(610 716) scale(1.08)"><use href="#tiny-house"/></g>
+      <g transform="translate(640 948) scale(1.08)"><use href="#tiny-house"/></g>
+      <g transform="translate(334 874) scale(.42)"><use href="#pixel-scout"/></g>
+      <g transform="translate(520 964) scale(.42)"><use href="#pixel-archer"/></g>
+      <circle cx="454" cy="924" r="12" fill="#f0c96b"/><rect x="440" y="942" width="28" height="8" fill="#172127"/>
+      <text x="76" y="1110" fill="#b5cbc0" font-size="13">建筑、道路与单位采用一致像素尺度，地标保持清晰</text>
+    </g>
+
+    <g id="visual-condition-variants" data-sample-role="condition_variants" data-anchor="ground_line" data-shared-reference="tiny-house" data-reproduction-seed="p3-rookford-conditions-v3" shape-rendering="crispEdges">
+      <rect x="928" y="630" width="824" height="520" fill="#202a32" stroke="#50616a" stroke-width="4"/>
+      <text x="948" y="668" fill="#f7e6bd" font-size="18" font-weight="700">06 / 同一地标与三种环境</text>
+      <g id="condition-clear-afternoon" data-condition-key="clear_afternoon" transform="translate(950 704)">
+        <rect width="244" height="300" fill="#e6d7b5" stroke="#26333a" stroke-width="4"/>
+        <rect x="14" y="14" width="216" height="190" fill="#4f8a99"/><path d="M14 122h216v82H14z" fill="#5d7d63"/><path d="M14 174h216v30H14z" fill="#9a7a55"/>
+        <circle cx="190" cy="48" r="18" fill="#f6d47d"/>
+        <g transform="translate(70 92) scale(.86)"><use href="#tiny-house"/></g>
+        <path d="M14 204H230" stroke="#e3bd70" stroke-width="8"/>
+        <text x="18" y="238" fill="#26333a" font-size="14" font-weight="700">晴天 / 白昼</text><text x="18" y="262" fill="#53616a" font-size="12">暖色焦点</text>
+      </g>
+      <g id="condition-rain-afternoon" data-condition-key="rain_afternoon" transform="translate(1218 704)">
+        <rect width="244" height="300" fill="#e6d7b5" stroke="#26333a" stroke-width="4"/>
+        <rect x="14" y="14" width="216" height="190" fill="#3f6572"/><path d="M14 122h216v82H14z" fill="#4e685f"/><path d="M14 174h216v30H14z" fill="#615d54"/>
+        <g stroke="#d6e5dc" stroke-width="3"><path d="m42 28-12 36m54-36-12 36m54-36-12 36m54-36-12 36m54-36-12 36"/></g>
+        <g transform="translate(70 92) scale(.86)"><use href="#tiny-house"/></g>
+        <path d="M14 204H230" stroke="#8e9b91" stroke-width="8"/>
+        <text x="18" y="238" fill="#26333a" font-size="14" font-weight="700">雨天 / 白昼</text><text x="18" y="262" fill="#53616a" font-size="12">冷色对比</text>
+      </g>
+      <g id="condition-clear-night" data-condition-key="clear_night" transform="translate(1486 704)">
+        <rect width="244" height="300" fill="#e6d7b5" stroke="#26333a" stroke-width="4"/>
+        <rect x="14" y="14" width="216" height="190" fill="#243b52"/><path d="M14 122h216v82H14z" fill="#35564f"/><path d="M14 174h216v30H14z" fill="#4b4c4b"/>
+        <circle cx="190" cy="48" r="18" fill="#f1e5a8"/><g fill="#f1e5a8"><rect x="52" y="44" width="4" height="4"/><rect x="104" y="30" width="4" height="4"/><rect x="160" y="78" width="4" height="4"/></g>
+        <g transform="translate(70 92) scale(.86)"><use href="#tiny-house"/></g><rect x="124" y="174" width="18" height="30" fill="#f0c96b"/>
+        <path d="M14 204H230" stroke="#76807b" stroke-width="8"/>
+        <text x="18" y="238" fill="#26333a" font-size="14" font-weight="700">晴天 / 夜晚</text><text x="18" y="262" fill="#53616a" font-size="12">暖色灯窗</text>
+      </g>
+      <path d="M950 1032H1730" stroke="#53616a" stroke-width="2"/><text x="950" y="1060" fill="#b5cbc0" font-size="13">复用同一建筑定义 / 以色板与天气表达环境变化</text><text x="950" y="1084" fill="#7f9b91" font-size="13">仅为候选：尚未接入游戏场景，也未经制作人真人审阅。</text>
+    </g>
+  </g>
+</svg>

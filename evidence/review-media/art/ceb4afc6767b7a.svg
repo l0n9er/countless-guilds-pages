@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="576" viewBox="0 0 1440 576">
+<defs>
+ <linearGradient id="grass" x2=".35" y2="1"><stop stop-color="#b5bc76"/><stop offset="1" stop-color="#5a8867"/></linearGradient>
+ <linearGradient id="sea" x2=".4" y2="1"><stop stop-color="#68b8bd"/><stop offset="1" stop-color="#255e76"/></linearGradient>
+ <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#426577"/><stop offset="1" stop-color="#889587"/></linearGradient>
+ <pattern id="waves" width="97" height="68" patternUnits="userSpaceOnUse"><path d="M5 9l23 -1m35 32l19 -2m-74 11l8 -1" fill="none" stroke="#e2f9e0" stroke-width="3" opacity=".45"/></pattern>
+ <g id="pine"><ellipse rx="23" ry="8" fill="#264846" opacity=".35"/><path d="M0 1v-44" stroke="#553830" stroke-width="8"/><path d="M0 -86L-19 -49 -12 -51 -26 -13 0 -18 27 -13 13 -46 20 -43Z" fill="#244c46"/><path d="M0 -86L-18 -49 -9 -52 -24 -18 -3 -30 4 -49 -5 -45Z" fill="#488467"/></g>
+ <g id="trees"><use xlink:href="#pine"/><use xlink:href="#pine" transform="translate(43 -19) scale(.77)"/><use xlink:href="#pine" transform="translate(73 9) scale(1.16)"/></g>
+ <g id="house"><ellipse rx="52" ry="13" fill="#183c43" opacity=".32"/><path d="M-38 -44H38V0H-38Z" fill="#843924"/><path fill="#f6cb85" d="M-33 -40H33V-5H-33Z"/><path d="M-46 -38L-26 -73H26L46 -38Z" fill="#913822"/><path fill="#d96532" d="M-39 -44L-25 -69H17L29 -44Z"/><path d="M-9 -4v-25h18v25M-27 -17v-12h9v12M18 -17v-12h9v12" fill="#523b34"/></g>
+ <g id="peak"><path fill="url(#cliff)" d="M-153 0L-83 -82 -68 -90 0 -199 80 -97 87 -71 160 0Z"/><path fill="#355263" d="M0 -199L80 -97 87 -71 160 0 18 -19 9 -91 -34 -50Z"/><path fill="#ffedcd" d="M-71 -89L0 -199 80 -97 38 -124 40 -95 5 -149 -22 -103 -26 -126Z"/></g>
+ <g id="boat"><path fill="#613637" d="M-52 -8H51L31 11H-34Z"/><path d="M0 -6v-92" stroke="#553832" stroke-width="6"/><path d="M-5 -88L-47 -15H-5ZM6 -73L39 -15H6Z" fill="#fff0c8"/><path d="M0 -97L30 -94 1 -80" fill="#da4939"/></g>
+ <path id="water" d="M-5 -5H206L198 71 257 94 213 162 271 213 217 259 315 316 280 360 386 372 479 450 610 459 613 515 808 592H-5Z"/>
+</defs>
+<rect width="1440" height="576" fill="url(#grass)"/>
+<path fill="#849960" d="M92 0H1440V98L1155 132 982 225 767 154 571 188 342 142Z"/>
+<path fill="#b2b36d" d="M330 238L578 170 879 217 907 308 1168 373 1404 466 1204 536 710 470Z"/>
+<use xlink:href="#water" fill="url(#sea)" stroke="#f4deb0" stroke-width="17"/><use xlink:href="#water" fill="url(#waves)"/>
+<use xlink:href="#peak" transform="translate(710 78) scale(1.2)"/><use xlink:href="#peak" transform="translate(920 147) scale(1.25)"/><use xlink:href="#peak" transform="translate(1135 225) scale(1 .97)"/><use xlink:href="#peak" transform="translate(1332 182) scale(1.4)"/>
+<path d="M740 458L647 377 574 361 495 288 350 293M740 458L807 361 915 345 987 274 1090 262 1160 195" stroke="#856548" fill="none" stroke-width="39" stroke-linejoin="round"/>
+<path d="M740 458L647 377 574 361 495 288 350 293M740 458L807 361 915 345 987 274 1090 262 1160 195" stroke="#e6c68c" fill="none" stroke-width="30" stroke-linejoin="round"/>
+<path d="M332 273L221 367M263 327L166 256" stroke="#563327" stroke-width="31"/><path d="M332 273L221 367M263 327L166 256" stroke="#bd8554" stroke-width="26" stroke-dasharray="11 3"/>
+<use xlink:href="#boat" transform="translate(106 264) rotate(8)"/><use xlink:href="#boat" transform="translate(218 469) scale(1.27)"/><use xlink:href="#boat" transform="translate(421 518) scale(.63)"/>
+<use xlink:href="#house" x="310" y="227"/><use xlink:href="#house" transform="translate(385 248) scale(.9)"/><use xlink:href="#house" transform="translate(336 266) scale(.75)"/>
+<use xlink:href="#trees" x="551" y="184"/><use xlink:href="#trees" x="667" y="256"/><use xlink:href="#trees" x="896" y="213"/><use xlink:href="#trees" x="1178" y="351"/><use xlink:href="#trees" x="1318" y="279"/>
+<use xlink:href="#trees" x="973" y="514"/><use xlink:href="#trees" transform="translate(1225 577) scale(2.2)"/>
+<use xlink:href="#house" transform="translate(867 536) scale(1.18)"/><use xlink:href="#house" x="781" y="560"/>
+<path fill="#f2ca78" stroke="#653830" stroke-width="5" d="M1113 200V158H1141V200ZM1181 202V160H1209V202Z"/><path d="M1107 158L1127 130 1147 158ZM1174 158L1194 130 1214 158Z" fill="#b54223"/>
+<path d="M1126 133V90L1164 99 1127 112Z" fill="#de4929"/>
+</svg>

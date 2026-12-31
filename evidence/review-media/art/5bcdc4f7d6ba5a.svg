@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<title>无尽公会 · 钥匙灯 · 16 像素</title>
+<path fill="#0f1929" d="M5 3V1L6 0H10L11 1V3L15 1L14 4L16 7L14 6L13 11L14 13L8 16L2 13L3 11L2 6L1 6L1 5ZM7 2V3H9V2Z" fill-rule="evenodd"/>
+<path fill="#ffb452" d="M6 3V1L7 0H9L10 1V3H9V1H7V3Z"/>
+<path fill="#ff5432" d="M11 3L15 1L14 4L16 7L13 5Z"/>
+<path fill="#076967" d="M2 5L6 3H10L14 5Z"/>
+<path fill="#fff09a" d="M1 5H15L14 6H2Z"/>
+<path fill="#87ffe3" d="M6 3H10L8 6Z"/>
+<path fill="#ffae22" d="M3 7H13L12 11L8 13L4 11Z"/>
+<path fill="#7b240c" d="M8 6L11 7L12 9L10 11L8 12L6 11L4 9L5 7Z"/>
+<path fill="#ffffc9" d="M8 5L9 8L12 9L9 10L8 13L7 10L4 9L7 8Z"/>
+<path fill="#ffcf65" d="M3 12L8 13L13 12V13L8 15L3 13Z"/>
+<path fill="#185562" d="M6 13H10L8 16Z"/>
+<path fill="#92ffdd" d="M7 13H9V14H7Z"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>无尽公会 · 钥匙灯 · 夜色</title>
+<defs>
+  <radialGradient id="sky" cx=".42" cy=".41" r=".69">
+    <stop stop-color="#90dcc0"/><stop offset=".39" stop-color="#288181"/>
+    <stop offset=".67" stop-color="#0e4557"/><stop offset=".86" stop-color="#0b2538"/>
+    <stop offset="1" stop-color="#081325"/>
+  </radialGradient>
+  <radialGradient id="haze" cx=".5" cy=".55" r=".5">
+    <stop stop-color="#fee290" stop-opacity=".84"/><stop offset=".58" stop-color="#ffa72d" stop-opacity=".21"/>
+    <stop offset="1" stop-color="#e45d15" stop-opacity="0"/>
+  </radialGradient>
+  <path id="spark" d="M0 -18L3 -3L14 0L3 3L0 18L-3 3L-14 0L-3 -3Z"/>
+</defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<path fill="#dfffd7" opacity=".062" d="M-5 72L254 289L121 0H75L167 170L-4 16Z M-5 142L264 280L0 102Z M421 0L278 264L494 0Z M512 433L240 252L512 377Z"/>
+<g fill="none">
+  <path stroke="#88deca" opacity=".25" stroke-width="2" d="M-7 356Q129 535 411 336T533 64M-17 282Q161 538 474 210"/>
+  <path stroke="#70d2c3" opacity=".18" stroke-width="5" d="M-35 249Q74 485 325 391T576 34"/>
+  <path stroke="#d8b479" opacity=".28" stroke-width="2" d="M83 497Q420 482 536 212"/>
+</g>
+<rect width="512" height="512" fill="url(#haze)"/>
+<g xmlns:xlink="http://www.w3.org/1999/xlink" fill="#ffedb2">
+  <use xlink:href="#spark" transform="translate(73 114)"/>
+  <use xlink:href="#spark" transform="translate(453 333) scale(.76)"/>
+  <use xlink:href="#spark" transform="translate(53 358) scale(.56)"/>
+  <use xlink:href="#spark" transform="translate(334 61) scale(.48)"/>
+  <circle cx="46" cy="254" r="3"/><circle cx="39" cy="287" r="2.4"/>
+  <circle cx="394" cy="441" r="3.5"/><circle cx="409" cy="424" r="2.2"/>
+  <circle cx="138" cy="468" r="2.4"/><circle cx="464" cy="303" r="2.4"/>
+  <circle cx="140" cy="72" r="2.8"/><circle cx="107" cy="90" r="1.7"/>
+</g>
+<g transform="translate(33 27) scale(.89)" id="lantern"></g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<title>无尽公会 · 钥匙灯 · 小尺寸</title>
+<defs>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2=".25">
+    <stop stop-color="#d78840"/><stop offset=".2" stop-color="#fff2ad"/><stop offset=".54" stop-color="#cc782b"/>
+    <stop offset=".84" stop-color="#ffdd84"/><stop offset="1" stop-color="#ee9a41"/>
+  </linearGradient>
+  <linearGradient id="jade" x1=".15" y1="0" x2=".54" y2=".94">
+    <stop stop-color="#adffdd"/><stop offset=".38" stop-color="#2b948e"/><stop offset=".85" stop-color="#0c384a"/>
+    <stop offset="1" stop-color="#116878"/>
+  </linearGradient>
+  <radialGradient id="fire" cx=".48" cy=".4" r=".6">
+    <stop stop-color="#ffffcc"/><stop offset=".49" stop-color="#ffdc6a"/><stop offset=".78" stop-color="#f6821b"/>
+    <stop offset="1" stop-color="#a12f13"/>
+  </radialGradient>
+</defs>
+<g stroke="#111327" stroke-linejoin="round" stroke-width="1.15">
+  <path d="M18 5C22 7 27 5 30 2Q30 7 27 8L31 14L28 13L27 16L20 9Z" fill="#d73624"/>
+  <path d="M11.5 6C9 .12 21 .12 18.5 6" fill="none" stroke-width="2.8"/>
+  <path d="M11.5 6C9 .12 21 .12 18.5 6" fill="none" stroke="url(#gold)" stroke-width="1.25"/>
+  <path d="M4 11L26 11L23 25L15 30L7 25Z" fill="url(#gold)"/>
+  <path d="M6 11L24 11L22 24L15 27L8 24Z" fill="url(#fire)"/>
+  <path d="M15 11L19 13L21 17L19 20L16 22L16 23H19V25H16V27H14V22L11 20L9 17L11 13Z" fill="url(#gold)" stroke="#411b1c" stroke-width="1"/>
+  <path d="M11 5L19 5L22 7L28 10L27 12L15 11L3 12L2 10L8 7Z" fill="url(#jade)"/>
+  <path d="M6 22Q15 28 24 22L25 27L15 31L5 27Z" fill="url(#gold)"/>
+</g>
+<path fill="#ff9560" d="M19 6Q25 6 29 3Q28 7 19 6Z M24 8L28 9L30 13Z"/>
+<path d="M5 12L8 13L9 23L7 21Z M25 12L22 13L21 23L23 21Z" fill="#153342"/>
+<path d="M6 13L8 14L8 20Z M24 13L22 14L22 20Z" fill="#fff1ab"/>
+<path d="M15 12L18 14L20 17L18 20L15 21L12 20L10 17L12 14Z" fill="#62210e"/>
+<circle cx="15" cy="17" r="3.5" fill="#ff8b10"/>
+<path fill="#ffffd3" d="M15 11L16.5 15.5L20.5 17L16.5 18.5L15 22L13.5 18.5L9.5 17L13.5 15.5Z"/>
+<path fill="url(#gold)" d="M2 10L12 9L11 5L19 5L18 9L28 10L26 11L15 10L4 11Z"/>
+<path d="M12 6L15 4L18 6L15 11Z" fill="#0b2436" stroke="#ffcb77" stroke-width=".8"/>
+<path d="M13 6L15 5L17 6L15 9Z" fill="#68ebd7"/>
+<path d="M14 6L15 5L15 8Z" fill="#fffbba"/>
+<path d="M6 25L15 27L24 25L15 29Z" fill="#124151"/>
+<path d="M15 25L18 27L15 31L12 27Z" fill="url(#jade)" stroke="#132332" stroke-width="1"/>
+<path d="M15 26L16 27L15 29L14 27Z" fill="#caffe2"/>
+</svg>

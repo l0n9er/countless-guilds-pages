@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 960 540">
+<defs>
+ <radialGradient id="field"><stop stop-color="#e3bc63"/><stop offset=".64" stop-color="#98a54d"/><stop offset="1" stop-color="#466c45"/></radialGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#b67b47"/><stop offset=".44" stop-color="#f4ce86"/><stop offset="1" stop-color="#cc924f"/></linearGradient>
+ <linearGradient id="sun" x2=".25" y2="1"><stop stop-color="#fff6b0" stop-opacity=".35"/><stop offset="1" stop-color="#fff5ba" stop-opacity="0"/></linearGradient>
+ <g id="oak">
+  <ellipse rx="94" ry="26" fill="#123432" opacity=".5"/>
+  <path fill="#432e32" d="M-32 0L-15-13L-10-70L-49-112L-47-128L-5-92L11-148L28-148L23-93L59-114L14-49L19-12L33 1Z"/>
+  <path fill="#99583c" d="M-17-4L-10-12L-6-68L-28-98L2-72L4-19Z"/>
+  <path fill="#193e37" d="M-85-74L-108-105L-100-143L-76-155L-71-183L-38-206L-9-201L16-219L53-208L72-180L70-160L99-144L103-105L73-76L42-71L17-52L-19-56L-36-69Z"/>
+  <path fill="#347052" d="M-84-95L-108-112L-100-143L-76-155L-71-183L-38-206L-9-201L16-219L53-208L72-180L70-160L99-144L86-119L66-118L55-98L23-90L7-76L-18-81L-37-109L-61-93Z"/>
+  <path fill="#709147" d="M-108-112L-101-145L-75-156L-70-185L-37-209L-9-201L16-219L53-208L70-180L40-189L15-169L-6-173L-29-143L-57-146L-78-118Z M-27-119L8-140L31-136L56-153L81-145L62-129L36-125L6-101Z"/>
+  <path fill="#bcc457" d="M-75-157L-70-185L-37-209L-9-201L-37-198L-46-174Z M-15-187L16-219L53-208L22-205Z M-105-129L-99-148L-80-151Z"/>
+ </g>
+ <g id="rail"><path d="M0 4H123V15H0Z M0 26H123V34H0Z" fill="#744638"/><path d="M0 4H123M0 26H123" stroke="#f2c078" stroke-width="4"/><path d="M-6-7L0-12L7-7V43H-6Z" fill="#522f29"/><path d="M-5-6H0V35H-5Z" fill="#bc7847"/></g>
+ <g id="tuft"><path d="M0 0L-12-14L-1-8L3-19L5-5L15-12L7 0Z" fill="#f3de78"/><circle cx="-7" cy="-18" r="4" fill="#fff4c6"/></g>
+</defs>
+<path fill="url(#field)" d="M0 0H960V540H0Z"/>
+<path d="M0 140Q470 80 960 155M0 465Q450 397 960 465" stroke="#d4bd55" stroke-width="62" fill="none" opacity=".38"/>
+<path d="M0 241Q188 205 375 235T742 229L960 213V398Q752 374 555 399T212 385L0 410Z" fill="#907443"/>
+<path d="M0 247Q180 220 382 244T740 238L960 222V390Q762 368 550 391T205 379L0 402Z" fill="url(#road)"/>
+<path d="M0 278Q180 249 382 275T740 270L960 254M0 366Q170 339 391 359T740 350L960 354" fill="none" stroke="#a96942" stroke-width="7" opacity=".57"/>
+<path d="M0 310Q194 274 379 313T740 307L960 288" fill="none" stroke="#ffda94" stroke-width="22" opacity=".55"/>
+<g opacity=".72"><use xlink:href="#rail" x="143" y="-8"/><use xlink:href="#rail" x="266" y="-8"/><use xlink:href="#rail" x="389" y="-8"/><use xlink:href="#rail" x="512" y="-8"/><use xlink:href="#rail" x="635" y="-8"/><use xlink:href="#rail" x="758" y="-8"/></g>
+<path fill="url(#sun)" d="M216 0H440L842 540H657Z M467 0H522L910 540H878Z"/>
+<use xlink:href="#oak" x="144" y="85"/><use xlink:href="#oak" x="808" y="82"/>
+<use xlink:href="#oak" x="40" y="211"/><use xlink:href="#oak" x="929" y="201"/>
+<use xlink:href="#tuft" x="177" y="208"/><use xlink:href="#tuft" x="780" y="206"/><use xlink:href="#tuft" x="160" y="441"/><use xlink:href="#tuft" x="808" y="462"/>
+<use xlink:href="#oak" x="45" y="622"/><use xlink:href="#oak" x="927" y="630"/>
+<use xlink:href="#oak" x="166" y="701"/><use xlink:href="#oak" x="789" y="702"/>
+</svg>

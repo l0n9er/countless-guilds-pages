@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1200 510">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#70b9be"/><stop offset=".45" stop-color="#ffe4ac"/></linearGradient>
+ <radialGradient id="dust"><stop stop-color="#edc486"/><stop offset="1" stop-color="#996046"/></radialGradient>
+ <radialGradient id="lamp"><stop stop-color="#ffda76"/><stop offset="1" stop-color="#ff8c31" stop-opacity="0"/></radialGradient>
+ <g id="cliff">
+  <path fill="#524755" d="M0 184V61L63 5 175 0 241 38 299 39 351 95 372 188 314 210 244 194 81 213Z"/>
+  <path fill="#907676" d="M0 64L64 9 164 6 141 88 104 138 115 191 40 192Z"/>
+  <path fill="#d09d7c" d="M0 60L58 4 172 0 145 32 64 50 44 105Z"/>
+  <path fill="#ab8777" d="M162 13L236 42 211 128 151 179 121 172 160 86Z"/>
+  <path fill="#6d5c66" d="M175 4L234 41 194 69 177 137 155 145 160 52ZM231 157L267 60 342 107 357 181 307 207Z"/>
+  <path fill="#c59578" d="M251 35L300 35 354 96 296 77 269 99 217 163Z"/>
+  <path fill="#443d4e" d="M47 193L88 114 140 110 97 131 88 195ZM185 191L271 101 247 176 280 197Z"/>
+  <path fill="#607451" d="M0 70L59 0 157 0 126 20 63 28 48 55Z"/>
+  <path fill="#afbb60" d="M11 45L64 -4 167 -1 74 14Z"/>
+ </g>
+ <g id="fir"><path fill="#285653" d="M0 0v-26l-28 7 16-28-9 4 17-31-8 3 14-40 17 43-8-5 15 32-10-3 16 27-25-8V0Z"/><path fill="#5c8c63" d="M0-102L-9-75-2-79-18-48-5-54-23-26 2-38Z"/></g>
+ <g id="stone"><path fill="#865342" d="M-20 3L2-5 29 1 20 7-9 8Z"/><path fill="#5b5258" d="M-13 0L-6-13 13-15 22-2 13 5Z"/><path fill="#b59a81" d="M-13 0L-6-13 13-15 4-3Z"/></g>
+ <g id="light"><circle r="42" fill="url(#lamp)"/><path d="M0-30V-9" stroke="#261e2a" stroke-width="3"/><path fill="#fff39f" stroke="#603929" stroke-width="3" d="M-9-9H9L7 10H-7Z"/></g>
+</defs>
+<rect width="1200" height="510" fill="url(#sky)"/>
+<circle cx="480" cy="67" r="42" fill="#fff5c0"/>
+<path fill="#88a698" d="M0 122L227 16 315 91 368 57 467 116 589 27 729 124 860 46 1200 152V292H0Z"/>
+<path fill="#ffe9c3" d="M518 79L589 27 658 75 607 58 587 73 574 59Z"/>
+<path fill="#477570" d="M0 205L158 80 315 116 361 89 488 143 698 77 812 122 932 90 1200 140V350H0Z"/>
+<use href="#fir" x="369" y="145"/><use href="#fir" x="408" y="162"/><use href="#fir" x="631" y="127"/>
+<path fill="url(#dust)" d="M0 169L529 141 1200 151V510H0Z"/>
+<path fill="#f9d495" opacity=".42" d="M210 510L627 253 438 147 579 152 811 249 511 510Z"/>
+<use href="#cliff" transform="translate(-87,-45) scale(1.34 1.2)"/><use href="#cliff" transform="translate(695,-68) scale(1.55 1.3)"/>
+<use href="#cliff" transform="translate(-241,96)"/><use href="#cliff" transform="translate(1115,106)"/>
+<path fill="#392e3a" d="M730 189L751 81 825 51 904 85 933 190Z"/>
+<path fill="#231f2c" d="M759 189L777 107 820 79 875 95 888 189Z"/>
+<g stroke="#4b302f" stroke-width="26" fill="none"><path id="gate" d="M737 195L751 66H898L910 195M711 65H943"/></g>
+<use href="#gate" stroke="#ab5d37" stroke-width="16" fill="none"/>
+<path stroke="#f3b65e" stroke-width="4" d="M707 57H944M748 80L737 179M894 80L905 179"/>
+<use href="#light" x="787" y="104"/><use href="#light" x="870" y="104"/>
+<path id="track" d="M821 168Q806 253 526 316T30 548" fill="none" stroke="#714234" stroke-width="78" stroke-dasharray="13 18"/>
+<g fill="none"><path id="rail" d="M798 166Q759 235 513 288T-24 525M844 166Q844 269 541 344T92 559" stroke="#47333a" stroke-width="11"/><use href="#rail" stroke="#c39775" stroke-width="5"/></g>
+<g stroke="#593732" fill="none"><path d="M0 18Q207 125 443 72T810 12" stroke-width="4"/><path d="M433 168V45M392 53H470M409 59L433 93 459 59" stroke-width="10"/></g>
+<path fill="#b8432a" d="M295 88l14 24 14-26M340 86l15 24 17-29M486 64l22 25 11-31"/>
+<use href="#light" x="418" y="94"/>
+<use href="#stone" x="359" y="195"/><use href="#stone" x="398" y="188"/><use href="#stone" x="1045" y="206"/><use href="#stone" x="934" y="326"/><use href="#stone" x="889" y="351"/><use href="#stone" x="261" y="396"/><use href="#stone" x="221" y="407"/>
+<use href="#cliff" transform="translate(908,437) scale(1.1)"/><use href="#cliff" transform="translate(-196,434)"/>
+<use href="#fir" x="1136" y="482"/><use href="#fir" x="1192" y="469"/><use href="#fir" x="52" y="477"/>
+</svg>

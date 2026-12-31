@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="246" viewBox="0 0 1000 246">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b5569"/><stop offset=".48" stop-color="#da8a67"/><stop offset=".73" stop-color="#fac381"/><stop offset="1" stop-color="#517276"/></linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b95936"/><stop offset="1" stop-color="#622f2b"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b49272"/><stop offset="1" stop-color="#2c5361"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ffcb62" stop-opacity=".75"/><stop offset="1" stop-color="#ffbb44" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- 傍晚，隔着河谷的采场和戏棚。 -->
+  <path fill="url(#sky)" d="M0 0h1000v246H0z"/>
+  <circle cx="595" cy="89" r="83" fill="url(#light)"/><circle cx="595" cy="89" r="43" fill="#ffdda1"/>
+  <g fill="#ffdbac" opacity=".55"><path d="M384 66q37-7 60-4 9-12 29-5 19-3 39 3l21 2zM642 46q43-15 86-10l39 5zM85 36l56-9 33 5zM494 99l50-5 48 4z"/></g>
+  <g fill="#ffe6b6"><circle cx="67" cy="55" r="2"/><circle cx="195" cy="27" r="2"/><circle cx="489" cy="24" r="1.7"/><circle cx="457" cy="42" r="1"/><circle cx="665" cy="18" r="1.5"/><circle cx="806" cy="36" r="2"/><path d="M530 18l2 6 6 2-6 1-2 6-1-6-6-1 6-2zM709 52l1.7 5 5 2-5 1-1.7 5-1-5-5-1 5-2z"/></g>
+  <path fill="#936a65" d="M0 36l85 31 43-16 67 17 82 45 113-20 37-12 56 12 57 22 47-7 20 4 46-24 41 11 52-26 51-9 67-37 86 24 50-12v157H0z"/>
+  <path fill="#515765" d="M0 43l65 7 27 24 63 2 18 17 40 7 80 45 108-42 25 2 31-9 39 24 44 7 38 12 47-13 54-20 67 4 29-16 48-10 71-49L1000 0v185H0z"/>
+  <path fill="#304951" d="M0 54l85 34 15 14 74-3 27 14 31 25 69 24 60-16 57-17 24-20 23 2 10 17 40 5 35 20 88-2 47-24 78-3 44-21 82-36 36-5 75-29v164H0z"/>
+  <path fill="url(#water)" d="M300 154h700v92H300z"/>
+  <path fill="#f4b870" opacity=".83" d="M565 157h70l-23 3h-33zm22 7h28l-10 3h-34zm-37 8h76l-53 3zm21 7h38l-6 2h-41zm-27 8h53l31 2h-72zm56 9h34l-15 3h-31zm114-30h54l-16 3h-30zm-17 7h43l-2 2h-30zm29 6h55l-20 3h-21z"/>
+  <!-- 矿车轨道，缆绳和灯。 -->
+  <path fill="#233b42" d="M0 118l102-17 55 22 83 2 60 22 46 4 76-27 48 11 53 18-73 18-99 3-55 30H0z"/>
+  <g fill="none" stroke="#273940" stroke-linecap="round"><path d="M23 30q124 80 274 48T449 87M45 22q120 63 237 41" stroke-width="3"/><path d="M89 127L119 51l33 75m-51-25h41l-33-22h25l-9 21m-31-40h57" stroke-width="7"/><path d="M434 150V93l27-1v52m-26-36 26 24m-28 0 27-24m-35-17 15-10h16l15 10z" stroke-width="5"/></g>
+  <path fill="#efad64" d="M439 95h7v10h-7zm12 0h6v10h-6zM111 63h11v8h-11zM401 132h8v5h-8zm14-4h6v7h-6zm62 11h14v6h-14z"/>
+  <g stroke="#493840" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M552 74q7 0 10 6 4-7 11-9m22-9q5-2 8 3 2-5 6-5m11 26q4 0 7 3 1-4 6-4"/></g>
+  <!-- 亮灯的巡演戏棚。 -->
+  <path fill="#253940" d="M623 158l32-20 35-4 127-29 62-3 28-28 93-17v189H787l29-22-56-13 57-23-82-23z"/>
+  <path fill="#ffba60" d="M650 153h168v5H650z"/>
+  <path fill="#ac4331" d="M671 111h120v42H671z"/><path fill="#ffdd8d" d="M679 111h12v41h-12zm22 0h11v41h-11zm23 0h17v41h-17zm30 0h12v41h-12zm22 0h10v41h-10z"/>
+  <path fill="#442d35" d="M715 153q13-20 7-41h22q-6 20 7 41z"/>
+  <path fill="#e26835" stroke="#582e31" stroke-width="3" d="M657 114q52-8 75-56 21 45 72 56l-3 6H660z"/>
+  <path fill="#ffdd8b" d="M665 115q40-7 67-57-17 37-41 57zm44 0q18-26 23-57l4 57zm46 0q-17-33-23-57 13 36 45 57z"/>
+  <path stroke="#48373b" stroke-width="3" d="M732 60V29"/><path fill="#ff9c46" d="M733 28q14-7 33 3l-11 3 8 8q-13-8-30-2z"/>
+  <circle cx="731" cy="120" r="95" fill="url(#light)" opacity=".46"/>
+  <path fill="none" stroke="#242e37" stroke-width="2" d="M635 98q67 58 174 20t170-30M688 87q-32 49-86 38"/>
+  <g fill="#ffdb75"><circle cx="647" cy="107" r="4"/><circle cx="665" cy="116" r="4"/><circle cx="692" cy="126" r="4"/><circle cx="724" cy="132" r="4"/><circle cx="753" cy="132" r="4"/><circle cx="783" cy="126" r="4"/><circle cx="812" cy="117" r="4"/><circle cx="840" cy="107" r="4"/><circle cx="865" cy="99" r="4"/><circle cx="668" cy="109" r="3"/><circle cx="630" cy="124" r="3"/><circle cx="608" cy="125" r="3"/></g>
+  <g fill="#162f34"><path d="M835 185l35-44h-20l25-31h-14l21-52 18 53h-12l22 28h-12l33 53zm60-21 24-40h-18l25-41h-15l25-69 27 72h-18l24 38h-14l41 58zM0 196l32-49H9l26-40H21l22-65 21 64H52l23 37H61l39 58z"/></g>
+  <path d="M0 216l88-10 81-1 107-5 87 10 88 1 142 20 109 3 106-31 46-22 146-25v90H0z" fill="#1a3234"/>
+  <path fill="#6e4333" d="M0 190l449 1 202 55H0z"/><path fill="#b97548" d="M0 190h449l167 46L0 221z"/><path fill="#e9a55f" d="M417 191l30 1 160 44-113-22z"/>
+  <path d="M0 202l466 3m-46 12 103 2M10 233l475 7" stroke="#462f2c" stroke-width="3"/>
+  <!-- 阿葵靠着窗台，手里拿着半张戏票。 -->
+  <path fill="#222932" d="M136 246q24-55 69-93l55-22 55 3q57 12 75 49l38 63z"/>
+  <path fill="url(#coat)" d="M147 246q21-51 64-88l79-25 51 16q42 9 49 55l20 42z"/>
+  <path fill="#eb9c58" d="M334 151q42 10 52 43l-6 1q-7-23-46-37zM176 211l8-12 21 38-2 9zm23-28 6-6 29 69h-10z"/>
+  <path fill="#f3b176" d="M273 100l-8 38 41 28 17-32 14 1 8-7 3-16 11-5-14-19-1-24-53 4z"/>
+  <path fill="#b45f40" d="M307 90l-21 7 5 43 21 11 7-17 18 1-22-6-8-13z"/>
+  <path fill="#402a2c" d="M225 112q-13-62 35-80 23-16 53-4 36 7 38 44l-23-12q-2 23-20 35l-3 42-16-13 3-27-27 34-30 8z"/>
+  <circle cx="218" cy="75" r="38" fill="#462c2d"/><path d="M191 76q15-37 48-20m-50 29q11-24 28-24m30-2q34-44 84-12m-78 27q34-13 54-32m-50 57q40-20 56-48m-68 60q8 0 36-26" fill="none" stroke="#804132" stroke-width="6" stroke-linecap="round"/>
+  <path d="M244 53q41-51 90-10l15 22-23-14-16-11-27-7z" fill="#a95235"/>
+  <path d="M242 48l-14 57 22 12 3-72z" fill="#ecad55"/><path d="M238 77l6-28m-9 40-3 12" stroke="#fadd95" stroke-width="4"/>
+  <path d="M300 107q-10-15 1-20 12-1 11 16" fill="#e49461"/><circle cx="306" cy="107" r="4.5" fill="#ffdf83"/>
+  <path fill="none" d="M332 81l10 2m-9 6 7 2m-5 29 8-2" stroke="#4b2a2e" stroke-width="3" stroke-linecap="round"/><circle cx="338" cy="92" r="2.7" fill="#372928"/>
+  <path fill="#243943" d="M249 117q55 5 76 26l12 19-26 24-94-27 8-24z"/>
+  <path fill="#466161" d="M228 127q51-9 98 22l-46-8 45 21-20 9-73-27z"/>
+  <path fill="#e3ab5f" d="M212 153q56 19 92 23l-12 7-53-10 28 73h-12z"/>
+  <path fill="#743b32" d="M323 171q45-17 70 46l39-25 22 30-33 24h-99z"/>
+  <path d="M330 175q41-16 61 45l39-28 6 6-46 32-26-35z" fill="#cf7145"/>
+  <path fill="#efb373" d="M427 198l10-21 16-8 11 4 16 19-22 24-17-1z"/>
+  <path stroke="#5b382e" stroke-width="3" fill="#ffde94" d="M450 147l29 9q-3 9 7 8l25 9-14 38-62-19z"/>
+  <path fill="none" stroke="#ae5831" stroke-width="2.5" d="M454 155l47 21-9 26-49-14zm34 33-10 3-5-11-4 7-9-7-1 10 19 6z"/>
+  <path fill="#f2ad71" stroke="#ae6141" stroke-width="2" d="M438 186l12-11q8-8 10-2l-12 17 1 12-10 6z"/>
+  <path fill="#1f3439" d="M414 201l13-12 29 30-13 13z"/>
+  <path fill="#f9bd64" d="M419 197l4-4 30 28-5 4z"/>
+  <g fill="#d9b07e" opacity=".8"><circle cx="369" cy="208" r="3"/><circle cx="358" cy="215" r="2"/><circle cx="374" cy="218" r="2"/><circle cx="346" cy="202" r="2"/><circle cx="353" cy="207" r="1.4"/></g>
+  <!-- 窗框和回声灯。 -->
+  <path fill="#24292c" d="M0 0h41v246H0zm946 0h54v246h-54zM95 0h8v81h-8z"/>
+  <circle cx="99" cy="134" r="101" fill="url(#light)"/>
+  <path d="M79 99l20-30 23 30m-42 1h40l-3 62H83z" fill="#613f31" stroke="#392c30" stroke-width="7"/>
+  <path d="M86 104h27l-3 50H89z" fill="#ffc358"/><path d="M92 144q-5-10 9-31-2 12 5 17t-4 17z" fill="#fff6ad"/>
+  <path d="M74 98h51m-47 63h42m-39 7h36" stroke="#382c2d" stroke-width="6"/>
+  <path fill="#e49b50" d="M79 96h41v3H79zm6 62h28v3H85z"/>
+</svg>

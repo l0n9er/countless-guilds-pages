@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 200 200">
+ <defs>
+  <linearGradient id="plait" x2=".35" y2=".9"><stop stop-color="#da6840"/><stop offset=".42" stop-color="#9d392d"/><stop offset="1" stop-color="#481f31"/></linearGradient>
+  <linearGradient id="cheek" x2=".28" y2=".88"><stop stop-color="#d76b4e"/><stop offset=".5" stop-color="#ffdeb0"/><stop offset="1" stop-color="#ffb67c"/></linearGradient>
+  <linearGradient id="coat" x2=".25" y2="1"><stop stop-color="#ae6779"/><stop offset="1" stop-color="#4f355a"/></linearGradient>
+  <linearGradient id="knot" x2=".2" y2=".9"><stop stop-color="#86d4dc"/><stop offset=".67" stop-color="#416e9b"/><stop offset="1" stop-color="#333963"/></linearGradient>
+ </defs>
+ <g stroke="#291d30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#d88637" d="M184 52Q211 140 137 206H124Q192 129 184 52Z"/>
+  <path d="M184 52L137 201" fill="none" stroke="#f9cf83" stroke-width="2"/>
+  <path fill="#683044" d="M27 96L12 73L20 55L30 69L33 86L30 58L40 38L50 66L44 88L54 55L67 54L59 86L50 117Z"/>
+  <path fill="#93502d" d="M14 98L61 84L97 176L48 191Z"/>
+  <path d="M20 106L58 95M26 110L58 102" stroke="#f6ba61" stroke-width="3"/>
+  <path fill="url(#plait)" d="M62 59Q18 34 16 93L7 75Q0 108 36 122L18 123Q33 148 64 145Q77 170 101 157L139 127L166 139Q178 116 169 80Q157 35 121 28Z"/>
+  <path fill="#df6941" stroke="none" d="M22 76Q21 53 51 57L41 65L35 62L30 78L27 68ZM12 97L33 118L23 114Z"/>
+  <path d="M75 114L69 151L110 182L130 155L121 112Z" fill="url(#cheek)"/>
+  <path d="M76 113L76 137L115 159L123 135L118 103Z" fill="#c76b54" stroke="none"/>
+  <path d="M23 200Q24 162 76 142L113 168L126 148Q173 155 187 200Z" fill="url(#coat)"/>
+  <path fill="none" stroke="#f5c36e" d="M33 199Q38 173 69 162L109 199M131 200L149 164L173 191"/>
+  <path fill="#522d3d" d="M43 165L61 150L112 199H84Z"/>
+  <path fill="#f6ce76" d="M60 170L74 161L89 175L75 186ZM143 174L158 181L148 198L133 192Z"/>
+  <path d="M70 124L30 138L46 148L3 174L34 181L29 196L90 152Z" fill="url(#knot)"/>
+  <path fill="url(#knot)" d="M66 129Q101 157 143 144L156 161L136 171L112 190L49 156Z"/>
+  <path d="M51 144L95 167L144 154L111 182Z" fill="#37608d" stroke="none"/>
+  <path d="M55 148Q94 168 122 160M131 157L140 155" stroke="#abdccc" stroke-width="3" fill="none"/>
+  <path fill="#ffe6ad" d="M38 156L76 165L82 176L69 185L54 177Z"/>
+  <path fill="#b86841" d="M65 166L71 175L91 168L85 157Z"/>
+  <path fill="url(#cheek)" d="M71 75Q53 62 46 82Q43 104 71 110Q79 132 119 142Q148 139 160 115L164 80L142 48L99 42Z"/>
+  <path d="M55 86Q61 85 65 92L59 94L64 99" fill="none" stroke="#ca684f" stroke-width="3"/>
+  <path fill="#d57b57" stroke="none" d="M69 101L91 76L90 60L105 72L133 59L160 79L157 62L129 38L76 40Z"/>
+  <path fill="url(#plait)" d="M39 92Q26 43 73 24L57 23Q81 6 116 23L109 11Q167 17 174 75L164 63L166 100L155 77L119 49Q110 68 79 77L75 128L64 101L64 84L53 75Z"/>
+  <path fill="#f7924e" stroke="none" d="M46 66Q55 28 107 30L95 37L82 34L83 44L70 41L68 54L62 46ZM128 34Q157 39 165 66L144 48L147 55Z"/>
+  <path d="M94 39L84 51L79 50L67 63M125 41L151 65" stroke="#f5aa5b" stroke-width="2.5" fill="none"/>
+  <path fill="#fff4be" d="M57 70Q23 50 15 3L47 19L51 34L56 25L68 48L66 70Z"/>
+  <path d="M22 12L57 59M35 32L38 23M43 40L32 38" stroke="#cb8746" stroke-width="2.5" fill="none"/>
+  <path d="M42 68L63 54L77 64L55 78Z" fill="#4e9cb2"/>
+  <path fill="#ffc967" d="M49 63L57 55L66 64L58 72Z"/>
+  <path d="M63 108L69 114L62 127L57 114Z" fill="#88d1c5"/>
+  <path d="M92 90L119 89L115 101Q100 113 92 90ZM140 90L157 84L153 98L145 100Z" fill="#fff1d7" stroke="none"/>
+  <path d="M103 89Q101 108 113 102Q117 99 116 89ZM145 87Q142 104 152 97L154 86Z" fill="#4d8055" stroke-width="2"/>
+  <path fill="#301f30" d="M88 86L95 87Q108 82 122 90L93 92ZM137 90L152 83L160 80L155 88Z" stroke="none"/>
+  <path d="M126 99L130 105L126 106" fill="none" stroke="#c46650" stroke-width="2"/>
+  <g stroke="none" fill="#fff8d6"><circle cx="108" cy="91" r="3"/><circle cx="148" cy="88" r="2.5"/></g>
+  <g stroke="none" fill="#b66543"><circle cx="92" cy="106" r="1.5"/><circle cx="98" cy="110" r="1.6"/><circle cx="105" cy="108" r="1.5"/><circle cx="143" cy="105" r="1.5"/><circle cx="151" cy="103" r="1.3"/></g>
+ </g>
+</svg>
