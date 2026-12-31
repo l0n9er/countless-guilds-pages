@@ -528,8 +528,101 @@ body:has(.landing) footer{max-width:1220px}
 .originPeople b{display:block;font:1.24rem/1.4 var(--head);color:var(--white)}
 .originPeople a[aria-current],.originPeople a:hover{background:#214646;border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .originPeople a[aria-current] b{color:var(--gold)}
+.folioSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr));gap:4px;margin:0 0 .6rem}
+.folioSteps a{color:var(--soft);padding:.56rem .2rem;text-align:center;border-bottom:2px solid var(--rule)}
+.folioSteps a:hover,.folioSteps a[aria-current]{color:var(--gold);background:#214646;border-bottom-color:currentColor}
+@media(max-width:650px){.folioSteps{grid-template-columns:repeat(3,1fr)}}
 .origin .variants{padding:0;grid-template-columns:repeat(4,minmax(0,1fr))}
 .origin .variants button{min-height:42px;padding:.32rem .12rem}
 .originBeat h2{font:1.23rem/1.5 var(--head);color:var(--mint);margin:1rem 0 .38rem}
 .originBeat p{margin:0;color:var(--white);line-height:1.75}
 @media(max-width:500px){.origin .variants{grid-template-columns:1fr 1fr}.originPeople b{font-size:1.1rem}.originBeat h2{font-size:1.12rem}.originBeat p{font-size:.96rem}}
+
+/* 整备交互提案 · 手册仅在本条目启用 */
+.refit{container-type:inline-size;margin-top:1em;--pale:#f6eace;--line:#dec27f68}
+.fitStage{display:grid;grid-template-columns:1.06fr 1fr;isolation:isolate;position:relative;gap:1.4%;padding:3% 4%;background:linear-gradient(#0b1a2299,#05131899),url(../g2/vista.png) center 52% / cover;border:1px solid var(--edge)}
+.fitHero,.fitBag{position:relative;border:1px solid #cea560a8;box-shadow:0 14px 35px #03141bb8,0 0 0 4px #08121888;isolation:isolate;font-size:clamp(15px,1.38cqw,19px);overflow:hidden}
+.fitHero{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 43%,#5d888a,#234453 55%,#132733 83%)}
+.fitHero:before{content:"";position:absolute;inset:13% 7% auto;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffdfa771 0deg .25deg,transparent .3deg 5deg);mask:radial-gradient(closest-side,transparent 90%,black 90.2% 95%,transparent 95.2%,black 96% 96.3%,transparent 96.6% 99%,black 99.3%);z-index:-2}
+.fitName,.fitTitle,.fitWorn,.fitCaption,.fitActions,.fitChanges>div{display:flex;align-items:center}
+.fitName,.fitTitle{padding:4% 6%;gap:1em;position:relative}
+.fitName{background:linear-gradient(#09202a,transparent)}
+.fitName strong,.fitTitle strong,.fitWorn b,.fitBows b{font-family:var(--head);color:var(--pale);font-weight:700}
+.fitName strong{font-size:1.95em;letter-spacing:.12em}
+.fitName span,.fitTitle span{color:var(--gold)}
+.fitBust{position:absolute;inset:7% 0 0;display:flex;align-items:end;justify-content:center;z-index:-1}
+.fitBust img{width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 18px #0e203688);mask:linear-gradient(black 60%,transparent 99%)}
+.fitSlots{display:grid;grid-template-columns:17% 17%;justify-content:space-between;gap:clamp(6px,1cqw,14px) 0;padding:0 5%}
+.fitStage button{border-radius:3px;color:var(--white);line-height:1.45}
+.fitStage button:focus-visible,.fitCaption button:focus-visible{outline:3px solid #fdedb8;outline-offset:2px}
+.fitSlots button,.fitBows button{aspect-ratio:1;position:relative;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#345364,#0c202c 80%);box-shadow:inset 0 0 0 3px #0b1920,0 4px 10px #060d164d}
+.fitSlots .relic{width:83%}
+.fitSlots button.selected,.fitBows button.preview,.fitStage button:not(:disabled):hover{border-color:#f8d997;box-shadow:inset 0 0 0 2px #ffdb9028,0 0 14px #e2bd7840}
+.fitBows button.preview:before,.fitSlots button.selected:before{content:"";width:9px;height:9px;position:absolute;transform:rotate(45deg);top:-5px;left:calc(50% - 5px);background:#f9da94}
+.fitDragging [data-slot="0"]{outline:3px solid #86f0c7;border-color:#9df6cf}
+.fitWorn{gap:1em;justify-content:center;padding:3.7% 0;background:linear-gradient(transparent,#08181ff0 32%);text-shadow:0 2px 4px #05101b}
+.fitWorn span{color:var(--mint)}
+.fitWorn b{font-size:1.3em}
+.fitBag{padding:0 6% 5%;background:linear-gradient(145deg,#203c43f5,#0a1b26fa 60%)}
+.fitTitle{padding:4% 0;margin-bottom:5%;border-bottom:1px solid var(--line);justify-content:space-between}
+.fitTitle strong{letter-spacing:.1em;font-size:1.42em}
+.fitBows{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.fitBows button{flex-direction:column;gap:0;aspect-ratio:auto;padding:5% 0;cursor:grab}
+.fitBows .relic{width:63%}
+.fitBows b{font-size:1.08em}
+.fitBows small{height:1.52em;color:#ffdb93;font-size:max(13px,.85em)}
+.fitBows button.equipped{background:radial-gradient(#24615a,#0b2d32);border-color:#79c6b0}
+.fitBows .equipped small{color:#9ce6c9}
+.fitChanges{margin:4% 0}
+.fitChanges>div{gap:.62em;padding:.27em 0;color:#dfe5e0}
+.fitChanges b{font-weight:500}
+.fitChanges>div>:first-child{margin-left:auto}
+.fitChanges i{font-style:normal;color:#8ba3a7}
+.fitChanges .plus b{color:#90f0c9}
+.fitChanges .minus b,.fitLink.blocked b{color:#ffa991}
+.fitScale{display:flex;gap:3px;width:32%}
+.fitScale i{flex:1;height:6px;background:#374a52}
+.fitScale .hit{background:#e3c488}
+.fitScale .gain{background:#8ce6c7}
+.fitScale .loss{background:repeating-linear-gradient(-45deg,#c37b66 0 2px,#5c3739 2px 4px)}
+.fitLink,.fitRules button{width:100%;justify-content:start;text-align:left;gap:.58em;background:#23433f90;border:1px solid #85cbb43b;padding:2% 2.5%;color:var(--mint)}
+.fitLink.blocked{background:#532e2e80;border-color:#c9836478}
+.fitLink b,.fitRules b{margin-left:auto;color:var(--mint);font-weight:500}
+.fitLink i:last-child{font-style:normal;font-size:1.4em}
+.fitLink .relic,.fitRules .relic{width:2.05em}
+.fitRules{padding:.6em 0}
+.fitRules>div{font-size:.86em;color:var(--gold);padding:.3em 0 .7em}
+.fitRules button{margin-top:3px}
+.fitRules button[aria-pressed="true"]{border-color:var(--mint)}
+.fitActions{gap:4%;margin-top:5%}
+.fitActions button{padding:.72em;border:1px solid var(--line)}
+.fitActions .fitBack{flex:1}
+.fitActions .fitUse{flex:2;font-family:var(--head);font-weight:700;color:#27211b;background:linear-gradient(120deg,#f4dea7,#d4ac69);box-shadow:inset 0 0 0 2px #62462540}
+.fitStage button:disabled{color:#a5b6b9;background:#15232b;border-color:#425256;cursor:default;box-shadow:none}
+.fitCaption{font-size:.94rem;color:var(--soft);justify-content:space-between;gap:1em;padding:.8em 0}
+.fitCaption button{color:var(--gold);flex-shrink:0;min-height:40px}
+@container (max-width:850px){
+ .fitStage{padding:2%}
+ .fitHero,.fitBag{font-size:14px}
+ .fitBag{padding:0 4% 4%}
+ .fitBows b{font-size:1em}
+}
+@container (max-width:690px){
+ .fitStage{grid-template-columns:1fr;gap:10px;padding:2.5%}
+ .fitHero{height:clamp(180px,58cqw,256px)}
+ .fitSlots{position:absolute;grid-template-columns:repeat(4,1fr);width:51%;gap:6px;padding:0;left:4%;bottom:26%}
+ .fitBust{left:46%;right:-5%}
+ .fitName{padding:1.5% 4%;gap:.5em;font-size:.9em}
+ .fitName strong{font-size:1.52em}
+ .fitWorn{justify-content:start;padding:3% 4%}
+ .fitWorn b{font-size:1.1em}
+ .fitTitle{padding:2% 0;margin-bottom:3%}
+ .fitTitle strong{font-size:1.22em}
+ .fitBows .relic{max-width:65px}
+ .fitChanges,.fitActions{margin:2.6% 0}
+ .fitActions{margin-bottom:0}
+ .fitActions button{padding:.8em .1em}
+ .fitLink,.fitRules button{gap:.38em;padding:2%;font-size:clamp(13px,4.2cqw,15px)}
+ .fitCaption{font-size:.86rem}
+}
+@media print{.refit{display:none}}

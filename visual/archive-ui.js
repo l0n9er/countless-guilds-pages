@@ -159,6 +159,12 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-folio-first","asset-folio-old-first"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-folio-hover","asset-folio-home"],"labels":["看井口集合的备份","看交班前"]},
+ {"ids":["asset-folio-found","asset-folio-old-found"],"labels":["看新版结果","看旧版结果"]},
+ {"ids":["asset-folio-compare","asset-folio-narrow"],"labels":["看主备差异","看小窗名单"]},
+ {"ids":["asset-folio-one","asset-folio-backup"],"labels":["看同名两份","只看上次备份"]},
+ {"ids":["asset-folio-saved","asset-folio-focus"],"labels":["看保存回执","看收起后焦点"]},
  {"ids":["asset-shelf-first","asset-shelf-next"],"labels":["看第一页","看下一页"]},
  {"ids":["asset-shelf-query","asset-shelf-empty"],"labels":["看搜索结果","看没有结果"]},
  {"ids":["asset-shelf-both","asset-shelf-backups"],"labels":["看同名主备","看备份页"]},
@@ -247,9 +253,27 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
+ if(t.id==="asset-refit-nico")return refitNico()
  if(t.origin)return wireOrigin(t,v)
  const pair=archivePairs.find(p=>p.ids.includes(t.id))
  if(!pair)return
+ if(t.id.startsWith('asset-folio-')){
+  const steps=[['first','新旧总览'],['hover','指向预览'],['found','按地点找'],['compare','恢复对照'],['one','同名主备'],['saved','另存定位']]
+  const nav=document.createElement('div')
+  nav.setAttribute('role','navigation')
+  nav.className='folioSteps'
+  nav.setAttribute('aria-label','公会见闻分项审阅')
+  for(const [key,label] of steps){
+   const entry=byId.get('asset-folio-'+key)
+   if(!entry)continue
+   const link=document.createElement('a')
+   link.href=linkTo(entry,0)
+   link.textContent=label
+   if(pair.ids.includes(entry.id))link.setAttribute('aria-current','page')
+   nav.append(link)
+  }
+  $('.left .imageTop').before(nav)
+ }
  const next=1-pair.ids.indexOf(t.id),target=byId.get(pair.ids[next])
  if(!target||target.views[0]?.kind!==v.kind)return
  const video=$('.media .film'),timing=archiveData.timing?.[v.key],other=archiveData.timing?.[target.views[0].key]
@@ -407,4 +431,127 @@ function archivePrint(){
    return `<article><h3>${escapeHtml(t.label)} · ${r.stale?'需复审':gradesUI[r.vote]}</h3><p>${escapeHtml(t.section)} · ${escapeHtml(referenceText(t,r))}</p><blockquote>${escapeHtml(r.note)}</blockquote></article>`
   }).join('')}</section>`
  }).join('')
+}
+
+// 手册中的独立交互稿。道具与画稿来自公开图集，试换只保留到离开本条目。
+function refitNico(){
+ const arms=['猎弓','远弦弓','短弓']
+ const wear=[['主武器','猎弓','猎弓'],['头饰','蓝羽发簪','pin'],['护甲','海蓝鳞甲','scale'],['披风','绯叶短披风','mantle'],
+  ['下装','行旅长裤','breeches'],['靴子','踏蓝靴','indigo'],['指环','翠枝戒','band'],['饰品','铰盘扣','capstan']]
+ const ranges=[4,5,3]
+ const wrap=document.createElement('div')
+ wrap.className='refit'
+ wrap.innerHTML=`
+ <section class="fitStage" aria-label="妮可换弓交互稿">
+  <div class="fitHero">
+   <div class="fitName"><strong>妮可</strong><span>猎弓手　/　突破</span></div>
+   <div class="fitBust"><img src="../g2/nico.png" alt="蓝羽发簪的妮可" draggable="false"></div>
+   <div class="fitSlots">${wear.map(([place,name,key],i)=>`<button data-slot="${i}" aria-label="${place} · ${name}" title="${place} · ${name}">${relic(key)}</button>`).join('')}</div>
+   <div class="fitWorn"><span>主武器</span><b>猎弓</b></div>
+  </div>
+  <div class="fitBag">
+   <div class="fitTitle"><strong>随身背包</strong><span>主武器</span></div>
+   <div class="fitBows">${arms.map((key,i)=>`<button data-arm="${i}" draggable="true">${relic(key)}<b>${key}</b><small></small></button>`).join('')}</div>
+   <div class="fitChanges" aria-live="polite" aria-atomic="true"></div>
+   <button class="fitLink" aria-expanded="false"></button>
+   <div class="fitRules" hidden>
+    <div>个人战术　·　第一顺位</div>
+    <button data-rule="0">${relic('pull')}<span>精英在场</span>→  横牵 <b></b></button>
+    <button data-rule="1">${relic('interrupt')}<span>敌人蓄力</span>→  打断 <b></b></button>
+   </div>
+   <div class="fitActions"><button class="fitBack">↶　撤销</button><button class="fitUse"></button></div>
+  </div>
+ </section>
+ <div class="fitCaption"><span>交互提案　·　仅试换主武器与第一条战术</span><button>批注 ↓</button></div>`
+ $('.reader').before(wrap)
+ $('.left .imageTop small').textContent='标注底图　·　换弓前'
+ const get=q=>wrap.querySelector(q),all=q=>Array.from(wrap.querySelectorAll(q))
+ const slots=all('[data-slot]'),bows=all('[data-arm]'),rules=all('[data-rule]')
+ const link=get('.fitLink'),back=get('.fitBack'),use=get('.fitUse'),tray=get('.fitRules')
+ let arm=0,rule=0,preview=1,inspected=0,dragged=null
+ const history=[]
+ function inspect(i){
+  const [part,name]=wear[i]
+  get('.fitWorn span').textContent=part
+  get('.fitWorn b').textContent=i?name:arms[arm]
+  slots.forEach((s,j)=>s.classList.toggle('selected',i===j))
+ }
+ function changes(){
+  const id=preview
+  const blocked=id===1&&rule===0
+  const value=(v,b)=>v===b?'<b>'+b+'</b>':`<span>${v}</span><i>→</i><b>${b}</b>`
+  const speed=i=>i===2?'轻快':'常速'
+  const span=i=>['标准','远','近'][i]
+  const change=(a,b)=>b===a?'':b>a?'plus':'minus'
+  const bar='<span class="fitScale" aria-hidden="true">'+[1,2,3,4,5].map(k=>`<i class="${k<=ranges[id]?k<=ranges[arm]?'hit':'gain':k<=ranges[arm]?'loss':''}"></i>`).join('')+'</span>'
+  get('.fitChanges').innerHTML=`
+   <div class="${change(ranges[arm],ranges[id])}">普攻射程 ${bar} ${value(span(arm),span(id))}</div>
+   <div class="${change(arm===2,id===2)}">移动速度 ${value(speed(arm),speed(id))}</div>
+   <div class="${change(arm!==1,id!==1)}">横牵 ${value(arm===1?'停用':'可用',id===1?'停用':'可用')}</div>`
+  bows.forEach((b,i)=>{
+   b.classList.toggle('preview',i===id)
+   b.classList.toggle('equipped',i===arm)
+   b.setAttribute('aria-pressed',i===preview)
+   b.querySelector('small').textContent=i===arm?'✓ 已装备':i===id?'预览':''
+  })
+  link.classList.toggle('blocked',blocked)
+  link.innerHTML=relic(rule?'interrupt':'pull')+`<span>${rule?'敌人蓄力 → 打断':'精英在场 → 横牵'}</span><b>${blocked?(arm===id?'已暂停':'将暂停'):'生效'}</b><i aria-hidden="true">${tray.hidden?'›':'⌄'}</i>`
+  rules.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',i===rule)
+   b.querySelector('b').textContent=i===rule?'✓':i===0&&id===1?'暂停':''
+  })
+  use.textContent=id===arm?'已装备 · '+arms[id]:'换上'+arms[id]
+  use.disabled=id===arm
+  back.disabled=history.length===0
+ }
+ function restore(a,r){
+  arm=a;rule=r;preview=arm;inspected=0
+  slots[0].innerHTML=relic(arms[arm])
+  slots[0].title='主武器 · '+arms[arm]
+  slots[0].setAttribute('aria-label',slots[0].title)
+  inspect(0);changes()
+ }
+ function apply(a,r){
+  if(a===arm&&r===rule)return
+  history.push([arm,rule])
+  restore(a,r)
+ }
+ function choose(i){
+  preview=i;inspected=0;inspect(0);changes()
+ }
+ slots.forEach((s,i)=>{
+  s.onclick=()=>{inspected=i;inspect(i);if(!i)bows[preview].focus({preventScroll:true})}
+  s.onpointerenter=()=>inspect(i)
+  s.onpointerleave=()=>inspect(inspected)
+  s.onfocus=()=>inspect(i)
+  s.onblur=()=>inspect(inspected)
+ })
+ function endDrag(){dragged=null;wrap.classList.remove('fitDragging')}
+ bows.forEach((b,i)=>{
+  b.onclick=()=>choose(i)
+  b.ondblclick=()=>apply(i,rule)
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&dragged===null)choose(i)}
+  b.onfocus=()=>choose(i)
+  b.ondragstart=e=>{choose(i);dragged=i;e.dataTransfer.setData('text/plain',arms[i]);wrap.classList.add('fitDragging')}
+  b.ondragend=endDrag
+  b.onkeydown=e=>{
+   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();bows[(i+(e.key==='ArrowRight'?1:2))%3].focus()}
+  }
+ })
+ slots[0].ondragover=e=>{if(dragged!==null)e.preventDefault()}
+ slots[0].ondrop=e=>{if(dragged===null)return;e.preventDefault();apply(dragged,rule);endDrag()}
+ link.onclick=()=>{tray.hidden=!tray.hidden;link.setAttribute('aria-expanded',!tray.hidden);changes()}
+ rules.forEach((b,i)=>b.onclick=()=>{
+  if(i!==rule){history.push([arm,rule]);rule=i}
+  tray.hidden=true;link.setAttribute('aria-expanded',false);changes();link.focus({preventScroll:true})
+ })
+ use.onclick=()=>{apply(preview,rule);link.focus({preventScroll:true})}
+ back.onclick=()=>{if(history.length)restore(...history.pop())}
+ get('.fitCaption button').onclick=()=>$('#note').focus()
+ wrap.onkeydown=e=>{
+  if(e.key!=='Escape')return
+  e.preventDefault()
+  if(!tray.hidden){link.click();link.focus()}else choose(arm)
+ }
+ inspect(0);changes()
 }
