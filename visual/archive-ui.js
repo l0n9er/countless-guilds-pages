@@ -142,6 +142,7 @@ function movieFrameTime(timing,pos,duration){
 }
 // 同一段实录的新旧版本，或同一份订单在相同节点的两种选择。两边独立审阅。
 const archivePairs=[
+ {ids:['asset-return-prior','asset-return-south'],labels:['旧版首帧','新版首帧']},
  {ids:['asset-follow-ride','asset-formation-ride'],labels:['旧版同帧','新版同帧']},
  {ids:['asset-follow-south','asset-formation-south'],labels:['旧版对照','新版对照']},
  {ids:['asset-fork-passed','asset-fork-changed'],labels:['切到北桥','切到南桥']},
