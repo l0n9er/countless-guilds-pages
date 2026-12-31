@@ -159,6 +159,9 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-shelf-first","asset-shelf-next"],"labels":["看第一页","看下一页"]},
+ {"ids":["asset-shelf-query","asset-shelf-empty"],"labels":["看搜索结果","看没有结果"]},
+ {"ids":["asset-shelf-both","asset-shelf-backups"],"labels":["看同名主备","看备份页"]},
  {"ids":["asset-resume-start","asset-resume-old-start"],"labels":["看新版","看旧版"]},
  {"ids":["asset-resume-slots","asset-resume-old-slots"],"labels":["看新版","看旧版"]},
  {"ids":["asset-resume-named","asset-resume-compact"],"labels":["看命名档","看默认入口"]},
