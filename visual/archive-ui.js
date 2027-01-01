@@ -59,6 +59,8 @@ function assetArt(t){
  const v=t.views[0]
  if(v.kind==='glyph')return assetGlyph(v.key)
  if(v.kind==='audio')return `<div class="listen">${wave(t)}<b>▶</b></div>`
+ const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
+ if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.kind==='movie')return `<video muted playsinline preload="metadata" src="${v.asset}#t=0.38"></video><i class="play">▶</i>`
  return `<img loading="lazy" alt="" decoding="async" src="${v.asset}">`
 }
@@ -157,6 +159,9 @@ function movieFrameTime(timing,pos,duration){
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 // 两次同档出勤的分支时长不同。帧号从零开始，分支分别按实际操作和回执定位。
 const routeChapters={
+ 'realm/guild.mp4':{frames:[0,47,80,128,227,275,333,350,432,553,679],labels:['公会','远行','领航员','熟手','生产街','炼油棚','接单','货源','回执','搭运','银礁城'],fps:15,count:702},
+ 'qixia/stairs.mp4':{frames:[0,161,273,367,420,464,528,611,834,920,1189],labels:['公会','钟门','柳井','绣绷','歇脚','归家','桑绵','二楼','木匠家','玩具阁','出巷'],fps:15,count:1206},
+ 'qixia/trade.mp4':{frames:[0,161,178,344,389,534,674,721,881,940,974,1175],labels:['公会','钟门','商路','蚕房','买茧','织绸','印花','取货','交货','入账','歇脚','次日'],fps:15,count:1206},
  'qixia/walk.mp4':{frames:[0,161,285,322,371,434,476,535,585,622],labels:['驿路','钟门','柳井里','空院','绣绷','歇脚','夜归','桑绵','缪绫','出门'],fps:15,count:638},
  'realm/echo.mp4':{frames:[0,147,279,491,654,967,1319,1696,1986],labels:['出发','商街','牧人家','风草坡','托雅','柳橙','杜芙','平安信','回公会'],fps:20,count:1998},
  'realm/skills.mp4':{frames:[0,20,60,96,140],labels:['开场','归牧','鸣镝','错钟','恢复行动'],fps:30,count:201},
@@ -857,7 +862,7 @@ function wireAssetMovie(v){
 }
 function assetSample(v,t){
  if(v.kind==='sprite'&&t.performer)return personSample(v,t.performer)
- if(t.cat==='residents')return '<button class="picture localResident" data-act="zoom" aria-label="放大像素人物">'+pic(v.asset,escapeHtml(t.label))+'</button>'
+ if(t.cat==='residents'&&(!t.id.startsWith('asset-qcity-')||v===t.views[0]))return '<button class="picture localResident" data-act="zoom" aria-label="放大像素人物">'+pic(v.asset,escapeHtml(t.label))+'</button>'
  if(v.kind==='glyph')return `<div class="bigGlyph">${assetGlyph(v.key)}</div>`
  if(v.kind==='movie')return `<video class="film" controls playsinline preload="metadata" src="${v.asset}"></video><div class="transport"><button data-time="-1">‹ 上一帧</button><button data-act="slow">慢放</button><button data-time="1">下一帧 ›</button></div>`
  if(v.kind==='audio'){
@@ -1057,11 +1062,12 @@ function refitNico(){
 
 // 远行名册沿用审阅项的稳定 ID。地区、城镇和检索页共享同一份票与批注。
 const realmBook=archiveData.realm
+const guildRun=inventory.filter(t=>t.id.startsWith('asset-realm-run-'))
 const journeySteps=inventory.filter(t=>t.id.startsWith('asset-realm-trip-'))
 const lampSteps=inventory.filter(t=>t.id.startsWith('asset-realm-lamp-'))
 const waterSteps=inventory.filter(t=>t.id.startsWith('asset-realm-water-'))
 const echoSteps=inventory.filter(t=>t.id.startsWith('asset-realm-echo-'))
-const realmRoute=t=>[echoSteps,waterSteps,lampSteps,journeySteps].find(route=>route.includes(t))
+const realmRoute=t=>[guildRun,echoSteps,waterSteps,lampSteps,journeySteps].find(route=>route.includes(t))
 const realmPoint=(kind,i)=>byId.get('asset-realm-'+kind+i)
 const realmWorkshop=city=>realmPoint('shop',city)||realmPoint('water-atelier',city)
 // 每条路线各自从 met0 起算。两座旧作坊仍用原编号，城内与剧情共用一张票。
@@ -1121,7 +1127,7 @@ const districtLabels=['生活区','住宅','生产区','工坊']
 const realmStops=realmBook.cities.map(c=>[
  ...['city','living','home','industry'].map(k=>realmPoint(k,c.id)),realmWorkshop(c.id),
  ...['issue','guild'].flatMap(k=>[0,1].map(n=>realmPoint(k,2*c.id+n))),
- ...Array.from({length:20},(_,j)=>realmPoint('npc',20*c.id+j))
+ realmPoint('field',c.id),...Array.from({length:20},(_,j)=>realmPoint('npc',20*c.id+j))
 ])
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
@@ -1129,9 +1135,9 @@ for(const batch of realmStops)for(const [index,t] of batch.entries()){
   land:['街面','地图近景','改造前','上批街面'],rooms:['会馆','外地支援','改造前'],
   events:['当地陈列','邻城收货'],residents:['场景像素造型']
  }[t.cat]
- t.views.forEach((v,i)=>v.name=views[i])
+ t.views.forEach((v,i)=>v.name=v.asset.includes('before-map')?'地图改造前':index===9?'工坊委托':views[i])
 }
-let farRegion='',farQuery='',farPending=false,browsingTown=-1
+let farScale='',farRegion='',farQuery='',farPending=false,browsingTown=-1
 // 从城内进旧工坊时沿街走，从分镜进时延续剧情的上一项和下一项。
 function realmContext(t){
  const city=realmTown(t)
@@ -1139,7 +1145,7 @@ function realmContext(t){
 }
 function realmIndex(raw=''){
  lastListing=null
- const total=[...new Set(realmStops.flat().concat(journeySteps,lampSteps,waterSteps,echoSteps))]
+ const total=[...new Set(realmStops.flat().concat(guildRun,journeySteps,lampSteps,waterSteps,echoSteps))]
  const city=/^[0-9]+$/.test(raw)?realmBook.cities[+raw]:null
  browsingTown=city?.id??-1
  const link=(t,subtitle='',label=t.label)=>`<a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(label)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}</div>${badged(t)}</a>`
@@ -1147,16 +1153,20 @@ function realmIndex(raw=''){
  if(city){
   const bucket=realmStops[city.id]
   const street=bucket[0],districts=bucket.slice(1,5)
-  const [a,b,g,h,...residents]=bucket.slice(5)
+  const [a,b,g,h,field,...residents]=bucket.slice(5)
   const member=t=>{
    const r=row(t.id)
-   return `<article>${link(t)}<button class="seal" aria-label="勾选通过 ${t.label}" data-confirm="${t.id}" aria-pressed="${r.vote===1}">${icon('check',17)}</button></article>`
+   const who=realmBook.people[+t.id.slice('asset-realm-npc'.length)]
+   return `<article>${link(t,who.craft===who.job?'':who.craft)}<button class="seal" aria-label="勾选通过 ${t.label}" data-confirm="${t.id}" aria-pressed="${r.vote===1}">${icon('check',17)}</button></article>`
   }
-  el.innerHTML=`<section class="far">${header}<div class="farTags"><span>${city.region}　/　${city.goods}</span><a href="#realm/${(city.id+49)%50}">上一城</a><a href="#realm/${(city.id+1)%50}">下一城 →</a></div>
+  el.innerHTML=`<section class="far">${header}<div class="farTags"><span>${city.region}　/　${city.scale}　/　${city.goods}</span><a href="#realm/${(city.id+49)%50}">上一城</a><a href="#realm/${(city.id+1)%50}">下一城 →</a></div>
    <div class="farPlan">
     <div class="farSpot farMarket">${link(street,'商业区 · '+city.goods,'商街 · '+city.landmark)}</div>
     <div class="farSpot farDistricts">${districts.map((t,i)=>link(t,districtLabels[i],city.districts[i])).join('')}</div>
    </div>
+   <div class="farTags"><h2>${city.field[0]}</h2><span>${city.field[4]}　·　${city.field[7]} 月起为旺季</span></div>
+   <div class="farSpot farChoices">${link(field,city.field.slice(1,4).join(' · '),'工坊委托')}
+   <a href="${linkTo(street,1)}"><img alt="" src="${assetPath('realm/map'+city.id+'.webp')}"><div><b>${city.name} · 地图近景</b><small>外城规模　·　${city.scale}　/　对照改造前</small></div></a></div>
    ${recruitCards(null,city)}
    <div class="farTags"><h2>地方事件</h2><span>${escapeHtml(city.issue)}</span></div>
    <div class="farSpot farChoices">${[a,b].map((t,i)=>link(t,realmBook.cities[city.target].name+' · '+city.results[i])).join('')}</div>
@@ -1173,6 +1183,9 @@ function realmIndex(raw=''){
   return
  }
  el.innerHTML=`<section class="far">${header}
+ <a class="farLead" href="${linkTo(guildRun[0],0)}"><img alt="" src="${assetPath('realm/field0.webp')}">
+ <div><small>公会接单　·　${done(guildRun)} / ${guildRun.length}</small><h2>一批灯油的去向</h2><span>找熟手、接委托、随单搭运　→</span></div></a>
+ <div class="farTags"><a href="${linkTo(guildRun[3])}">查看货源</a><a href="#realm/15">双轮城</a><a href="#realm/23">双印城</a><button id="jumpTowns">按城查阅 ↓</button></div>
  ${echoChapter()}
  ${waterChapter()}
  <div class="farTags"><h2>雪夜航灯</h2><a href="${linkTo(lampSteps[0],0)}">播放招募实录　›</a><a href="${linkTo(lampSteps.find(t=>!row(t.id).vote)||lampSteps[0])}">接着看　${done(lampSteps)} / ${lampSteps.length}</a></div>
@@ -1181,16 +1194,17 @@ function realmIndex(raw=''){
  <div><small>实机走访　·　${done(journeySteps)} / ${journeySteps.length}</small><h2>从鸥灯港到银礁城</h2><span>播放实录，逐项查看接单、托付和跨城回访　→</span></div></a>
  <div class="farTags"><a href="#asset-harbor-old-film/0">改造前实录</a><a href="${linkTo(journeySteps.find(t=>!row(t.id).vote)||journeySteps[0])}">继续走访 ›</a></div>
  <div class="farTags"><h2>城市档案</h2><a href="#archive/residents">居民名册</a><a href="#archive/events">地方事件</a></div>
- <div class="findbar"><input type="search" id="farQuery" placeholder="输入城市、街区、建筑、公会或居民" aria-label="检索远行名册"><select id="farRegion" aria-label="地区"><option value="">全部地区</option>${[...new Set(realmBook.cities.map(c=>c.region))].map(region=>opt(region,region,farRegion)).join('')}</select>
+ <div class="findbar"><input type="search" id="farQuery" placeholder="城市、产业、工种、委托或人名" aria-label="检索远行名册"><select id="farRegion" aria-label="地区"><option value="">全部地区</option>${[...new Set(realmBook.cities.map(c=>c.region))].map(region=>opt(region,region,farRegion)).join('')}</select>
+ <select id="farScale" aria-label="城市规模"><option value="">全部规模</option>${['国都','省会','大城市','小城市','小城镇'].map(s=>opt(s,s,farScale)).join('')}</select>
  <button id="farPending" aria-pressed="${farPending}">只看未审完</button><button id="farReset">重置</button></div>
  <div id="farResults"></div></section>`
  function list(){
   const word=farQuery.trim()
-  const visible=realmBook.cities.filter(c=>(!farRegion||farRegion===c.region)&&(!farPending||done(realmStops[c.id])!==realmStops[c.id].length))
+  const visible=realmBook.cities.filter(c=>(!farScale||farScale===c.scale)&&(!farRegion||farRegion===c.region)&&(!farPending||done(realmStops[c.id])!==realmStops[c.id].length))
   $('#farResults').innerHTML=visible.map(c=>{
-   const items=realmStops[c.id],hits=word?items.filter(t=>t.label.includes(word)):[]
-   if(word&&!hits.length&&![c.region,c.name,c.goods,c.landmark,c.issue].some(s=>s.includes(word)))return ''
-   return `<article><a href="#realm/${c.id}"><img src="${assetPath('realm/city'+c.id+'.webp')}" loading="lazy" alt=""><div><span>${c.region}　·　${c.goods}</span><b>${c.name}<small>${done(items)} / ${items.length}</small></b><progress max="${items.length}" value="${done(items)}"></progress></div></a>
+   const items=realmStops[c.id],hits=word?items.filter(t=>t.label.includes(word)||(t.cat==='residents'&&realmBook.people[+t.id.slice('asset-realm-npc'.length)].craft.includes(word))):[]
+   if(word&&!hits.length&&![c.scale,c.region,c.name,c.goods,c.landmark,c.issue,...c.field.slice(0,6)].some(s=>s.includes(word)))return ''
+   return `<article><a href="#realm/${c.id}"><img src="${assetPath('realm/city'+c.id+'.webp')}" loading="lazy" alt=""><div><span>${c.scale}　·　${c.goods}</span><b>${c.name}<small>${done(items)} / ${items.length}</small></b><small>${c.region}　·　${c.field[0]}</small><progress max="${items.length}" value="${done(items)}"></progress></div></a>
     ${hits.slice(0,4).map(t=>`<a class="farHit" href="${linkTo(t)}">${escapeHtml(t.label)}　›</a>`).join('')}</article>`
   }).join('')||'<p class="empty">没有匹配的城市</p>'
  }
@@ -1198,9 +1212,11 @@ function realmIndex(raw=''){
  if(jump)jump.onclick=()=>{$('#farQuery').focus();$('#farQuery').scrollIntoView({block:'center'})}
  $('#farQuery').value=farQuery
  $('#farQuery').oninput=e=>{farQuery=e.target.value;list()}
+ $('#jumpTowns').onclick=()=>{$('#farQuery').focus();$('#farQuery').scrollIntoView({block:'center'})}
+ $('#farScale').onchange=e=>{farScale=e.target.value;list()}
  $('#farRegion').onchange=e=>{farRegion=e.target.value;list()}
  $('#farPending').onclick=e=>{farPending=!farPending;e.currentTarget.setAttribute('aria-pressed',farPending);list()}
- $('#farReset').onclick=()=>{farRegion=farQuery='';farPending=false;realmIndex()}
+ $('#farReset').onclick=()=>{farRegion=farScale=farQuery='';farPending=false;realmIndex()}
  list()
 }
 function realmTrail(t){
@@ -1209,7 +1225,7 @@ function realmTrail(t){
  bar.setAttribute('role','navigation')
  bar.setAttribute('aria-label','诸城远行')
  let related=""
- const trail=i<0?realmRoute(t):realmStops[i].slice(0,9)
+ const trail=i<0?realmRoute(t):realmStops[i].slice(0,10)
  const tag=x=>`<a href="${linkTo(x)}" ${x===t?'aria-current="page"':''}>${escapeHtml(x.label.replace(/^.*? · /,s=>x.cat==='rooms'?'' :s))}</a>`
  if(t.id.startsWith('asset-realm-npc')){
   const person=realmBook.people[+t.id.slice('asset-realm-npc'.length)]
@@ -1230,84 +1246,151 @@ function realmTrail(t){
  if(active)bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.clientWidth)/2
 }
 
-// 栖霞城与远行诸城分开编目。住房按家庭归档，工作地同时指到同一人物编号。
+// 街面只列入口，室内跟随本宅楼梯；同一人的工作地和住处共用一个审点。
 const qBook=archiveData.qixia,qAsset=key=>byId.get('asset-qcity-'+key)
-const qTour=inventory.filter(t=>t.id.startsWith('asset-qcity-play-')||t===qAsset('walk'))
-const qCitizens=qBook.people.map(([home,job],k)=>{
+const qFilms=['stairs','trade','walk'].map(qAsset)
+const qShots=inventory.filter(t=>t.id.startsWith('asset-qcity-play-'))
+const qTour=[...qFilms,...qShots]
+const qDoors=qBook.names.map((_,j)=>qAsset('door'+j))
+const qBase=[],qLane=[]
+for(const [i,entries] of qBook.fronts.entries())for(const base of entries){
+ for(const j of qBook.floors[base]){qBase[j]=base;qLane[j]=i}
+}
+const qCitizens=qBook.people.map(([home],k)=>{
  const t=qAsset('person'+k)
  t.views.forEach((v,j)=>v.name=(home>=0?['像素形象','住所','当班地']:['像素形象','街景'])[j])
  return t
 })
-const qBlocks=qBook.streets.map(([title],i)=>{
+const qLocals=qBook.streets.map((_,i)=>qCitizens.filter((p,k)=>{
+ const [home,job]=qBook.people[k]
+ return (home>=0?qLane[home]:-job-1)===i
+}))
+const qBlocks=qBook.fronts.map((entries,i)=>{
  const street=qAsset('street'+i)
- street.views[0].name='日间'
- street.views[1].name='傍晚'
- const locals=qCitizens.filter((_,k)=>{
-  const [home,job]=qBook.people[k]
-  return (home>=0?Math.floor(home/5):-job-1)===i
- })
- return [street,...Array.from({length:5},(_,j)=>qAsset('door'+(5*i+j))),...locals]
+ street.views.forEach((v,k)=>v.name=['日间','傍晚','改造前'][k])
+ return [street,...entries.flatMap(j=>qBook.floors[j].map(n=>qDoors[n])),...qLocals[i]]
 })
+for(const t of [...qShots,...qDoors])if(t.views.length>1){
+ t.views[0].name='当前'
+ t.views[1].name='改造前'
+}
+const qShops=Object.keys(qBook.counters).map(Number)
+const qResidents=qBook.people.filter(([home])=>home>=0).length
+const qSummary=qBook.streets.length+' 条街　·　'+qBook.fronts.flat().length+' 处入口　·　'+qDoors.length+' 间室内　·　'+qResidents+' 名住户与 '+(qCitizens.length-qResidents)+' 名行人'
+const qMembers=j=>qCitizens.filter((p,k)=>qBook.homes.includes(qBase[j])?qBook.people[k][0]===qBase[j]:qBook.people[k][1]===j)
+const qShort=t=>t.label.split(' · ').pop()
+const qLink=(t,label)=>`<a href="${linkTo(t)}">${escapeHtml(label)}</a>`
 function qixiaTrail(t){
  const block=qBlocks.findIndex(items=>items.includes(t))
  const bar=document.createElement('nav')
  bar.className='folioSteps cityVisits'
  bar.setAttribute('aria-label','栖霞城')
- const i=qCitizens.indexOf(t)
- const links=i>=0?[t,...qBook.people[i].filter(n=>n>=0).map(n=>qAsset('door'+n))]:block<0?qTour:qBlocks[block].slice(0,6)
- bar.innerHTML='<a href="#qixia">栖霞城</a>'+(block<0?'':'<a href="#qixia/'+block+'">'+qBook.streets[block][0]+'</a>')+links.map(x=>`<a href="${linkTo(x)}" ${t===x?'aria-current="page"':''}>${escapeHtml(x.label.split(' · ').pop())}</a>`).join('')
+ const person=qCitizens.indexOf(t),door=qDoors.indexOf(t)
+ let links=block<0?qTour:qBlocks[block].filter(item=>item.cat!=='residents')
+ if(person>=0){
+  const [home,work]=qBook.people[person]
+  links=home>=0?[t,...qBook.floors[home].map(j=>qDoors[j]),qDoors[work]]:[t,qBlocks[block][0]]
+ }
+ bar.innerHTML='<a href="#qixia">栖霞城</a>'+(block<0?'':'<a href="#qixia/'+block+'">'+qBook.streets[block][0]+'</a>')+links.map(x=>`<a href="${linkTo(x)}" ${t===x?'aria-current="page"':''}>${escapeHtml(x.cat==='land'?x.label.split(' · ')[0]:x.cat==='residents'?x.label:qShort(x))}</a>`).join('')
  $('.left .imageTop').before(bar)
  const target=bar.querySelector('[aria-current]')
  if(target)bar.scrollLeft=target.offsetLeft-(bar.clientWidth-target.clientWidth)/2
+ if(door<0)return
+ const base=qBase[door],floors=qBook.floors[base],shop=qBook.counters[door]
+ const line=(title,parts)=>parts.length?`<div><small>${title}</small>${parts.join('')}</div>`:''
+ const family=qBook.homes.includes(base)
+ let html=floors.length>1?line('同宅',floors.map((j,k)=>qLink(qDoors[j],(k+1)+' 层 · '+qBook.names[j].split('·').pop()))):''
+ html+=line(family?'同住':'当班',qMembers(door).map(p=>qLink(p,p.label.split(' · ')[0])))
+ if(shop){
+  const sources=new Set(),outlets=new Set()
+  for(const [,needs,product] of shop.offers)for(const j of qShops){
+   if(j===door)continue
+   for(const [,other,goods] of qBook.counters[j].offers){
+    if(goods&&needs.includes(goods))sources.add(j)
+    if(product&&other.includes(product))outlets.add(j)
+   }
+  }
+  const places=ids=>Array.from(ids,j=>qLink(qDoors[j],qBook.names[j]))
+  html+=line('货源',places(sources))+line('去向',places(outlets))
+  const sales=shop.offers.map(([verb,needs,product,minutes])=>{
+   const flow=needs.length&&product?'　'+needs.join('＋')+' → '+product:''
+   return `<p>${escapeHtml(verb+flow)}　·　${minutes} 分钟</p>`
+  }).join('')
+  html+=`<details><summary>本店业务　${shop.hours}</summary>${sales}${(shop.news||[]).map(s=>'<p>'+escapeHtml(s)+'</p>').join('')}</details>`
+ }
+ if(html)$('.reader aside .features').insertAdjacentHTML('afterend','<div class="qLinks">'+html+'</div>')
 }
 function qixiaIndex(raw){
  lastListing=null
- const i=/^(?:[0-9]|1[0-5])$/.test(raw)?Number(raw):-1
+ const i=/^\d+$/.test(raw)&&Number(raw)<qBlocks.length?Number(raw):-1
  const all=[...qTour,...qBlocks.flat()],bucket=i<0?all:qBlocks[i]
  const counter=()=>done(bucket)+' / '+bucket.length+' 项'
  const head=`<div class="sectionHead"><h1><a href="${i<0?'#home':'#qixia'}">‹　${i<0?'手册':'栖霞城'}</a>　${i<0?'栖霞城':qBook.streets[i][0]}</h1><small>${counter()}</small></div>`
- const tile=(t,title=t.label,subtitle='')=>`<article class="qt ${t.cat}"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(title)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}${badged(t)}</div></a><button class="seal" aria-label="勾选通过 ${escapeHtml(title)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button></article>`
+ const tile=(t,title=t.label,subtitle='')=>`<article class="qt ${t.cat}"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(title)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}${badged(t)}</div></a><button class="seal" aria-label="勾选通过 ${escapeHtml(t.label)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button></article>`
  const streets=qBook.streets
+ const density=j=>{
+  const fronts=qBook.fronts[j],rooms=fronts.reduce((n,k)=>n+qBook.floors[k].length,0)
+  const crowd=qLocals[j].filter(t=>qBook.people[qCitizens.indexOf(t)][0]>=0).length
+  return [fronts.length+' 处入口',rooms+' 间室内',crowd?crowd+' 位住户':'',fronts.filter(k=>qBook.counters[k]).length?fronts.filter(k=>qBook.counters[k]).length+' 家店':'' ].filter(Boolean).join(' · ')
+ }
  if(i<0){
-  const xy=[[85,44],[261,71],[422,39],[583,28],[60,177],[253,210],[462,167],[623,143],[54,309],[221,362],[439,311],[621,286],[84,477],[247,475],[423,441],[582,484]]
-  const plots=qBook.roads.flatMap((row,i)=>row.filter(n=>n>i).map(j=>{
-   const [x,y]=xy[i],dx=xy[j][0]-x,dy=xy[j][1]-y,len=Math.hypot(dx,dy)
-   const sides=[-1,1].flatMap(side=>Array.from({length:Math.floor((len-55)/13)},(_,k)=>{
-    const h=6+((i+3)*(j+2)+k*13+side)%16,off=11+((i+j)*k)%6
-    return `<rect x="${29+13*k}" y="${side<0?-h-off:off}" width="${7+(k*7+j)%5}" height="${h}" rx="1"/>`
-   }))
-   return `<g transform="translate(${x} ${y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">${sides.join('')}</g>`
-  })).join('')
-  const pin=(id,[x,y])=>`<a href="#qixia/${id}" class="qPin" style="left:${100*x/690}%;top:${100*y/530}%;--progress:${100*done(qBlocks[id])/qBlocks[id].length}%"><b>${streets[id][0]}</b><span>${done(qBlocks[id])} / ${qBlocks[id].length}</span></a>`
+  const xy=qBook.coords.map(([x,y])=>[x*2.25+39,y*2.05+32])
+  const pin=(id,[x,y])=>`<a href="#qixia/${id}" class="qPin" style="left:${100*x/690}%;top:${100*y/530}%;--progress:${100*done(qBlocks[id])/qBlocks[id].length}%" title="${density(id)}"><b>${streets[id][0]}</b><span>${done(qBlocks[id])} / ${qBlocks[id].length}</span></a>`
   const edges=qBook.roads.flatMap((row,id)=>row.filter(n=>n>id).map(n=>`M${xy[id]}L${xy[n]}`)).join(' ')
+  const steps=(title,items)=>`<details class="qSteps"><summary>${title}　<small>${items.length} 图</small></summary><div class="qGrid">${items.map(t=>tile(t)).join('')}</div></details>`
+  const tradeAt=qShots.indexOf(qAsset('play-market'))
   el.innerHTML=`<section class="qBook">${head}
-  <div class="qTitle"><p>河湾诸城　/　16 条街　·　80 处室内　·　114 人</p><a href="#realm">远行五十城 ↗</a></div>
+  <div class="qTitle"><p>${qSummary}</p><a href="#realm">远行诸城 ↗</a></div>
   <div class="qSpread"><div class="qMap"><svg viewBox="0 0 690 530" preserveAspectRatio="none" aria-hidden="true">
   <defs><pattern id="qs" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32V32" fill="none" stroke="#dac28d" opacity=".12"/></pattern></defs>
   <rect width="690" height="530" fill="url(#qs)"/>
-  <g fill="#ba9b65" opacity=".20">${plots}</g>
   <path id="qWater" d="M-20 244 Q95 279 151 345 T305 378 Q332 349 337 297 T440 245 Q555 219 701 217 M318 375 C460 430 500 333 704 390" stroke="#225264" stroke-width="50" fill="none"/>
   <use href="#qWater" style="opacity:.64" transform="translate(0 7)"/>
   <path d="${edges}" stroke="#162227" stroke-width="11" fill="none"/><path d="${edges}" stroke="#ac9463" stroke-width="3" fill="none"/>
   </svg>${xy.map((point,index)=>pin(index,point)).join('')}</div>
-  <aside><a class="qLead" href="${linkTo(qAsset('walk'),0)}"><img src="${assetPath('qixia/gate.webp')}" alt="北钟门街景"><span>▶　实机走访　/　北钟门到绣娘院</span></a>
-  <div class="qGrid pair">${qTour.slice(1).map(t=>tile(t,['进城','路口','绣绷','歇脚','夜归','交谈'][qTour.indexOf(t)-1])).join('')}</div></aside></div>
-  <div class="qTitle"><h2>沿街走访</h2><input type="search" id="qFind" placeholder="街名、店名、人名、工种" aria-label="搜索栖霞城"></div><div class="qGrid" id="qGrid"></div></section>`
+  <div class="qFilmList"><h2>实机走访</h2>${qFilms.map(t=>tile(t)).join('')}</div></div>
+  ${steps('登楼寻人',qShots.slice(0,tradeAt))}${steps('买茧与交绸',qShots.slice(tradeAt))}
+  <div class="qTitle"><h2>沿街走访</h2><input type="search" id="qFind" placeholder="街名、店名、人名、工种、货物" aria-label="搜索栖霞城"></div>
+  <div class="qTabs"></div><div class="qGrid" id="qGrid"></div></section>`
+  const choices=[['街区',[]],['住宅',qBook.homes],['楼上',qBase.flatMap((base,j)=>base===j?[]:[j])],['商铺与工坊',qShops]]
+  let mode=0
+  $('.qTabs').innerHTML=choices.map(([title,items],k)=>`<button data-mode="${k}" aria-pressed="${k===mode}">${title} ${items.length||streets.length}</button>`).join('')
   const display=()=>{
    const key=$('#qFind').value.trim()
-   $('#qGrid').innerHTML=key?(all.filter(t=>t.label.includes(key)).map(t=>tile(t)).join('')||'<p>没有符合的门牌或人物</p>'):qBlocks.map(([street,...others],j)=>`<a class="qCover" href="#qixia/${j}">${assetArt(street)}<b>${street.label}</b><small>${others.slice(0,5).map(x=>x.label.split(' · ')[1]).join('　')}</small></a>`).join('')
+   const items=mode?choices[mode][1].map(n=>qDoors[n]):all
+   const results=key?items.filter(t=>[t.label,t.rule,JSON.stringify(qBook.counters[qDoors.indexOf(t)]?.offers)].join(' ').includes(key)):items
+   $('#qGrid').innerHTML=(key||mode)?(results.map(t=>tile(t,t.label,qBook.counters[qDoors.indexOf(t)]?.hours)).join('')||'<p>没有符合的门牌或人物</p>'):qBlocks.map(([street],j)=>`<a class="qCover" href="#qixia/${j}">${assetArt(street)}<b>${street.label}</b><small>${density(j)}</small></a>`).join('')
    bind()
+  }
+  for(const b of $$('.qTabs button'))b.onclick=()=>{
+   mode=Number(b.dataset.mode)
+   for(const btn of $$('.qTabs button'))btn.setAttribute('aria-pressed',btn===b)
+   display()
   }
   $('#qFind').oninput=display
   display()
  }else{
-  const [street,...entries]=bucket
+  const street=bucket[0],entries=qBook.fronts[i],locals=qLocals[i]
   const border=qBook.roads[i].filter(n=>n>=0).map(n=>`<a href="#qixia/${n}">${streets[n][0]} →</a>`).join('')
-  const locals=entries.slice(5),population=locals.filter(t=>qBook.people[qCitizens.indexOf(t)][0]>=0)
-  const commuting=qCitizens.filter((p,k)=>Math.floor(qBook.people[k][1]/5)===i&&!locals.includes(p))
+  const population=locals.filter(t=>qBook.people[qCitizens.indexOf(t)][0]>=0)
+  const commuting=qCitizens.filter((p,k)=>qLane[qBook.people[k][1]]===i&&!locals.includes(p))
   const group=(title,people)=>people.length?`<h2>${title}　<small>${people.length}</small></h2><div class="qGrid">${people.map(t=>tile(t)).join('')}</div>`:''
-  el.innerHTML=`<section class="qBook">${head}<div class="qTitle"><p>${streets[i][1]}　/　相邻街巷</p>${border}</div>
-   <div class="qBlocks">${tile(street,street.label,'日间与傍晚')}${entries.slice(0,5).map(t=>tile(t,t.label.split(' · ')[1],t.rule)).join('')}</div>
+  const houses=entries.filter(j=>qBook.homes.includes(j))
+  const workplaces=entries.filter(j=>!houses.includes(j))
+  const shop=j=>{
+   const data=qBook.counters[j]
+   const info=data?data.hours+'　'+data.offers.map(v=>v[0]).join(' · '):qMembers(j).map(t=>t.label.split(' · ')[0]).join(' · ')
+   return tile(qDoors[j],qBook.names[j],info)
+  }
+  const household=j=>{
+   const rooms=qBook.floors[j]
+   const family=qMembers(j).map(t=>qLink(t,t.label.split(' · ')[0])).join('')
+   const floors=rooms.map((n,k)=>tile(qDoors[n],(k+1)+' 层 · '+qBook.names[n].split('·').pop(),qDoors[n].views.length>1?'含改造前对照':'')).join('')
+   return `<section class="qHome"><h3>${qBook.names[j]}　<small>${rooms.length} 层</small></h3><div class="qLinks">${family}</div><div class="qBlocks">${floors}</div></section>`
+  }
+  el.innerHTML=`<section class="qBook">${head}<div class="qTitle"><p>${streets[i][1]}　/　${density(i)}</p>${border}</div>
+   <div class="qBlocks">${tile(street,street.label,'日间 · 傍晚 · 改造前')}${workplaces.map(shop).join('')}</div>
+   ${houses.length?'<h2>住宅与楼层</h2><div class="qHouses">'+houses.map(household).join('')+'</div>':''}
    ${group('常住',population)}${group('赶集与过路',locals.filter(t=>!population.includes(t)))}${group('从别街来当班 · 计入住处',commuting)}</section>`
   bind()
  }
@@ -1316,8 +1399,10 @@ function qixiaIndex(raw){
    const t=byId.get(btn.dataset.confirm),r=row(t.id)
    reviews[t.id]={...r,rev:t.rev,stale:false,vote:r.vote===1?0:1}
    save()
-   btn.setAttribute('aria-pressed',row(t.id).vote===1)
-   btn.previousElementSibling.querySelector('.badge').outerHTML=badged(t)
+   for(const b of $$('.qBook [data-confirm="'+t.id+'"]')){
+    b.setAttribute('aria-pressed',row(t.id).vote===1)
+    b.previousElementSibling.querySelector('.badge').outerHTML=badged(t)
+   }
    $('.qBook .sectionHead small').textContent=counter()
    $$('.qPin span').forEach((el,j)=>{el.textContent=done(qBlocks[j])+' / '+qBlocks[j].length;el.parentElement.style.setProperty('--progress',100*done(qBlocks[j])/qBlocks[j].length+'%')})
   }

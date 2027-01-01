@@ -100,8 +100,8 @@ function home(){
  el.innerHTML=`<section class="landing">
  <div class="welcome"><div><div class="kicker">无尽公会　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
- <a class="farBanner" href="#qixia"><img src="../qixia/street5.webp" alt=""><div><strong>栖霞城 · 走街访户</strong><span>16 条街　·　80 处室内　·　66 名住户与 48 名往来行人</span></div><b>按街区审阅 →</b></a>
- <a class="farBanner" href="#realm"><img src="../realm/world.webp" alt=""><div><strong>诸城远行</strong><span>10 个地区　·　50 座城市　·　100 家公会　·　1,000 名居民　·　千里传声</span></div><b>分城审阅 →</b></a>
+ <a class="farBanner" href="#qixia"><img src="${assetPath('qixia/street5.webp')}" alt=""><div><strong>栖霞城 · 走街访户</strong><span>${qSummary}</span></div><b>按街区审阅 →</b></a>
+ <a class="farBanner" href="#realm"><img src="${assetPath('realm/world.webp')}" alt=""><div><strong>诸城远行</strong><span>10 个地区　·　50 座城市　·　100 家公会　·　1,000 名居民　·　地方委托</span></div><b>分城审阅 →</b></a>
  ${visitShelf()}
  <div class="folioTiles">${volumes.map((v,i)=>`<a class="volume" href="${leadURL(leads[i])}">${volArt(i)}<div class="leaf"><div>${two(i+1)}　 /　 ${v.short}</div><h2>${v.prompt}</h2>${badged(leads[i])}</div></a>`).join('')}</div>
  <div class="under"><a href="#films">${playReview.ico('play')} 四轮操作录像　→</a><a href="#compare">${icon('frame')} 截图对照　→</a><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
