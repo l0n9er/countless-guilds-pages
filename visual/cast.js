@@ -2136,6 +2136,238 @@ const personnel = {
       "model": "art/wayfarers/cast/lindu/v001/场景模型.blend"
     },
     {
+      "key": "tangduo",
+      "name": "唐铎",
+      "group": "regional",
+      "title": "杉桥城 · 铜铃匠",
+      "story": "唐铎铸过的第一口桥铃响得整座山都听见。直到有年雾散了，桥头一串小蹄印拐进晒场，他才问自己，谁真想听这个响。",
+      "anchors": "灰鬓短发，赤陶色围巾，铜扣交叉背带。本人右手执铜铃。",
+      "facts": [
+        [
+          "所属",
+          "松梯公会"
+        ],
+        [
+          "性格",
+          "爱热闹，也肯听晚辈说完。"
+        ],
+        [
+          "听音",
+          "铜铃能唤人收药，裹毡能让鹿过桥。"
+        ],
+        [
+          "台词",
+          "先别敲，等风吹过来。"
+        ],
+        [
+          "动作",
+          "右肘微收，抬腕摇铃，铃口随手腕往回摆。"
+        ],
+        [
+          "关系",
+          "当年给林渡做过绞盘套环。许棠知道他舍不得桥铃，特意留了一段软边。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/tangduo/portrait.webp",
+          "source": "art/wayfarers/cast/tangduo/v001/候选全身.png",
+          "sha256": "e7b231b1a4650271247a76461c1f8cf96c4af8a4a9a2dab8dc7bef1c5f78a1c8"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/tangduo/turn.webp",
+          "source": "art/wayfarers/cast/tangduo/v001/三视图.png",
+          "sha256": "783be28eaac5b4fb4db479a09777c8f2fae4baf4e7704b69ec8bc281a28c704b"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/tangduo/motion.webp",
+          "source": "game/data/development/art/blue/tangduo.png",
+          "sha256": "8092477051ceafb582edbf53c569bb17d422a03543ff20da4f215e988be1a959"
+        }
+      ],
+      "model": "art/wayfarers/cast/tangduo/v001/场景模型.blend"
+    },
+    {
+      "key": "xutang",
+      "name": "许棠",
+      "group": "regional",
+      "title": "杉桥城 · 织娘",
+      "story": "许棠的织机贴着窗，机杼一停，就能听见桥上的铃。她用碎毛毡把机脚垫了个遍，后来发现同一块料也能包住铃舌。",
+      "anchors": "银色额发与低髻，流苏木簪。本人左手托木梭，披肩在胸前扣合。",
+      "facts": [
+        [
+          "所属",
+          "上街织户"
+        ],
+        [
+          "性格",
+          "不抢话，记得每个来上街的孩子。"
+        ],
+        [
+          "收边",
+          "依木鹿的大小织软边，可作消音毡或鹿纹滚边。"
+        ],
+        [
+          "台词",
+          "鹿角容易勾线。我多收了一道边。"
+        ],
+        [
+          "动作",
+          "左手横送线梭，往返时保持梭芯朝外。"
+        ],
+        [
+          "关系",
+          "辛榆小时候跟她认过林中的鹿。唐铎为她的披肩打过圆扣。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/xutang/portrait.webp",
+          "source": "art/wayfarers/cast/xutang/v001/候选全身.png",
+          "sha256": "3cb7c34a3134f0ba24f2ca945292bfca9309029526bb9cce89550a3379e36880"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/xutang/turn.webp",
+          "source": "art/wayfarers/cast/xutang/v001/三视图.png",
+          "sha256": "423359a84e5476d6aaba5c003a971116715da9b078197bcdb45540a6ab700124"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/xutang/motion.webp",
+          "source": "game/data/development/art/blue/xutang.png",
+          "sha256": "3d2cf18488f2e8ab53cfe1167a4c0801c49b5c4771f9a13dd7df547885eed42d"
+        }
+      ],
+      "model": "art/wayfarers/cast/xutang/v001/场景模型.blend"
+    },
+    {
+      "key": "xinyu",
+      "name": "辛榆",
+      "group": "regional",
+      "title": "杉桥城 · 木雕人",
+      "story": "小时候隔着许棠家的窗看鹿，辛榆总把耳朵刻得比角还长。木鹿摆在窗下，晒场的小孩竟一眼就认出了哪只是今年的幼鹿。",
+      "anchors": "左耳叶坠与小细辫，左髋刻刀袋。双手托小木鹿。",
+      "facts": [
+        [
+          "所属",
+          "上街木作"
+        ],
+        [
+          "性格",
+          "心思细，爱把边角料做成小玩具。"
+        ],
+        [
+          "认蹄",
+          "雕出成年鹿和小鹿，给织娘量边，给铃匠配坠。"
+        ],
+        [
+          "台词",
+          "大的送唐师傅。小的留给我。"
+        ],
+        [
+          "动作",
+          "两手合拢，托高木鹿再偏转，给客人看侧面。"
+        ],
+        [
+          "关系",
+          "许棠教他认鹿，唐铎向他讨一只挂在铃下。他每次都刻一对。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/xinyu/portrait.webp",
+          "source": "art/wayfarers/cast/xinyu/v001/候选全身.png",
+          "sha256": "6c3a25b0fb2923b11393407905fd19f16145bffd047c0d56ecb836987f61e9f5"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/xinyu/turn.webp",
+          "source": "art/wayfarers/cast/xinyu/v001/三视图.png",
+          "sha256": "b5dc8abf10ff3f9136a6210d192951537d00d66f2d7f77bc1a1b88a80c2f1ec5"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/xinyu/motion.webp",
+          "source": "game/data/development/art/blue/xinyu.png",
+          "sha256": "9e4fcf0644345f49d3a456763dac8cc70bc67149da869f6283038f8ba41e1223"
+        }
+      ],
+      "model": "art/wayfarers/cast/xinyu/v001/场景模型.blend"
+    },
+    {
+      "key": "nafu",
+      "name": "娜芙",
+      "group": "regional",
+      "title": "镜泉城 · 磨镜师",
+      "story": "娜芙从父亲那里接过一面边缘不平的镜子。午后把它转过半圈，墙上会多出一道水线。她和师弟常沿着那道光，把旧街的窗子一扇扇找出来。",
+      "anchors": "白头巾嵌绿松石，单股黑长辫束铜环。本人右手执圆镜。",
+      "facts": [
+        [
+          "所属",
+          "青釉"
+        ],
+        [
+          "性格",
+          "遇事先听声音，慌乱时也会稳住手里的镜面。"
+        ],
+        [
+          "借光",
+          "用水痕对准铜镜，找出高处栈道。"
+        ],
+        [
+          "台词",
+          "水渠里有人敲镜子。是我师弟！"
+        ],
+        [
+          "动作",
+          "右手从髋侧提镜，手腕内旋，长辫跟随后肩回落。"
+        ],
+        [
+          "关系",
+          "与潜钟救援队同找失踪的师弟。青釉想保住水下壁画，潜钟主张先开闸。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/nafu/portrait.webp",
+          "source": "art/wayfarers/cast/nafu/v001/候选全身.png",
+          "sha256": "4780a292f818dc3cae0c8df1be190962e655780353af3c03c09572c7dd21ed9c"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/nafu/turn.webp",
+          "source": "art/wayfarers/cast/nafu/v001/三视图.png",
+          "sha256": "3b25a87dc527efbebc7a56e8cf7173a6df76f6b43aba8a4fa53bac01c7809988"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/nafu/motion.webp",
+          "source": "game/data/development/art/blue/nafu.png",
+          "sha256": "983901918271439a2b1ec42420550d6316a923a79839cb09ad5be2c061a070c9"
+        }
+      ],
+      "model": "art/wayfarers/cast/nafu/v001/场景模型.blend"
+    },
+    {
       "key": "miro",
       "name": "弥洛",
       "group": "regional",

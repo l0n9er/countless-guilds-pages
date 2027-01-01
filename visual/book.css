@@ -259,6 +259,19 @@ dialog::backdrop{background:#030b10cf;backdrop-filter:blur(4px)}
 /* 第一层：四个重点 */
 .welcome,.continue,.under,.under a,.spines a,.leafHead,.badge,.source{display:flex;align-items:center;gap:1rem}
 .landing{max-width:1220px;margin:0 auto}
+.visitShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin-bottom:1.25rem}
+.visitShelf a{display:flex;align-items:center;border-block:1px solid var(--rule);background:#122a30;padding-right:.75rem;gap:.8rem}
+.visitShelf img{width:37%;aspect-ratio:1.72;object-fit:cover}
+.visitShelf span{display:grid;gap:.22rem}
+.visitShelf b{color:#ffedc7;font-size:clamp(1rem,1.45vw,1.2rem)}
+.visitShelf small{font-size:.82rem}
+.visitShelf i{margin-left:auto;color:var(--gold);font:1.6rem Georgia,serif}
+.visitShelf a:hover{background:#214349;border-color:var(--gold)}
+@media(max-width:830px){
+ .visitShelf{grid-template-columns:1fr;gap:.38rem;margin-bottom:1rem}
+ .visitShelf img{width:104px}
+ .visitShelf span{gap:.12rem}
+}
 .welcome,.under,.leafHead{justify-content:space-between}
 .welcome{margin:clamp(1.8rem,5.3vh,4rem) 0 1.85rem;align-items:flex-end}
 .welcome h1{font-size:clamp(2rem,3.3vw,3.25rem);color:#fff0d3;margin:.4rem 0 0;letter-spacing:.09em}

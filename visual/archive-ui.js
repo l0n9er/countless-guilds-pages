@@ -67,7 +67,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-cedar-town/0">杉桥城 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-canopy-ridge-town/0">杉桥上街 ↗</a><a class="textLink" href="#asset-canopy-trade/0">七会商路 ↗</a><a class="textLink" href="#asset-canopy-mirror-town/0">镜泉城 ↗</a><a class="textLink" href="#asset-cedar-town/0">鹿过杉桥 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -160,7 +160,33 @@ function routeStage(marks,frame){
 }
 const flagTrail=inventory.filter(q=>q.id.startsWith('asset-flags-'))
 const cedarTrail=inventory.filter(q=>q.id.startsWith('asset-cedar-'))
+// 章节内按实际到访顺序阅读，人物档案、全景、对照图各用自己的审阅编号。
+const canopyStops={
+ street:[['asset-house-ridge','悬廊全景']],
+ carvehome:[['person-xinyu','辛榆档案'],['asset-house-carvehome','木雕人家']],
+ weavehome:[['person-xutang','许棠档案'],['asset-house-weavehome','织娘家']],
+ bellhome:[['person-tangduo','唐铎档案'],['asset-house-bellhome','铜铃匠家']],
+ hearthhome:[['asset-house-hearthhome','林家老屋']],
+ herbhome:[['asset-house-herbhome','种子阁']],
+ nafu:[['person-nafu','娜芙档案'],['asset-house-mirror','坊内全景']]
+}
+const canopyTrail=inventory.filter(q=>q.id.startsWith('asset-canopy-'))
+const canopyChapters=['杉桥上街','七会商路','镜泉城首访'].map(section=>{
+ const links=canopyTrail.filter(t=>t.section===section).flatMap(t=>[
+  [t.id,t.label.split(' · ').at(-1)],...(canopyStops[t.id.slice('asset-canopy-'.length)]||[])
+ ])
+ return {section,links}
+})
 const archivePairs=[
+ ...[
+  ['ridge-town','ridge-night','上街日景','上街夜景'],['street','lanterns','点灯前','点灯后'],
+  ['herbhome','herbhome-night','看留信','夜访林芷'],['hearthhome','hearthhome-night','看留信','夜访林渡'],
+  ['soft','clear','看毡铃','看铜铃'],['ring','rang','鸣铃前','收架后'],
+  ['solo','pair2','看独运','看合运'],['cedar-solo','payment','独运结算','合运结算'],
+  ['girls','three-aids','姐妹接应','三方接力'],['mirror-town','mirror-night','盐池日景','盐池夜景'],
+  ['glint','aligned','借光前','借光后'],['choice','small-choice','看标准窗口','看大字窗口'],
+  ['light','drain','走栈道','开水闸'],['copy','tools','留画稿','捞工具']
+ ].map(([a,b,x,y])=>({ids:[a,b].map(k=>'asset-canopy-'+k),labels:[x,y]})),
  ...[
   ['town','night','看日间','看夜景'],['tracks','open','看旧栅','看通道'],
   ['rack','stored','看收架前','看收架后'],['broken','repair','看撞坏','看修复'],
@@ -494,11 +520,12 @@ function visitLinks(t){
  const city=t.person?({ayan:'frost',cenxia:'amber'})[t.person.key]:t.id.match(/^asset-visits-(frost|amber)-/)?.[1]
  const flags=t.id==='person-guwei'||t.id.startsWith('asset-flags-')
  const cedar=['person-lindu','person-linzhi','asset-house-cedar','asset-house-garden','asset-house-salt'].includes(t.id)||t.id.startsWith('asset-cedar-')
- if(!city&&!flags&&!cedar)return
+ const chapter=canopyChapters.find(c=>c.links.some(([id])=>id===t.id))
+ if(!city&&!flags&&!cedar&&!chapter)return
  const north=city==='frost',nav=document.createElement('div')
  nav.className='folioSteps cityVisits'
  nav.setAttribute('role','navigation')
- nav.setAttribute('aria-label',cedar?'鹿过杉桥':flags?'雪地信号旗':'两城回访')
+ nav.setAttribute('aria-label',chapter?chapter.section:cedar?'鹿过杉桥':flags?'雪地信号旗':'两城回访')
  function add(id,label){
   const point=byId.get(id)
   if(!point)return
@@ -508,7 +535,13 @@ function visitLinks(t){
   if(id===t.id)link.setAttribute('aria-current','page')
   nav.append(link)
  }
- if(cedar){
+ if(chapter){
+  for(const [id,label] of chapter.links)add(id,label)
+  for(const other of canopyChapters){
+   if(other!==chapter&&other.links.length)add(other.links[0][0],'去'+other.section+' →')
+  }
+  if(chapter.section==='杉桥上街')add('asset-cedar-town','回鹿过杉桥 →')
+ }else if(cedar){
   for(const point of cedarTrail){
    const key=point.id.slice('asset-cedar-'.length)
    add(point.id,point.label.split(' · ').at(-1))
@@ -800,6 +833,7 @@ function assetSample(v,t){
  return `<button class="picture" data-act="zoom" aria-label="放大原图">${pic(v.asset,escapeHtml(t.label))}</button>`
 }
 function assetNavigation(t){
+ if(t.id.startsWith('asset-canopy-'))return [canopyTrail,canopyTrail.indexOf(t),assetURL(t.cat,t.section)]
  if(t.id.startsWith('asset-cedar-'))return [cedarTrail,cedarTrail.indexOf(t),assetURL(t.cat,t.section)]
  if(t.id.startsWith('asset-flags-'))return [flagTrail,flagTrail.indexOf(t),assetURL(t.cat,t.section)]
  if(t.id.startsWith('asset-visits-')){

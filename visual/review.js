@@ -85,11 +85,22 @@ const badged=t=>`<span class="badge s${row(t.id).vote}">${row(t.id).stale?'需�
 const hasReview=r=>!!(r.stale||r.vote||r.note||r.picked||r.position||r.marks?.length||r.checked?.length)
 const volArt=i=>`<div class="plate art${i}" aria-hidden="true">${[face('nico'),'',
  '<div class="treasures">'+relic('鸢盾')+relic('猎弓')+relic('长藤杖')+'</div><div class="palettebars">'+colors.slice(0,4).map(([n,c])=>'<'+'i style="background:#'+c+'"></i>').join('')+'</div>',face('freya')][i]}</div>`
+function visitShelf(){
+ const pictures=['ridge-town','pair2','mirror-town']
+ return '<div class="visitShelf" aria-label="本批走访">'+canopyChapters.map(({section,links},i)=>{
+  const items=links.map(([id])=>byId.get(id)).filter(Boolean)
+  if(!items.length)return ''
+  const resume=items.find(t=>!row(t.id).vote)||items[0]
+  const count=done(items)
+  return `<a href="${linkTo(resume)}"><img src="../canopy/${pictures[i]}.webp" alt=""><span><b>${section}</b><small>${count===items.length?'已审完':count?'继续审阅':'本批新增'}　${count} / ${items.length}</small></span><i aria-hidden="true">›</i></a>`
+ }).join('')+'</div>'
+}
 function home(){
  const n=done(leads),next=leads.find(t=>!row(t.id).vote)
  el.innerHTML=`<section class="landing">
- <div class="welcome"><div><div class="kicker">栖霞城　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
+ <div class="welcome"><div><div class="kicker">无尽公会　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
+ ${visitShelf()}
  <div class="folioTiles">${volumes.map((v,i)=>`<a class="volume" href="${leadURL(leads[i])}">${volArt(i)}<div class="leaf"><div>${two(i+1)}　 /　 ${v.short}</div><h2>${v.prompt}</h2>${badged(leads[i])}</div></a>`).join('')}</div>
  <div class="under"><a href="#films">${playReview.ico('play')} 四轮操作录像　→</a><a href="#compare">${icon('frame')} 截图对照　→</a><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
  </section>`
