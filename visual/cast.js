@@ -1009,6 +1009,258 @@ const personnel = {
       "model": "art/wayfarers/cast/aziz/v001/场景模型.blend"
     },
     {
+      "key": "tuoya",
+      "name": "托雅",
+      "group": "lamps",
+      "title": "牧笛城 · 牧笛手",
+      "story": "雾从坡底往上卷，羊群里少了一个孩子。托雅吹一声，塔仁从山腰回一声。等听到第三支走调的笛子，两人都笑了。",
+      "anchors": "双长辫系珊瑚红绳、银盘额带，青绿牧袍镶羊毛边，右手木笛垂牧铃。",
+      "facts": [
+        [
+          "所属",
+          "看羊人会"
+        ],
+        [
+          "性格",
+          "细心 · 调停"
+        ],
+        [
+          "心愿",
+          "让最小的牧童也能用草叶吹出归路。"
+        ],
+        [
+          "关系",
+          "旅伴塔仁爱走捷径。她会先和他约好在哪一道坡上互相回笛。"
+        ],
+        [
+          "日常",
+          "风草坡换铃绳，夜回背风营编绳。入会后在大厅教吹笛。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完这里的传讯，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再吹笛，能抄近路，缩短引路时间。"
+        ],
+        [
+          "战斗",
+          "支援 · 牧铃短笛 · 归牧。用笛声照顾多名伤员。"
+        ],
+        [
+          "台词",
+          "「走散了就听我的笛声。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/tuoya/portrait.webp",
+          "source": "art/wayfarers/cast/tuoya/v001/候选全身.png",
+          "sha256": "607ddb6b3ff5d584a6606871f2b6d9292afed5698c9e365b921bd8d39e4c5ebd"
+        },
+        {
+          "name": "迎客",
+          "kind": "sheet",
+          "asset": "cast/tuoya/greeting.webp",
+          "source": "game/data/development/art/regional/tuoya/portrait.png",
+          "sha256": "e5db8ca60331823a75bbabc41565ab7157ecc77ba49323a37e3e9ea5a6d2f44d"
+        },
+        {
+          "name": "听笛",
+          "kind": "sheet",
+          "asset": "cast/tuoya/reply.webp",
+          "source": "game/data/development/art/regional/tuoya/reply.png",
+          "sha256": "9c0f885ec8747f060042f1e0729176655c59a052b336ff6fd4f100b502a31c80"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/tuoya/turn.webp",
+          "source": "art/wayfarers/cast/tuoya/v001/三视图.png",
+          "sha256": "143417fbbb8d5294ca41a9695a661b892d0459d5968ad263a5a407567143ea5e"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/tuoya/motion.webp",
+          "source": "game/data/development/art/blue/tuoya.png",
+          "sha256": "40aa8448f5fdeb423da7d4c8ff08a10f93905280b0bf7ade7a532d64b7a619cf"
+        }
+      ],
+      "model": "art/wayfarers/cast/tuoya/v001/场景模型.blend"
+    },
+    {
+      "key": "liucheng",
+      "name": "柳橙",
+      "group": "lamps",
+      "title": "翠弓城 · 林哨射手",
+      "story": "头一回领哨，柳橙把一辆空车当成了尾车。等萧棠循着蹄印找回驮马，整队人已在山口等到天黑。",
+      "anchors": "栗发橙巾、苔绿斜披，右肩红羽箭，左手竹背弓。",
+      "facts": [
+        [
+          "所属",
+          "林哨公会"
+        ],
+        [
+          "性格",
+          "直率 · 识路"
+        ],
+        [
+          "心愿",
+          "向商队证明，他能照看跑在最后的那一匹。"
+        ],
+        [
+          "关系",
+          "表亲萧棠只认蹄印。柳橙特意在箭尾开了一对小孔，让她能循声回哨。"
+        ],
+        [
+          "日常",
+          "杉梢弓场检查鸣箭，夜归青叶里。入会后在大厅挑箭羽。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完这里的传讯，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再放箭，即使沿着笛声同路护送也能找回走散的驮马。"
+        ],
+        [
+          "战斗",
+          "远程 · 竹背弓 · 鸣镝。用鸣箭标出目标，为同伴创造协攻机会。"
+        ],
+        [
+          "台词",
+          "「前头有岔路，我先去探探。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/liucheng/portrait.webp",
+          "source": "art/wayfarers/cast/liucheng/v001/候选全身.png",
+          "sha256": "f283ae369bb88d909cc3eca91b025294c845fbaa7b759920b721fd31d6052b67"
+        },
+        {
+          "name": "笑迎",
+          "kind": "sheet",
+          "asset": "cast/liucheng/greeting.webp",
+          "source": "game/data/development/art/regional/liucheng/portrait.png",
+          "sha256": "5daeb5e34f4cab220704baa60796dead8522cac3d0cde537537cd9f451d6d44d"
+        },
+        {
+          "name": "验羽",
+          "kind": "sheet",
+          "asset": "cast/liucheng/reply.webp",
+          "source": "game/data/development/art/regional/liucheng/reply.png",
+          "sha256": "5adce878c807965f88c340c62805ef5343e34a314a3d5958d4f9af5d2bf2cc79"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/liucheng/turn.webp",
+          "source": "art/wayfarers/cast/liucheng/v001/三视图.png",
+          "sha256": "dca81560b3976a71c7b414f3a53444f1666e3e1bae1e7620969b1dae66458254"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/liucheng/motion.webp",
+          "source": "game/data/development/art/blue/liucheng.png",
+          "sha256": "411e6150506cb34b0225d4dc3f0213a03aa354b667c2c8a6995f2f6ef8e6df67"
+        }
+      ],
+      "model": "art/wayfarers/cast/liucheng/v001/场景模型.blend"
+    },
+    {
+      "key": "duff",
+      "name": "杜芙",
+      "group": "lamps",
+      "title": "西钟城 · 校钟师",
+      "story": "学徒错过末班船那晚，杜芙和梅德轮着添炭，陪他在渡口等到天亮。钟面分毫不差，奔跑的孩子却听不到城门里的钟声。",
+      "anchors": "银发低髻、圆框铜镜，紫衣皮围裙，腰挂黄铜齿轮与钥匙，右手发条锤。",
+      "facts": [
+        [
+          "所属",
+          "守时工会"
+        ],
+        [
+          "性格",
+          "谨慎 · 识路"
+        ],
+        [
+          "心愿",
+          "让商街和渡口同时听到最后一声钟。"
+        ],
+        [
+          "关系",
+          "同窗梅德爱把渡钟拨早半刻。杜芙每次都偷偷拨回去。"
+        ],
+        [
+          "日常",
+          "铜轮台校两岸报时钟，夜归白鸽巷。入会后在大厅校座钟。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完这里的传讯，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再报时，另一处也能接应货物。"
+        ],
+        [
+          "战斗",
+          "前卫 · 发条锤 · 错钟。打断敌人准备中的攻击，让队友有时间撤开。"
+        ],
+        [
+          "台词",
+          "「我来挡这一下，接着看你们的。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/duff/portrait.webp",
+          "source": "art/wayfarers/cast/duff/v001/候选全身.png",
+          "sha256": "28fe8ea3b0e3a39277f3d46107edd8f37f951371fd62397943aef862dc094f5c"
+        },
+        {
+          "name": "会心",
+          "kind": "sheet",
+          "asset": "cast/duff/greeting.webp",
+          "source": "game/data/development/art/regional/duff/portrait.png",
+          "sha256": "204618464faf62d71efc063eab6d23f3c98e6b422c10141ca22a93ed128fe64d"
+        },
+        {
+          "name": "校齿",
+          "kind": "sheet",
+          "asset": "cast/duff/reply.webp",
+          "source": "game/data/development/art/regional/duff/reply.png",
+          "sha256": "f90db7555be9900d8409b1bacc7db5a5935ac23ff70e96df3e053df2cfa21f41"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/duff/turn.webp",
+          "source": "art/wayfarers/cast/duff/v001/三视图.png",
+          "sha256": "61205ecbe8131573e68ce3a999ff20da37a137d6be96fdb77e36cdb51be92904"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/duff/motion.webp",
+          "source": "game/data/development/art/blue/duff.png",
+          "sha256": "4153a42312e2ec701fbc6f7e7ddd9f12d23d15247d217811d5f55566908831a5"
+        }
+      ],
+      "model": "art/wayfarers/cast/duff/v001/场景模型.blend"
+    },
+    {
       "key": "erin",
       "name": "艾琳",
       "group": "squad",

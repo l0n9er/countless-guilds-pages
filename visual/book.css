@@ -766,3 +766,62 @@ body:has(.landing) footer{max-width:1220px}
  .farTags h2{flex-basis:100%}
  .farAtelier .lampCard small,.farAtelier>a b{display:block;word-break:keep-all;overflow-wrap:anywhere}
 }
+
+/* 千里传声。两段录像分开审阅，人物沿传信顺序排列。 */
+#echoChapter{border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+#echoChapter .farTags{margin-top:.6rem}
+#jumpCity{color:var(--mint);border:1px solid var(--edge);padding:.55rem .8rem}
+.echoFilms,.farSpot.farDistricts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.echoFilms a,.echoStop>a{display:flex;align-items:center;justify-content:space-between;color:var(--mint);background:#132c34;border:1px solid var(--edge);padding:.85rem 1rem}
+.echoFilms a:hover,.echoStop>a:hover,#jumpCity:hover{background:#224148}
+.echoStop{display:grid;grid-template-rows:1fr auto;min-width:0}
+.echoStop .lampCard{display:grid;grid-template-rows:1fr auto;border-radius:9px 9px 0 0}
+.echoStop:nth-child(2) .lampCard{background:linear-gradient(125deg,#544029,#1d2a2f 76%)}
+.echoStop:nth-child(3) .lampCard{background:linear-gradient(125deg,#584057,#192931 76%)}
+.echoStop>a{justify-content:center;border-top:none;border-radius:0 0 9px 9px;font-size:.9rem;padding:.7rem}
+.farSpot.farDistricts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1rem}
+.farDistricts a>div{flex-direction:column-reverse;gap:.2rem}
+.farDistricts small{color:var(--soft)}
+@media(max-width:850px){
+ .farSpot.farDistricts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .farDistricts a:first-child{grid-column:auto}
+ .echoStop .lampCard{grid-template-columns:1fr auto;grid-template-rows:1fr}
+ .echoStop .lampCard>a{gap:.5rem}
+ .echoStop .lampCard img{width:clamp(76px,17vw,104px)}
+ .echoStop .lampCard>div{display:grid;grid-template-columns:repeat(2,minmax(4rem,1fr));font-size:.92rem;border-top:none}
+ .echoStop>a{justify-content:flex-start}
+}
+@media(max-width:560px){
+ #echoChapter .farTags{gap:.5rem;font-size:.84rem}
+ #echoChapter h2{flex-basis:auto;font-size:1.25rem}
+ #jumpCity{padding:.55rem .4rem}
+ .echoFilms{gap:.6rem;margin-bottom:.65rem}
+ .echoFilms a{padding:.7rem .4rem;gap:.2rem;font-size:.86rem;flex-wrap:wrap}
+ .echoStop .lampCard>a{padding:0 .25rem;gap:.3rem}
+ .echoStop .lampCard small{font-size:.76rem}
+ .echoStop .lampCard>div{grid-template-columns:repeat(2,3.55rem);font-size:.86rem}
+ .echoStop .lampCard>div a{line-height:3.2}
+ .echoStop>a{padding:.58rem .8rem}
+}
+@media(max-width:360px){
+ .echoStop .lampCard{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .echoStop .lampCard>div{grid-template-columns:repeat(4,1fr)}
+}
+
+/* 商街与两条支路同屏。把同机位的事件变化留在事件下对看。 */
+.farPlan{display:grid;grid-template-columns:1.09fr 1fr;gap:1rem;margin:0 0 1rem}
+.farSpot.farMarket{grid-template-columns:1fr}
+.farPlan .farSpot a{display:flex;flex-direction:column}
+.farPlan .farSpot a>div{flex:1;justify-content:center;gap:.16rem;flex-direction:column-reverse}
+.farPlan .farMarket b{font-size:clamp(1.2rem,2.2vw,1.85rem)}
+.farPlan .farDistricts,.farSpot.farChoices{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.farPlan .farDistricts a>div{padding:.48rem .78rem}
+.farChoices a{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center}
+.farChoices a>div{padding:.56rem .9rem}
+.farChoices .badge{right:auto;left:.45rem}
+.farChoices a:first-child{grid-column:auto}
+@media(max-width:850px){
+ .farPlan{grid-template-columns:1fr;gap:.65rem}
+ .farSpot.farChoices{grid-template-columns:1fr}
+ .farChoices a>div{gap:.24rem}
+}
