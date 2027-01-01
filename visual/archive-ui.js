@@ -62,7 +62,7 @@ function assetArt(t){
  const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
  if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.key.startsWith('realm/borough/')&&v.kind==='movie'){
-  const covers={swarmlift:'cage-pull',waxbrake:'small-brake-pull',hornpath:'spruce0-move',axlecart:'small-spruce1-rotate',hart:'trail0-signal',wheelwright:'small-trail1-motion',cliff:'lace0-pull',packfruit:'small-lace1-balance',beams:'timber0-aim',spars:'small-timber1-aim',whistler:'dart0-aim',longshot:'small-dart1-aim',sentinel:'piper0-night',embers:'small-piper1-night',flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
+  const covers={reinlead:'rein-rope',swarmlift:'cage-pull',waxbrake:'small-brake-pull',hornpath:'spruce0-move',axlecart:'small-spruce1-rotate',hart:'trail0-signal',wheelwright:'small-trail1-motion',cliff:'lace0-pull',packfruit:'small-lace1-balance',beams:'timber0-aim',spars:'small-timber1-aim',whistler:'dart0-aim',longshot:'small-dart1-aim',sentinel:'piper0-night',embers:'small-piper1-night',flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
   const name=v.key.split('/').pop().split('.')[0]
   return `<img loading="lazy" src="${assetPath('realm/borough/'+covers[name]+'.webp')}" alt=""><i class="play">▶</i>`
  }
@@ -180,6 +180,7 @@ const routeChapters={
  'realm/borough/packfruit.mp4':{frames:[0,52,67,199,227,381,410,510,554,590,735,769,783,841,1038,1071,1117,1169,1215,1266,1295,1327],labels:['选城','到达','街巷','果干铺','果脯','收藤棚','湿藤','编架','绕篓','货篓','驮篓铺','装果','配平','发驮','登楼','木料','出发','鹿门','木轮','交果篓','铆钉','路粮'],fps:15,count:1346},
  'realm/borough/hart.mp4':{frames:[0,63,89,157,246,274,393,436,514,603,662,715,778,813,863,937,1037,1094,1122,1173,1233,1334],labels:['选城','到达','街巷','卸木埠','刨木坊','寄存','杉木桥','交货','回埠','工坊','鹿鸣里','入夜','吹哨','过桥','收蹄','木工家','次日','回信','出发','蜂蜜城','会馆','养蜂场'],fps:15,count:1346},
  'realm/borough/wheelwright.mp4':{frames:[0,63,89,157,246,274,393,436,514,603,647,735,770,820,919,1019,1076,1104,1155,1211,1271],labels:['选城','到达','街巷','卸木埠','刨木坊','寄存','杉木桥','交货','回埠','工坊','验轮','抬手','转轮','停稳','刨台','次日','回信','出发','蜂蜜城','会馆','养蜂场'],fps:15,count:1283},
+ 'realm/borough/reinlead.mp4':{frames:[0,167,230,295,367,409,531,568,709,745,914,950],labels:['三路会车','马厩院','认粮袋','牵缰','卸货','粮车先行','次晨约定','回驿','登楼','领青果','牧户围院','奶饼'],fps:15,count:967},
  'realm/borough/swarmlift.mp4':{frames:[0,63,89,261,296,395,430,567,632,704,875,910,1005,1057,1153,1184,1344,1381,1674,1711],labels:['选城','到达','街巷','篾棚','劈篾','分巢人家','编笼','蜂院','收蜂','落箱','蜂蜡台','封罐','傍晚','蜂社','次晨','归队','藏笼楼','回礼','蜜换砖','蜡砖'],fps:15,count:1725},
  'realm/borough/waxbrake.mp4':{frames:[0,63,89,237,272,356,421,493,723,758,899,948,1058,1167,1204,1285,1437,1549,1586,1802,1839],labels:['选城','到达','街巷','铜模','压砖','车栈','下坡','卸车','蜂蜡台','浇灯','傍晚','烛会','车匠家','晾灯阁','绞灯芯','次晨','备灯','余篾','回礼','篾编笼','蜂笼'],fps:15,count:1853},
  'realm/borough/hornpath.mp4':{frames:[0,63,89,310,341,541,572,657,722,794,979,1044,1116,1225,1271,1322,1435,1466,1497,1550,1613,1667,1755,1786,1817,1956,2016],labels:['选城','到达','街巷','木料行','取坯','寝楼','摹样','裁坯','向左','鹿哨','望鹿台','引鹿','开路','哨岭','相约','次晨','巡林院','回礼','出发','蜂蜜城','蜂社','待开门','开张','交图','陈列','炼蜡房','压蜡封'],fps:15,count:2032},
@@ -1162,7 +1163,9 @@ const realmStops=realmBook.cities.map(c=>[
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
  if(index>=30){
-  if(t.id.startsWith('asset-realm-block-31-')&&t.views.length===2){
+  if(t.id.startsWith('asset-realm-block-6-gates-'))t.views.forEach((v,i)=>v.name=i?'修改后':'修改前')
+  else if(t.id.startsWith('asset-realm-block-6-relay-')&&t.views.length===4)t.views.forEach((v,i)=>v.name=['路过','本驿快马','长穗粮马','绯帐驮马'][i])
+  else if(t.id.startsWith('asset-realm-block-31-')&&t.views.length===2){
    const names=t.id.includes('-order-')?['封药罐','制灯烛']:/-(?:slope|gates)-/.test(t.id)?['修改前','修改后']:['正午','入夜']
    t.views.forEach((v,i)=>v.name=names[i])
   }
@@ -1238,7 +1241,7 @@ function districtReview(points,city){
   9:[['tour-whistler','拖动试射'],['tour-longshot','辅助瞄准'],['wind-watch','同窗交班'],['worker-1','追踪伊雅'],['exchange-0','牧笛来货'],['tour-aim0-raw','晾弦换货']],
   8:[['tour-sentinel','挂铃归羊'],['tour-embers','领奏夜舞'],['choice-0-station','三种去法'],['tour-act1pack-client','青弦换货'],['tour-shift-both','两会收货'],['tour-toya-off','夜访托雅']],
   5:[['tour-flour','风磨粮车'],['tour-weft','毡靴量脚'],['impact-5','承运对照'],['tour-mill0-map','带货'],['quarter-10003','四季']],
-  6:[['tour-courier','春跑送信'],['impact-1','承运对照'],['tour-thread48','换鞍'],['season-13','季节']],
+  6:[['tour-reinlead','牵缰卸粮 ▷'],['relay-match','两会接单'],['gates-49','马厩对照'],['tour-relay-single','本驿快马'],['tour-small-scarf-chart','双轮送餐'],['tour-courier','春跑送信'],['impact-1','承运对照'],['tour-thread48','换鞍'],['season-13','季节']],
   7:[['tour-ribbon','织旗'],['tour-packs','试用驮水架'],['tour-gallop','公会带货'],['impact-7','承运对照']]
  }[city.id]
  const shortcuts=city.id===31?`<div role="navigation" class="farTags" aria-label="坡车走访入口">
