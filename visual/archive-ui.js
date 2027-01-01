@@ -40,7 +40,7 @@ function assetGlyph(key){
 function archiveMatch(t){
  const {cat,sub,word,status,era}=activeList,r=row(t.id)
  if(cat&&cat!==t.cat||sub&&sub!==t.section||era&&t.old!==Number(era))return false
- if(status==='note'&&!r.note||status==='again'&&!r.stale||status!==''&&Number.isFinite(+status)&&r.vote!==+status)return false
+ if(status==='note'&&!r.note&&!r.marks?.length||status==='again'&&!r.stale||status!==''&&Number.isFinite(+status)&&r.vote!==+status)return false
  return !word||[t.title,t.label,t.rule,t.file,t.id].join(' ').toLowerCase().includes(word.trim().toLowerCase())
 }
 const assetList=()=>inventory.filter(archiveMatch)
@@ -67,7 +67,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small><a class="textLink" href="#compare">四轮实机对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -116,7 +116,7 @@ function listGrid(){
   return `<article><a href="${linkTo(t)}"><div class="sample ${t.views[0].kind}">${assetArt(t)}${t.old?'<small>留档</small>':''}</div>
   <div class="tileName"><small>${escapeHtml(a.cat?t.section:t.title)}</small><h3>${escapeHtml(t.label)}</h3></div></a>
   <div class="tileActions">${badged(t)}<button aria-label="勾选通过 ${escapeHtml(t.label)}" data-pass="${t.id}" aria-pressed="${r.vote===1}">${icon('check',16)}</button>
-  <a href="${linkTo(t)}" data-annotate title="批注" aria-label="批注 ${escapeHtml(t.label)}">${icon('pencil',16)}${r.note?' 已批注':' 批注'}</a></div></article>`
+  <a href="${linkTo(t)}" data-annotate title="批注" aria-label="批注 ${escapeHtml(t.label)}">${icon('pencil',16)}${r.note||r.marks?.length?' 已批注':' 批注'}</a></div></article>`
  }).join('')||'<div class="empty">没有符合条件的项目</div>'}</div>`+(pages>1?pager:'')
  $$('[data-allgroups]').forEach(b=>b.onclick=()=>{flattened='';$('#clearAsset').click();window.scrollTo(0,0)})
  $$('[data-turn]').forEach(b=>b.onclick=()=>{a.page+=Number(b.dataset.turn);listGrid();window.scrollTo(0,0)})
@@ -471,6 +471,13 @@ function wireOrigin(t,v){
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
 function wireComparison(t,v){
+ if(t.id.startsWith('asset-tape-')){
+  const back=document.createElement('a')
+  back.href=films.recordLink(t.id)
+  back.textContent='同步播放与逐帧批注'
+  back.className='cr-return'
+  $('.left .imageTop').before(back)
+ }
  const skillSections=[
   ["asset-tech-","技能研习",[["loadout","战技库"],["study","选书"],["reading","研习中"],["learned","学会坠星"],["comet","拖入新招"],["graduate","学会治疗"],["multi","同时入栏"],["full","全部掌握"],["member","成员概览"]]],
   ["asset-manualbar-","四槽操作",[["inspect","点按查看"],["empty","先点空槽"],["replace","替换预览"],["swap","两招换位"],["hold","留招"],["returned","试演返回"],["job","转职预览"]]],

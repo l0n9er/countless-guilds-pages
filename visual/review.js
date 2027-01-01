@@ -26,7 +26,7 @@ function clean(input){
   }
   if(!byId.has(id)||!r||typeof r.note!=='string'||val(r.vote,4)!==r.vote||r.ref!==val(r.ref,byId.get(id).views.length))throw Error()
   const target=byId.get(id),stale=!!(target.rev&&r.rev&&target.rev!==r.rev&&(r.stale||r.vote))
-  obj[id]={...(target.rev?{rev:r.rev||target.rev,stale}:{}),vote:stale?0:r.vote,ref:r.ref,note:r.note.slice(0,4000),detail:typeof r.detail==='string'?r.detail.slice(0,60):'',picked:!!r.picked,position:Array.isArray(r.position)&&r.position.length===2&&r.position.every(p=>Number.isFinite(p)&&p>=0&&p<=100)?r.position:null}
+  obj[id]={...films.clean(id,r,stale),...(target.rev?{rev:r.rev||target.rev,stale}:{}),vote:stale?0:r.vote,ref:r.ref,note:r.note.slice(0,4000),detail:typeof r.detail==='string'?r.detail.slice(0,60):'',picked:!!r.picked,position:Array.isArray(r.position)&&r.position.length===2&&r.position.every(p=>Number.isFinite(p)&&p>=0&&p<=100)?r.position:null}
  }
  return obj
 }
@@ -82,7 +82,7 @@ const leadURL=(t,v=reviews[t.id]?row(t.id).ref:volumes[t.v].start)=>'#focus/'+t.
 const detailURL=(t,v)=>focusMode?leadURL(t,v):linkTo(t,v)
 const done=items=>items.filter(t=>row(t.id).vote).length
 const badged=t=>`<span class="badge s${row(t.id).vote}">${row(t.id).stale?'需复审':gradesUI[row(t.id).vote]}</span>`
-const hasReview=r=>!!(r.stale||r.vote||r.note||r.picked||r.position)
+const hasReview=r=>!!(r.stale||r.vote||r.note||r.picked||r.position||r.marks?.length||r.checked?.length)
 const volArt=i=>`<div class="plate art${i}" aria-hidden="true">${[face('nico'),'',
  '<div class="treasures">'+relic('鸢盾')+relic('猎弓')+relic('长藤杖')+'</div><div class="palettebars">'+colors.slice(0,4).map(([n,c])=>'<'+'i style="background:#'+c+'"></i>').join('')+'</div>',face('freya')][i]}</div>`
 function home(){
@@ -91,7 +91,7 @@ function home(){
  <div class="welcome"><div><div class="kicker">栖霞城　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
  <div class="folioTiles">${volumes.map((v,i)=>`<a class="volume" href="${leadURL(leads[i])}">${volArt(i)}<div class="leaf"><div>${two(i+1)}　 /　 ${v.short}</div><h2>${v.prompt}</h2>${badged(leads[i])}</div></a>`).join('')}</div>
- <div class="under"><a href="#compare">${icon('frame')} 四轮实机对照　→</a><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
+ <div class="under"><a href="#films">${playReview.ico('play')} 四轮操作录像　→</a><a href="#compare">${icon('frame')} 截图对照　→</a><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
  </section>`
 }
 function directoryPage(v){
@@ -113,7 +113,7 @@ function credits(){
 function typeOf(k){
  return {glyph:'游戏图标',audio:'听审',sheet:'人物原画',draft:'设定草案',img:'项目截图',local:'项目原图',portrait:'透明原画',clip:'实机录像',movie:'场景录像',sprite:'动作图集',expression:'人物原画',house:'原画与场景',guide:'构图示意',identity:'跨尺寸对照',brand:'项目原标'}[k]||'规范提案'
 }
-function stop(){cancelAnimationFrame(anim);motion=null;const v=$('video,audio');if(v)v.pause()}
+function stop(){films.stop();cancelAnimationFrame(anim);motion=null;const v=$('video,audio');if(v)v.pause()}
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 function detail(t,i){
  current=t;last=t.id;view=i
@@ -245,14 +245,14 @@ function referenceText(t,r){
  return [titleOf(t,r.ref),reviewDetail(t,r),r.position?'标点 '+r.position.map(x=>x.toFixed(1)+'%').join(' / '):''].filter(Boolean).join(' · ')
 }
 function records(){
- const chosen=t=>searchStatus===-2?hasReview(row(t.id)):searchStatus===-1||row(t.id).vote===searchStatus||searchStatus===4&&row(t.id).note||searchStatus===5&&row(t.id).stale
+ const chosen=t=>searchStatus===-2?hasReview(row(t.id)):searchStatus===-1||row(t.id).vote===searchStatus||searchStatus===4&&(row(t.id).note||row(t.id).marks?.length)||searchStatus===5&&row(t.id).stale
  const items=allItems.filter(chosen),tally=allItems.filter(t=>hasReview(row(t.id))).length
  const filters=[[-2,'已记录',tally],[2,'需调整'],[3,'待定'],[1,'通过'],[0,'未审'],[4,'有批注'],[5,'需复审',allItems.filter(t=>row(t.id).stale).length],[-1,'全部',allItems.length]]
  el.innerHTML=`<div class="sectionHead"><h1>审阅记录</h1><small>重点 ${done(leads)} / 4　·　规范 ${reviewed()} / 32　·　${castSummary()}　·　${archiveTotal()}</small><button class="ghost" data-act="import">导入备份</button></div>
- <div class="filters">${filters.map(([k,s,n])=>`<button data-filter="${k}" aria-pressed="${searchStatus===k}">${s}　${n??allItems.filter(t=>k===4?row(t.id).note:row(t.id).vote===k).length}</button>`).join('')}</div>
+ <div class="filters">${filters.map(([k,s,n])=>`<button data-filter="${k}" aria-pressed="${searchStatus===k}">${s}　${n??allItems.filter(t=>k===4?row(t.id).note||row(t.id).marks?.length:row(t.id).vote===k).length}</button>`).join('')}</div>
  ${bookSets.map(([title,entries])=>{
   const chunk=entries.filter(chosen)
-  return chunk.length?`<h3 class="logHead">${title}</h3><div class="log">${chunk.map(t=>{const r=row(t.id);return `<a class="s${r.vote}" href="${linkTo(t)}"><span>${t.primary?'重点':t.section}</span><strong>${t.label}</strong><div><small>${hasReview(r)?escapeHtml(referenceText(t,r)):t.title}</small>${r.note?`<p>${escapeHtml(r.note)}</p>`:''}</div><b>${r.stale?'需复审':gradesUI[r.vote]}</b></a>`}).join('')}</div>`:''
+  return chunk.length?`<h3 class="logHead">${title}</h3><div class="log">${chunk.map(t=>{const r=row(t.id);return `<a class="s${r.vote}" href="${films.recordLink(t.id)||linkTo(t)}"><span>${t.primary?'重点':t.section}</span><strong>${t.label}</strong><div><small>${r.marks?.length?r.marks.length+' 条时间批注':hasReview(r)?escapeHtml(referenceText(t,r)):t.title}</small>${r.note?`<p>${escapeHtml(r.note)}</p>`:''}</div><b>${r.stale?'需复审':gradesUI[r.vote]}</b></a>`}).join('')}</div>`:''
  }).join('')||`<div class="empty"><p>${!tally?'还没有审阅记录':'没有符合条件的记录'}</p><a href="#home">返回重点审阅 →</a></div>`}
  ${done(leads)===leads.length&&reviewed()<32?`<div class="under"><a href="#rules">${icon('book')} 继续查看分册 →</a></div>`:''}`
 }
@@ -279,8 +279,9 @@ function render(){
  const unit=/^m([0-5])-([0-3])-(\d{1,2})$/.exec(extra)
  deep={view:+raw,time:/^s[0-9]+(?:[.][0-9]+)?$/.test(extra)?+extra.slice(1):null,move:unit?[null,moveLabels[unit[1]],(+unit[1]<3?dirLabels:['右','左'])[unit[2]],unit[3]]:null,pin:parts.length===2&&parts.every(n=>Number.isFinite(n)&&n>=0&&n<=100)?parts:null,frame:/^f[0-9]+$/.test(extra)?+extra.slice(1):null}
  current=null
- document.body.classList.toggle('comparing',page==='compare')
- if(page==='compare')playReview.pick(raw)
+ document.body.classList.toggle('comparing',page==='compare'||page==='films')
+ if(page==='films')films.open(raw,extra)
+ else if(page==='compare')playReview.pick(raw)
  else if(byId.has(page)){
   const t=byId.get(page)
   detail(t,raw===undefined?(focusMode&&!reviews[t.id]?volumes[t.v].start:row(t.id).ref):val(+raw,t.views.length))
@@ -290,7 +291,7 @@ function render(){
  else if(page==='rules')directoryPage(Math.max(0,volumes.findIndex(v=>v.key===raw)))
  else if(page==='records'){searchStatus=-2;records()}
  else home()
- document.title=(current?current.label:page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
+ document.title=(current?current.label:page==='films'?'操作录像对照':page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
  sync()
 }
 
@@ -327,12 +328,12 @@ function report(){
   if(r.note)md+=r.note.split('\n').map(line=>'> '+line.replace(/[<>]/g,x=>x==='<'?'＜':'＞')).join('\n')+'\n\n'
   if(!r.note)md+='\n'
  }
- return md+earReport()
+ return md+films.report(true)+earReport()
 }
 function download(json,comparison=false){
  const a=document.createElement('a')
- const url=URL.createObjectURL(new Blob([json?JSON.stringify(payload(),null,2):'\ufeff'+(comparison?playReview.report():report())],{type:json?'application/json':'text/markdown;charset=utf-8'}))
- a.href=url;a.download=comparison?'无尽公会-四轮实机对照意见.md':'无尽公会-视觉语言-'+(json?'进度.json':'审阅.md')
+ const url=URL.createObjectURL(new Blob([json?JSON.stringify(payload(),null,2):'\ufeff'+(comparison==='films'?films.report():comparison?playReview.report():report())],{type:json?'application/json':'text/markdown;charset=utf-8'}))
+ a.href=url;a.download=comparison==='films'?'无尽公会-四轮操作录像批注.md':comparison?'无尽公会-四轮实机对照意见.md':'无尽公会-视觉语言-'+(json?'进度.json':'审阅.md')
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);box.close()
 }
 $('#file').onchange=async e=>{
@@ -405,5 +406,5 @@ document.addEventListener('click',e=>{
 })
 box.addEventListener('click',e=>{if(e.target===box)box.close();else if(box.className==='light'&&e.target.tagName==='IMG')box.classList.toggle('max')})
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);el.focus({preventScroll:true})})
-window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{const restored=JSON.parse(e.newValue);reviews=clean(restored);trial=cleanTrial(restored.trial);if(document.activeElement!==$('#note')&&document.activeElement!==$('#cr-input'))render()}catch{}})
+window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{const restored=JSON.parse(e.newValue);reviews=clean(restored);trial=cleanTrial(restored.trial);if(document.activeElement!==$('#note')&&document.activeElement!==$('#cr-input')&&document.activeElement!==$('#fv-note'))render()}catch{}})
 render()

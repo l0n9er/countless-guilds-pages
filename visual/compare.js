@@ -91,6 +91,8 @@ const playReview=(()=>{
  const pairs=steps.filter(s=>s.memo)
  const viewKey='guild.vis.compare.1'
  const glyphs={
+  link:'M9 15l6-6m-7 1-3 3a4 4 0 0 0 6 6l3-3m2-2 3-3a4 4 0 0 0-6-6l-3 3',
+  play:'M6 4l13 8-13 8z',pause:'M8 5v14M16 5v14',before:'M5 5v14m14-14L8 12l11 7z',after:'M19 5v14M5 5l11 7-11 7z',
   dual:'M2 5h8v14H2zM14 5h8v14h-8z',slide:'M12 2v20M8 6H2v12h6m8 0h6V6h-6M5 12h14m-3-3 3 3-3 3m-8 0-3-3 3-3',
   flip:'M3 8h18l-4-4M21 16H3l4 4',prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',
   road:'m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3Zm6-3v15m8-12v15',
@@ -140,7 +142,7 @@ const playReview=(()=>{
   }).join('')
   const controls=pair?`<div class="cr-set" aria-label="对比模式">${['并排','滑动','切换'].map((name,j)=>{const m=['dual','slide','flip'][j];return button(m,name+'对比',ico(m)+'<span>'+name+'</span>','aria-pressed="'+(mode===m)+'"')}).join('')}</div>`:''
   el.innerHTML=`<section id="cr">
-   <div class="cr-mast"><a class="cr-brand" href="#archive" title="返回资产档案"><img src="../tower.svg" alt="">无尽公会</a><span class="cr-brandline"></span><b>实机对照</b>
+   <div class="cr-mast"><a class="cr-brand" href="#archive" title="返回资产档案"><img src="../tower.svg" alt="">无尽公会</a><span class="cr-brandline"></span><b>实机对照</b><a class="fv-link" href="${films.link(step)}">${ico("play",15)} 视频对照</a>
     <div class="cr-total"><span></span><meter min="0" max="${items.length}" value="0" aria-label="已审操作"></meter></div>
     <div class="cr-topbuttons">${button('outline','审阅目录',ico('list')+'<span>目录</span>')}${button('out','导出审阅',ico('download')+'<span>导出</span>')}</div>
    </div>
@@ -413,7 +415,7 @@ const playReview=(()=>{
   }
  }
  document.addEventListener('click',e=>{
-  if(!$('#cr'))return
+  if(!$('#cr')||$('#fv'))return
   const b=e.target.closest('[data-cmp]')
   if(b){
    if(b.dataset.cmp==='retry'){
@@ -424,11 +426,11 @@ const playReview=(()=>{
   else if(e.target.closest('.cr-index a, .cr-strip a, .cr-tabs a')?.hash===location.hash)window.scrollTo(0,0)
  })
  document.addEventListener('keydown',e=>{
-  if(!$('#cr')||box.open||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('textarea,input,select,[contenteditable]'))return
+  if(!$('#cr')||$('#fv')||box.open||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('textarea,input,select,[contenteditable]'))return
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    const items=list(),to=items[items.indexOf(step)+(e.key==='ArrowRight'?1:-1)]
    if(to){e.preventDefault();choose(to)}
   }
  })
- return {pick,report,lookup,steps,pairs}
+ return {pick,report,lookup,steps,pairs,chapters,ico}
 })()
