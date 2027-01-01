@@ -1163,7 +1163,8 @@ const realmStops=realmBook.cities.map(c=>[
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
  if(index>=30){
-  if(t.id.startsWith('asset-realm-block-6-gates-'))t.views.forEach((v,i)=>v.name=i?'修改后':'修改前')
+  if(t.id.startsWith('asset-realm-block-7-roll')&&t.views.length===2)t.views.forEach((v,i)=>v.name=i?'修改后':'修改前')
+  else if(t.id.startsWith('asset-realm-block-6-gates-'))t.views.forEach((v,i)=>v.name=i?'修改后':'修改前')
   else if(t.id.startsWith('asset-realm-block-6-relay-')&&t.views.length===4)t.views.forEach((v,i)=>v.name=['路过','本驿快马','长穗粮马','绯帐驮马'][i])
   else if(t.id.startsWith('asset-realm-block-31-')&&t.views.length===2){
    const names=t.id.includes('-order-')?['封药罐','制灯烛']:/-(?:slope|gates)-/.test(t.id)?['修改前','修改后']:['正午','入夜']
@@ -1242,7 +1243,7 @@ function districtReview(points,city){
   8:[['tour-sentinel','挂铃归羊'],['tour-embers','领奏夜舞'],['choice-0-station','三种去法'],['tour-act1pack-client','青弦换货'],['tour-shift-both','两会收货'],['tour-toya-off','夜访托雅']],
   5:[['tour-flour','风磨粮车'],['tour-weft','毡靴量脚'],['impact-5','承运对照'],['tour-mill0-map','带货'],['quarter-10003','四季']],
   6:[['tour-reinlead','牵缰卸粮 ▷'],['relay-match','两会接单'],['gates-49','马厩对照'],['tour-relay-single','本驿快马'],['tour-small-scarf-chart','双轮送餐'],['tour-courier','春跑送信'],['impact-1','承运对照'],['tour-thread48','换鞍'],['season-13','季节']],
-  7:[['tour-ribbon','织旗'],['tour-packs','试用驮水架'],['tour-gallop','公会带货'],['impact-7','承运对照']]
+  7:[['roll0-pair','雨挡收棚'],['roll1-pair','赛旗下架'],['tour-roll0-work','拆棚绳'],['tour-roll1-work','理旗穗'],['tour-ribbon','织旗'],['tour-packs','试用驮水架'],['tour-gallop','公会带货'],['impact-7','承运对照']]
  }[city.id]
  const shortcuts=city.id===31?`<div role="navigation" class="farTags" aria-label="坡车走访入口">
   <a href="#asset-realm-block-31-tour-swarmlift/0">收蜂入箱 ▷</a>
