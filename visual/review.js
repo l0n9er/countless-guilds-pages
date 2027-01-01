@@ -45,7 +45,7 @@ function sync(){
  $('.counter').innerHTML=`<i style="--progress:${count*100/topics.length}%"></i><span>${count} / ${topics.length}</span>`
  $('#save').innerHTML=icon('cloud',18)+statusText()
  $('.export').innerHTML=icon('download',18)+'导出审阅'
- const marker=current?.asset||location.hash==='#listen'||(location.hash.startsWith('#archive')||location.hash.startsWith('#realm'))?'#archive':(current?.person||location.hash.startsWith('#cast'))?'#cast':current?(focusMode?'#home':'#rules'):location.hash.startsWith('#rules')?'#rules':location.hash==='#records'?'#records':'#home'
+ const marker=current?.asset||location.hash==='#listen'||(location.hash.startsWith('#archive')||location.hash.startsWith('#realm')||location.hash.startsWith('#qixia'))?'#archive':(current?.person||location.hash.startsWith('#cast'))?'#cast':current?(focusMode?'#home':'#rules'):location.hash.startsWith('#rules')?'#rules':location.hash==='#records'?'#records':'#home'
  for(const a of $$('nav a')){
   const on=a.getAttribute('href')===marker
   a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')
@@ -100,6 +100,7 @@ function home(){
  el.innerHTML=`<section class="landing">
  <div class="welcome"><div><div class="kicker">无尽公会　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
+ <a class="farBanner" href="#qixia"><img src="../qixia/street5.webp" alt=""><div><strong>栖霞城 · 走街访户</strong><span>16 条街　·　80 处室内　·　66 名住户与 48 名往来行人</span></div><b>按街区审阅 →</b></a>
  <a class="farBanner" href="#realm"><img src="../realm/world.webp" alt=""><div><strong>诸城远行</strong><span>10 个地区　·　50 座城市　·　100 家公会　·　1,000 名居民　·　千里传声</span></div><b>分城审阅 →</b></a>
  ${visitShelf()}
  <div class="folioTiles">${volumes.map((v,i)=>`<a class="volume" href="${leadURL(leads[i])}">${volArt(i)}<div class="leaf"><div>${two(i+1)}　 /　 ${v.short}</div><h2>${v.prompt}</h2>${badged(leads[i])}</div></a>`).join('')}</div>
@@ -299,13 +300,14 @@ function render(){
   const t=byId.get(page)
   detail(t,raw===undefined?(focusMode&&!reviews[t.id]?volumes[t.v].start:row(t.id).ref):val(+raw,t.views.length))
  }else if(page==='archive')library(raw,extra)
+ else if(page==='qixia')qixiaIndex(raw)
  else if(page==='realm')realmIndex(raw)
  else if(page==='listen')audition()
  else if(page==='cast')castIndex(raw)
  else if(page==='rules')directoryPage(Math.max(0,volumes.findIndex(v=>v.key===raw)))
  else if(page==='records'){searchStatus=-2;records()}
  else home()
- document.title=(current?current.label:page==='realm'?'诸城远行':page==='films'?'操作录像对照':page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
+ document.title=(current?current.label:page==='qixia'?'栖霞城':page==='realm'?'诸城远行':page==='films'?'操作录像对照':page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
  sync()
 }
 
