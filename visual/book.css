@@ -528,6 +528,9 @@ body:has(.landing) footer{max-width:1220px}
 .originPeople b{display:block;font:1.24rem/1.4 var(--head);color:var(--white)}
 .originPeople a[aria-current],.originPeople a:hover{background:#214646;border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
 .originPeople a[aria-current] b{color:var(--gold)}
+.folioSteps.cityVisits{display:flex;position:relative;overflow-x:auto;height:auto;gap:0;scrollbar-width:thin;scrollbar-color:#536562 transparent}
+.folioSteps.cityVisits a{flex:1 0 auto;padding:.58rem .48rem;font-size:.86rem;white-space:nowrap}
+.cityVisits a:first-child,.cityVisits a:last-child{color:var(--gold)}
 .folioSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr));gap:4px;margin:0 0 .6rem}
 .folioSteps a{color:var(--soft);padding:.56rem .2rem;text-align:center;border-bottom:2px solid var(--rule)}
 .folioSteps a:hover,.folioSteps a[aria-current]{color:var(--gold);background:#214646;border-bottom-color:currentColor}

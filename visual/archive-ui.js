@@ -67,7 +67,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -159,6 +159,11 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ ...['frost','amber'].flatMap(city=>[
+  ['gate','home','看交付前','看交付后'],['start','done','交付前','交付后'],
+  ['reply','other','对照回信','对照回信'],
+  ['night','detail','看夜景','看近景']
+ ].map(([a,b,x,y])=>({ids:[a,b].map(k=>'asset-visits-'+city+'-'+k),labels:[x,y]}))),
  {"ids":["asset-pathplay-refund","asset-pathplay-before-refund"],"labels":["看新版","看旧版"]},
  {"ids":["asset-pathplay-small-refund","asset-pathplay-before-small-refund"],"labels":["看新版","看旧版"]},
  {"ids":["asset-pathplay-route","asset-pathplay-before-route"],"labels":["看新版","看旧版"]},
@@ -470,6 +475,31 @@ function wireOrigin(t,v){
  $('.left .imageTop small').textContent='场景参考 · 已有画面'
  $('.reader aside .byline').textContent='主线构想　/　待审'
 }
+function visitLinks(t){
+ const city=t.person?({ayan:'frost',cenxia:'amber'})[t.person.key]:t.id.match(/^asset-visits-(frost|amber)-/)?.[1]
+ if(!city)return
+ const north=city==='frost',nav=document.createElement('div')
+ nav.className='folioSteps cityVisits'
+ nav.setAttribute('role','navigation')
+ nav.setAttribute('aria-label','两城回访')
+ function add(id,label){
+  const point=byId.get(id)
+  if(!point)return
+  const link=document.createElement('a')
+  link.href=linkTo(point,0)
+  link.textContent=label
+  if(id===t.id)link.setAttribute('aria-current','page')
+  nav.append(link)
+ }
+ add('person-'+(north?'ayan':'cenxia'),north?'阿砚':'岑夏')
+ for(const [key,label] of [['gate','街口'],['start','进馆'],['letter','接信'],['receipt','交付'],['reply','回信'],['other',north?'只救一队':'商货先行'],['small','小窗'],['done','馆内变化'],['home','回到街口'],['detail','近景'],['night','夜景']]){
+  add('asset-visits-'+city+'-'+key,label)
+ }
+ add('asset-visits-'+(north?'amber':'frost')+'-gate',north?'去琥珀城 →':'去白崖城 →')
+ $('.left .imageTop').before(nav)
+ const current=nav.querySelector('[aria-current]')
+ if(current)nav.scrollLeft=current.offsetLeft-(nav.clientWidth-current.clientWidth)/2
+}
 function wireComparison(t,v){
  if(t.id.startsWith('asset-tape-')){
   const back=document.createElement('a')
@@ -736,6 +766,10 @@ function assetSample(v,t){
  return `<button class="picture" data-act="zoom" aria-label="放大原图">${pic(v.asset,escapeHtml(t.label))}</button>`
 }
 function assetNavigation(t){
+ if(t.id.startsWith('asset-visits-')){
+  const path=inventory.filter(q=>q.id.startsWith('asset-visits-'))
+  return [path,path.indexOf(t),assetURL(t.cat,t.section)]
+ }
  if(!lastListing?.includes(t)){
   Object.assign(activeList,{cat:t.cat,sub:t.section,word:'',status:'',era:'',page:0});lastListing=assetList()
  }

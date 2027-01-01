@@ -152,6 +152,7 @@ function detail(t,i){
  if(v.kind==='sprite')initMotion(v.asset)
  if(v.kind==='clip')initMovie(v.asset)
  if(t.asset&&v.kind==='movie')wireAssetMovie(v)
+ if(t.asset||t.person)visitLinks(t)
  if(t.asset)wireComparison(t,v)
  if(['movie','audio'].includes(v.kind)&&(deep?.time!=null||r.ref===i&&r.detail.endsWith('秒'))){
   const player=$('video,audio'),sec=deep?.time??parseFloat(r.detail);player.onloadedmetadata=()=>{if(Number.isFinite(sec))player.currentTime=Math.min(player.duration,sec)};if(player.readyState)player.onloadedmetadata()
