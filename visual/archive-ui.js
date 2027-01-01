@@ -61,7 +61,7 @@ function assetArt(t){
  if(v.kind==='audio')return `<div class="listen">${wave(t)}<b>▶</b></div>`
  const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
  if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
- if(v.key.startsWith('realm/borough/')&&v.kind==='movie')return `<img loading="lazy" src="${assetPath('realm/borough/'+(v.key.endsWith('pearls.mp4')?'reef1':v.key.endsWith('palace.mp4')?'small-family23':'family15')+'.webp')}" alt=""><i class="play">▶</i>`
+ if(v.key.startsWith('realm/borough/')&&v.kind==='movie')return `<img loading="lazy" src="${assetPath('realm/borough/'+(v.key.endsWith('buckles.mp4')?'s23t0-used':v.key.endsWith('pearls.mp4')?'reef1':v.key.endsWith('palace.mp4')?'small-family23':'family15')+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.kind==='movie')return `<video muted playsinline preload="metadata" src="${v.asset}#t=0.38"></video><i class="play">▶</i>`
  return `<img loading="lazy" alt="" decoding="async" src="${v.asset}">`
 }
@@ -160,6 +160,7 @@ function movieFrameTime(timing,pos,duration){
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 // 两次同档出勤的分支时长不同。帧号从零开始，分支分别按实际操作和回执定位。
 const routeChapters={
+ 'realm/borough/buckles.mp4':{frames:[0,30,146,183,223,323,360],labels:['入城','街巷','收货人','纸行','试水','回访','信囊'],fps:15,count:381},
  'realm/borough/pearls.mp4':{frames:[0,161,324,507,704,805,928,1029,1149,1272,1326,1379,1494,1592,1630,1686,1836,1867,2037,2074],labels:['公会','商路','买茧','织绸','银礁','采贝','养珠院','活结','串珠','交付','换珠','回信','收货处','验珠','收款','嵌珠','包扣','确认商路','收货','补路引'],fps:15,count:2097},
  'realm/borough/wheels.mp4':{frames:[0,113,128,354,393,410,591,727,872,954,1084,1188,1353,1370],labels:['公会','入城','街图','入夜','轮匠寝楼','请教','升降机','排水','送药','回信','开工','同行','饭堂','铜管'],fps:15,count:1385},
  'realm/borough/palace.mp4':{frames:[0,113,128,401,438,455,741,912,1097,1179,1308,1385,1528,1652,1728,1838],labels:['公会','入城','街图','夜访','藏书阁','校书灯','货栈','纸行','信使馆','回信','笔铺','茶棚','抄契','等开门','验副本','交蜡封'],fps:15,count:1853},
@@ -1167,7 +1168,7 @@ function districtReview(points,city){
  }
  const seal=t=>`<button class="seal" aria-label="勾选通过 ${escapeHtml(t.label)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button>`
  const tile=t=>`<article class="stop"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(t.label)}</b>${badged(t)}</div></a>${seal(t)}</article>`
- return `<div class="farTags"><h2>沿街走访</h2><span>${city.scale}　·　${categories.size-1} 条新街</span></div>`+
+ return `<div class="farTags"><h2>沿街走访</h2><span>${city.scale}　·　${points.filter(t=>t.cat==='land').length} 条新街</span></div>`+
  [...categories].map(([name,batch],i)=>{
   const key=batch[0].id
   const first=batch.find(t=>!row(t.id).vote)
