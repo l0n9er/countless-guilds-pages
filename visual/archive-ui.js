@@ -1160,7 +1160,8 @@ const realmStops=realmBook.cities.map(c=>[
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
  if(index>=30){
-  if(t.id==='asset-realm-block-30-waxpot')t.views.forEach((v,i)=>v.name=['修改前','修改后'][i])
+  if(t.id.startsWith('asset-realm-block-31-')&&t.views.length===2)t.views.forEach((v,i)=>v.name=(t.id.includes('-order-')?['封药罐','制灯烛']:['修改前','修改后'])[i])
+  else if(t.id==='asset-realm-block-30-waxpot')t.views.forEach((v,i)=>v.name=['修改前','修改后'][i])
   else if(t.id.startsWith('asset-realm-block-30-apiary-'))t.views.forEach((v,i)=>v.name=['收板','次日','第三天'][i])
   else if(t.id.startsWith('asset-realm-block-30-tour-canteen-')&&t.views.length===2){
    t.views.forEach((v,i)=>v.name=['早市','赶收摊'][i])
@@ -1235,14 +1236,17 @@ function districtReview(points,city){
   6:[['tour-courier','春跑送信'],['impact-1','承运对照'],['tour-thread48','换鞍'],['season-13','季节']],
   7:[['tour-ribbon','织旗'],['tour-packs','试用驮水架'],['tour-gallop','公会带货'],['impact-7','承运对照']]
  }[city.id]
- const shortcuts=routes?`<div role="navigation" class="farTags journeyLinks" aria-label="街区走访入口">${routes.map(([key,title])=>`<a href="${linkTo(byId.get('asset-realm-block-'+city.id+'-'+key))}">${title} ↗</a>`).join('')}</div>`:''
- return `<div class="farTags"><h2>沿街走访</h2><span>${city.scale}　·　${points.filter(t=>t.cat==='land').length} 条新街</span></div>`+shortcuts+
+ const shortcuts=city.id===31?`<div role="navigation" class="farTags" aria-label="黄花坡走访入口">
+  <a href="#asset-realm-block-31-tour-jar-bench/0">清早封罐 ↗</a>
+  <a href="#asset-realm-block-31-tour-small-lantern-night/0">夜访蜂场 ↗</a>
+  <a href="#asset-realm-block-31-tour-small-kinbee628-help/0">午后帮工 ↗</a></div>`:routes?`<div role="navigation" class="farTags journeyLinks" aria-label="街区走访入口">${routes.map(([key,title])=>`<a href="${linkTo(byId.get('asset-realm-block-'+city.id+'-'+key))}">${title} ↗</a>`).join('')}</div>`:''
+ return `<div class="farTags"><h2>沿街走访</h2><span>${city.scale}　·　${city.id===31?'蜂农小屋与养蜂场':points.filter(t=>t.cat==='land').length+' 条新街'}</span></div>`+shortcuts+
  [...categories].map(([name,batch],i)=>{
   const key=batch[0].id
   const heading=city.id===30?name.split(' · ').slice(1).join(' · '):name.split(' · ').at(-1)
   const image=i===0?batch.find(t=>t.id.includes('-mapview')):batch[0]
   return `<details class="borough" data-key="${key}" ${openDistricts.has(key)||(!i&&!openDistricts.size)?'open':''}>
-   <summary>${assetArt(image)}<b>${i?heading:({30:"鹿门木作与蜂蜜城",34:"从晒藤坡到鹿门城",33:"从分木闸到藤萝城",1:"从一匹绸到一颗珠",5:"风磨岭与季集",9:"风旗校场与阴坡弦巷",8:"夜哨坡与踏歌坪",6:"双马送信与牧道运水",7:"看台雨挡与终点旗",15:"跟着轮匠走两岸",23:"驼队进城与旧契归档"})[city.id]}</b><small>${done(batch)} / ${batch.length}</small></summary>
+   <summary>${assetArt(image)}<b>${i?heading:({31:"黄花坡与蜂农小屋",30:"鹿门木作与蜂蜜城",34:"从晒藤坡到鹿门城",33:"从分木闸到藤萝城",1:"从一匹绸到一颗珠",5:"风磨岭与季集",9:"风旗校场与阴坡弦巷",8:"夜哨坡与踏歌坪",6:"双马送信与牧道运水",7:"看台雨挡与终点旗",15:"跟着轮匠走两岸",23:"驼队进城与旧契归档"})[city.id]}</b><small>${done(batch)} / ${batch.length}</small></summary>
    <div class="streetProof">${batch.map(tile).join('')}</div></details>`
  }).join('')
 }
