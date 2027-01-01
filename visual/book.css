@@ -898,6 +898,9 @@ body:has(.landing) footer{max-width:1220px}
 @media(max-width:550px){.qBook .qFilmList .qt a div{padding-right:2.5rem}.qTabs button{font-size:.88rem;padding:.4rem .55rem}.qHome{padding:.55rem}.qHome .qBlocks{gap:7px}.qBook .qHome .qt:only-child{grid-column:1/-1}.qLinks a{min-height:34px}.qFilmList .play{left:5px;top:5px;font-size:.8rem}}
 
 /* 每条街按进门和楼层顺序展开。缩略图、批注和快捷勾选沿用原审阅号。 */
+.farTags.journeyLinks{gap:.45rem;margin:.65rem 0 .9rem}
+.farTags.journeyLinks a{display:flex;justify-content:center;align-items:center;min-height:44px;flex:1 1 110px;padding:.4rem .55rem;border:1px solid var(--edge);background:#10242a}
+.farTags.journeyLinks a:hover,.farTags.journeyLinks a:focus-visible{color:var(--gold);border-color:currentColor;text-decoration:none}
 .borough{margin:.6rem 0;border:1px solid var(--edge);background:#10242a}
 .borough>summary{display:flex;align-items:center;gap:.9rem;cursor:pointer;padding:.55rem .8rem;color:var(--gold)}
 .borough>summary img{width:min(18%,104px);aspect-ratio:16/9;object-fit:cover}
@@ -906,9 +909,10 @@ body:has(.landing) footer{max-width:1220px}
 .borough>summary::after{content:"＋";color:var(--soft)}
 .borough[open]>summary::after{content:"−"}
 .borough>summary:hover,.streetProof .stop:hover{background:#203d42}
-.streetProof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:1px;background:var(--rule);border-top:1px solid var(--edge)}
+.streetProof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1px;background:var(--rule);border-top:1px solid var(--edge)}
 .streetProof .stop{position:relative;background:#0f2028;min-width:0}
 .streetProof .stop>a{display:block;height:100%;position:relative}
+.streetProof:has(>.stop:only-child){grid-template-columns:minmax(0,440px);justify-content:center;background:#10242a}
 .streetProof img,.streetProof video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .streetProof .stop>a>div{display:flex;align-items:center;min-height:52px;padding:.5rem 3.5rem .5rem .8rem}
 .streetProof b{font:1rem var(--head);color:var(--gold)}
