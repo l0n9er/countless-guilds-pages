@@ -4,7 +4,7 @@ const personnel = {
     "squad": "远征成员",
     "river": "沿河居民",
     "patron": "五会委托人",
-    "regional": "三城来信",
+    "regional": "各地来信",
     "study": "设定样例",
     "draft": "文字草案"
   },
@@ -1962,6 +1962,180 @@ const personnel = {
       "model": "art/wayfarers/cast/patrons/amber/v001/场景模型.blend"
     },
     {
+      "key": "guwei",
+      "name": "顾苇",
+      "group": "regional",
+      "title": "栖霞城 · 配舱人",
+      "story": "顾苇还在搬盐时，曾把一面褪色的旗认作空舱，害一船货在雨里等到天亮。后来她拿拆下的旧帆给每面旗缝了块白菱。如今小船靠岸，孩子们比她先喊出还有几舱。",
+      "anchors": "鬓角一线银灰，低髻插铜簪。本人右手举白菱燕尾旗，左臂夹蓝皮舱簿。右肩绣白鹭，右腰挂绳钩。",
+      "facts": [
+        [
+          "所属",
+          "白鹭公会"
+        ],
+        [
+          "性格",
+          "爱开玩笑，记得谁替谁留过位置。宁可分两条船，也不肯让同一条街的人每回都排在末尾。"
+        ],
+        [
+          "留舱",
+          "在盐仓分送两城。上月亲送的公会会替她留出舱位，白鹭没有空船的日子也能接下这批旗。"
+        ],
+        [
+          "台词",
+          "北边两面，东边一面。谁也别想独吞这阵好风。"
+        ],
+        [
+          "动作",
+          "手旗略高于肩，露出白菱和双尾。簿脊贴左前臂，手指勾住册底。身体重心在前脚，回身看向码头。"
+        ],
+        [
+          "关系",
+          "翎带人来找船，柏川决定哪一吊不能再加，顾苇只答应舱簿上真空着的位置。冬青给她留着第一块认错的旗布。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/guwei/portrait.webp",
+          "source": "art/wayfarers/cast/guwei/v001/候选全身.png",
+          "sha256": "1ffea35928f9e87e4df7ad1472c9725116df44ade25d31c823e13730b57824ef"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/guwei/turn.webp",
+          "source": "art/wayfarers/cast/guwei/v001/三视图.png",
+          "sha256": "e66a0a0d4a48178335c255e06e24ac967159a79cefc6636f773d84161a619b5f"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/guwei/motion.webp",
+          "source": "game/data/development/art/blue/guwei.png",
+          "sha256": "f28ac7b858b86a47775b2e3fb5b200ab898e30c9e49a32e9f4423a70687f3f6e"
+        }
+      ],
+      "model": "art/wayfarers/cast/guwei/v001/场景模型.blend"
+    },
+    {
+      "key": "linzhi",
+      "name": "林芷",
+      "group": "regional",
+      "title": "杉桥城 · 药师",
+      "story": "小时候，林芷把受伤的小鹿藏在晾药架下。每年雪融，旧木板上的蹄印总会添一圈。她想留住这条兽道，又得给药房留足过冬的根茎。",
+      "anchors": "绿头巾左侧铜扣，右髋药包。本人右手白花，左手药篮。",
+      "facts": [
+        [
+          "所属",
+          "青穗药社"
+        ],
+        [
+          "性格",
+          "谨慎，先看最小的脚印。愿意收起半架药草换幼鹿平安。"
+        ],
+        [
+          "辨蹄",
+          "辨认母鹿和幼鹿的脚印，指明被封的下层兽道。"
+        ],
+        [
+          "台词",
+          "大的蹄印都过去了。看这儿，小的还没走。"
+        ],
+        [
+          "动作",
+          "微微俯身看白花。篮口低于肘，右手举花时手腕放松。"
+        ],
+        [
+          "关系",
+          "妹妹林渡守吊桥。她抱怨妹妹踩断花枝，饭点还会给她留一碗汤。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/linzhi/portrait.webp",
+          "source": "art/wayfarers/cast/linzhi/v001/候选全身.png",
+          "sha256": "cb97c37b3f4e4d715b6dd6fb8ab6028ad7d6744806803a9322de7d1d66101541"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/linzhi/turn.webp",
+          "source": "art/wayfarers/cast/linzhi/v001/三视图.png",
+          "sha256": "f8a3556ac045af85b146caf3e38fb01ca3682016586dcc5ddc721b5fb5efc3c4"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/linzhi/motion.webp",
+          "source": "game/data/development/art/blue/linzhi.png",
+          "sha256": "dbc600a35b30e6c031071a0ac16cc0c51636aaf8524360ef52313072dec4fc0d"
+        }
+      ],
+      "model": "art/wayfarers/cast/linzhi/v001/场景模型.blend"
+    },
+    {
+      "key": "lindu",
+      "name": "林渡",
+      "group": "regional",
+      "title": "杉桥城 · 架桥师",
+      "story": "林渡第一次修好桥，姐姐却沿着桥脚摸了一圈。那天她才发现，桥下的栅门已经七年没有打开。她在轮轴上凿了第二道槽，专给旧栅留了一根绳。",
+      "anchors": "赭黄线帽右侧轮徽，左肩双折纹。本人右手拎滑轮，左手戴半指手套。",
+      "facts": [
+        [
+          "所属",
+          "松梯公会"
+        ],
+        [
+          "性格",
+          "爱抢先动手。嘴上说要抢在车队前完工，听到桥下有蹄声会立刻停手。"
+        ],
+        [
+          "借力",
+          "借松梯吊索升桥，也能在找到旧栅后单独开栅。"
+        ],
+        [
+          "台词",
+          "先别松手。桥板底下，还有根旧绳。"
+        ],
+        [
+          "动作",
+          "抬起滑轮时先屈肘，木轮跟着绳圈滞后摆动。"
+        ],
+        [
+          "关系",
+          "姐姐林芷守药圃。若放鹿穿过晒场，林渡会亲自来赔木架。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/lindu/portrait.webp",
+          "source": "art/wayfarers/cast/lindu/v001/候选全身.png",
+          "sha256": "74a9e128127f35d91ae757a81e6be4a8883d41f4b4951019e31a5113adb1f7d4"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/lindu/turn.webp",
+          "source": "art/wayfarers/cast/lindu/v001/三视图.png",
+          "sha256": "0b1845ee930a96f2b3b8c3208d89d80ca494eaeafb53671457f8257d637d3eb3"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/lindu/motion.webp",
+          "source": "game/data/development/art/blue/lindu.png",
+          "sha256": "a05c08baeb4ecac7aafd65ddcb70183fd1f731a2cc05ac0269fc88d6873dbc75"
+        }
+      ],
+      "model": "art/wayfarers/cast/lindu/v001/场景模型.blend"
+    },
+    {
       "key": "miro",
       "name": "弥洛",
       "group": "regional",
@@ -2114,45 +2288,6 @@ const personnel = {
           "asset": "cast/cenxia/portrait.webp",
           "source": "art/wayfarers/cast/cenxia/v001/候选全身.png",
           "sha256": "8f7fc4476597ac9145d6b44c59bc17ef74a7982940d0102bbcc8f2ad6ee2dc13"
-        }
-      ]
-    },
-    {
-      "key": "guwei",
-      "name": "顾苇",
-      "group": "regional",
-      "title": "栖霞城 · 配舱人",
-      "story": "顾苇还在搬盐时，曾把一面褪色的旗认作空舱，害一船货在雨里等到天亮。后来她拿拆下的旧帆给每面旗缝了块白菱。如今小船靠岸，孩子们比她先喊出还有几舱。",
-      "anchors": "鬓角一线银灰，低髻插铜簪。本人右手举白菱燕尾旗，左臂夹蓝皮舱簿。右肩绣白鹭，右腰挂绳钩。",
-      "facts": [
-        [
-          "所属",
-          "白鹭公会"
-        ],
-        [
-          "性格",
-          "爱开玩笑，记得谁替谁留过位置。宁可分两条船，也不肯让同一条街的人每回都排在末尾。"
-        ],
-        [
-          "留舱",
-          "在盐仓分送两城。上月亲送的公会会替她留出舱位，白鹭没有空船的日子也能接下这批旗。"
-        ],
-        [
-          "台词",
-          "北边两面，东边一面。谁也别想独吞这阵好风。"
-        ],
-        [
-          "画稿",
-          "中性全身候选，待审。暂无场景模型与动作。"
-        ]
-      ],
-      "views": [
-        {
-          "name": "全身候选",
-          "kind": "sheet",
-          "asset": "cast/guwei/portrait.webp",
-          "source": "art/wayfarers/cast/guwei/v001/候选全身.png",
-          "sha256": "1ffea35928f9e87e4df7ad1472c9725116df44ade25d31c823e13730b57824ef"
         }
       ]
     },

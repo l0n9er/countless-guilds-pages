@@ -67,7 +67,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-cedar-town/0">杉桥城 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -159,7 +159,15 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const flagTrail=inventory.filter(q=>q.id.startsWith('asset-flags-'))
+const cedarTrail=inventory.filter(q=>q.id.startsWith('asset-cedar-'))
 const archivePairs=[
+ ...[
+  ['town','night','看日间','看夜景'],['tracks','open','看旧栅','看通道'],
+  ['rack','stored','看收架前','看收架后'],['broken','repair','看撞坏','看修复'],
+  ['gate','miss','看正常开栅','看断绳'],['joint','both','看托付前','看合力后'],
+  ['hoist','small-hoist','看标准窗口','看大字窗口'],['rush','yard','看绞楼','看晒场'],
+  ['quay','guwei','看盐仓','找顾苇']
+ ].map(([a,b,x,y])=>({ids:[a,b].map(k=>'asset-cedar-'+k),labels:[x,y]})),
  ...[
   ['map-faded0','map-dyer0','看旧旗','看新旗'],['start','patch','看染前','看补旗'],
   ['route','small-route','看标准窗口','看大字窗口'],['noship','rescue','看无空舱','看预留舱'],
@@ -485,11 +493,12 @@ function wireOrigin(t,v){
 function visitLinks(t){
  const city=t.person?({ayan:'frost',cenxia:'amber'})[t.person.key]:t.id.match(/^asset-visits-(frost|amber)-/)?.[1]
  const flags=t.id==='person-guwei'||t.id.startsWith('asset-flags-')
- if(!city&&!flags)return
+ const cedar=['person-lindu','person-linzhi','asset-house-cedar','asset-house-garden','asset-house-salt'].includes(t.id)||t.id.startsWith('asset-cedar-')
+ if(!city&&!flags&&!cedar)return
  const north=city==='frost',nav=document.createElement('div')
  nav.className='folioSteps cityVisits'
  nav.setAttribute('role','navigation')
- nav.setAttribute('aria-label',flags?'雪地信号旗':'两城回访')
+ nav.setAttribute('aria-label',cedar?'鹿过杉桥':flags?'雪地信号旗':'两城回访')
  function add(id,label){
   const point=byId.get(id)
   if(!point)return
@@ -499,8 +508,20 @@ function visitLinks(t){
   if(id===t.id)link.setAttribute('aria-current','page')
   nav.append(link)
  }
- if(flags){
+ if(cedar){
+  for(const point of cedarTrail){
+   const key=point.id.slice('asset-cedar-'.length)
+   add(point.id,point.label.split(' · ').at(-1))
+   if(key==='mill')add('asset-house-cedar','绞楼全景')
+   if(key==='west')add('asset-house-garden','药房全景')
+   if(key==='quay')add('asset-house-salt','盐仓全景')
+   if(key==='lindu')add('person-lindu','林渡档案')
+   if(key==='linzhi')add('person-linzhi','林芷档案')
+   if(key==='guwei')add('person-guwei','顾苇档案')
+  }
+ }else if(flags){
   add('person-guwei','顾苇')
+  if(t.id==='person-guwei')add('asset-cedar-guwei','查看驻地')
   for(const point of flagTrail)add(point.id,point.label.split(' · ').at(-1))
  }else{
   add('person-'+(north?'ayan':'cenxia'),north?'阿砚':'岑夏')
@@ -779,6 +800,7 @@ function assetSample(v,t){
  return `<button class="picture" data-act="zoom" aria-label="放大原图">${pic(v.asset,escapeHtml(t.label))}</button>`
 }
 function assetNavigation(t){
+ if(t.id.startsWith('asset-cedar-'))return [cedarTrail,cedarTrail.indexOf(t),assetURL(t.cat,t.section)]
  if(t.id.startsWith('asset-flags-'))return [flagTrail,flagTrail.indexOf(t),assetURL(t.cat,t.section)]
  if(t.id.startsWith('asset-visits-')){
   const path=inventory.filter(q=>q.id.startsWith('asset-visits-'))
