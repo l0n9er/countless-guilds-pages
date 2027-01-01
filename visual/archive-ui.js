@@ -62,7 +62,7 @@ function assetArt(t){
  const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
  if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.key.startsWith('realm/borough/')&&v.kind==='movie'){
-  const covers={flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
+  const covers={sentinel:'piper0-night',embers:'small-piper1-night',flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
   const name=v.key.split('/').pop().split('.')[0]
   return `<img loading="lazy" src="${assetPath('realm/borough/'+covers[name]+'.webp')}" alt=""><i class="play">▶</i>`
  }
@@ -170,6 +170,8 @@ const routeChapters={
  'realm/borough/packs.mp4':{frames:[0,30,165,218,258,360,413],labels:['到货','街图','收货人','织户小院','装架','回访','双桶'],fps:15,count:434},
  'realm/borough/flour.mp4':{frames:[0,54,69,267,311,345,542,578,668,704,886,922,978,1010,1043,1111,1247],labels:['选城','入城','街图','找乌特','风轮阁','调磨','双轮风磨','磨燕麦','挑粮亭','压草饼','粮商后仓','装车','回信','街巷','飞蹄','口粮','找赛恩'],fps:15,count:1270},
  'realm/borough/weft.mp4':{frames:[0,54,69,339,392,426,709,745,854,890,988,1024,1080,1112,1145,1213,1345],labels:['选城','入城','街图','找奥布','屋顶晒场','合股','双轮风磨','借风纺线','绕线作坊','量脚','毡靴铺','装车','回信','街巷','绯帐','毡靴','收货人'],fps:15,count:1368},
+ 'realm/borough/sentinel.mp4':{frames:[0,52,82,117,152,307,338,409,526,558,612,665,746,777,814,866,946,982,1025],labels:['选城','入城','草坡','挂哨','街图','牧铃院','缝铃带','夜哨坡','守望棚','挂铃','归羊','天亮','点羊','交铃','远行图','青弦','装响箭','换货','回访'],fps:15,count:1044},
+ 'realm/borough/embers.mp4':{frames:[0,52,82,117,152,306,337,408,520,552,603,656,795,826,863,915,1017,1053,1096],labels:['选城','入城','草坡','领奏','街图','试笛坊','磨笛孔','踏歌坪','大帐','吹笛','散场前','晨光','上阁楼','收谱','远行图','青弦','校弦','换货','回访'],fps:15,count:1115},
  'realm/borough/buckles.mp4':{frames:[0,30,146,183,223,323,360],labels:['入城','街巷','收货人','纸行','试水','回访','信囊'],fps:15,count:381},
  'realm/borough/pearls.mp4':{frames:[0,161,324,507,704,805,928,1029,1149,1272,1326,1379,1494,1592,1630,1686,1836,1867,2037,2074],labels:['公会','商路','买茧','织绸','银礁','采贝','养珠院','活结','串珠','交付','换珠','回信','收货处','验珠','收款','嵌珠','包扣','确认商路','收货','补路引'],fps:15,count:2097},
  'realm/borough/wheels.mp4':{frames:[0,113,128,354,393,410,591,727,872,954,1084,1188,1353,1370],labels:['公会','入城','街图','入夜','轮匠寝楼','请教','升降机','排水','送药','回信','开工','同行','饭堂','铜管'],fps:15,count:1385},
@@ -1148,7 +1150,10 @@ const realmStops=realmBook.cities.map(c=>[
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
  if(index>=30){
-  if(t.id.includes('-quarter-'))t.views.forEach((v,i)=>v.name=['一月','五月','八月','十月'][i])
+  if(t.id.startsWith('asset-realm-block-8-choice-'))t.views.forEach((v,i)=>v.name=['未接夜班','空手搭手',t.id.includes('-choice-0-')?'带羊铃':'带短笛'][i])
+  else if(t.id.startsWith('asset-realm-block-8-relief-'))t.views.forEach((v,i)=>v.name=i?'清晨交接后':'夜班')
+  else if(t.id.startsWith('asset-realm-block-8-')&&t.views.length===2)t.views.forEach((v,i)=>v.name=i?'夜间':'白天')
+  else if(t.id.includes('-quarter-'))t.views.forEach((v,i)=>v.name=['一月','五月','八月','十月'][i])
   else if(t.id.includes('-coach-'))t.views.forEach((v,i)=>v.name=i?'次日十点':'夜车出发前')
   else if(t.id.includes('-handoff-'))t.views.forEach((v,i)=>v.name=i?'办理前':'办理后')
   else if(t.id.startsWith('asset-realm-block-5-impact-'))t.views.forEach((v,i)=>v.name=(t.id.endsWith('-5')?['路过','压成草饼','请哈彦跟车']:['路过','密织靴帮','带吉兰量脚'])[i])
@@ -1188,6 +1193,7 @@ function districtReview(points,city){
  const seal=t=>`<button class="seal" aria-label="勾选通过 ${escapeHtml(t.label)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button>`
  const tile=t=>`<article class="stop"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(t.label)}</b>${badged(t)}</div></a>${seal(t)}</article>`
  const routes={
+  8:[['tour-sentinel','挂铃归羊'],['tour-embers','领奏夜舞'],['choice-0-station','三种去法'],['tour-act1pack-client','青弦换货'],['tour-shift-both','两会收货'],['tour-toya-off','夜访托雅']],
   5:[['tour-flour','风磨粮车'],['tour-weft','毡靴量脚'],['impact-5','承运对照'],['tour-mill0-map','带货'],['quarter-10003','四季']],
   6:[['tour-courier','春跑送信'],['impact-1','承运对照'],['tour-thread48','换鞍'],['season-13','季节']],
   7:[['tour-ribbon','织旗'],['tour-packs','试用驮水架'],['tour-gallop','公会带货'],['impact-7','承运对照']]
@@ -1199,7 +1205,7 @@ function districtReview(points,city){
   const heading=name.split(' · ').at(-1)
   const image=i===0?batch.find(t=>t.id.includes('-mapview')):batch[0]
   return `<details class="borough" data-key="${key}" ${openDistricts.has(key)||(!i&&!openDistricts.size)?'open':''}>
-   <summary>${assetArt(image)}<b>${i?heading:({1:"从一匹绸到一颗珠",5:"风磨岭与季集",6:"双马送信与牧道运水",7:"看台雨挡与终点旗",15:"跟着轮匠走两岸",23:"驼队进城与旧契归档"})[city.id]}</b><small>${done(batch)} / ${batch.length}</small></summary>
+   <summary>${assetArt(image)}<b>${i?heading:({1:"从一匹绸到一颗珠",5:"风磨岭与季集",8:"夜哨坡与踏歌坪",6:"双马送信与牧道运水",7:"看台雨挡与终点旗",15:"跟着轮匠走两岸",23:"驼队进城与旧契归档"})[city.id]}</b><small>${done(batch)} / ${batch.length}</small></summary>
    <div class="streetProof">${batch.map(tile).join('')}</div></details>`
  }).join('')
 }
@@ -1254,7 +1260,7 @@ function realmIndex(raw=''){
   return
  }
  el.innerHTML=`<section class="far">${header}
- <div class="farSpot">${[5,6,7,1,15,23].map((i,k)=>`<a href="#realm/${i}"><img src="${assetPath('realm/borough/block'+[10001,13,16,6,7,9][k]+'.webp')}" alt=""><div><b>${realmBook.cities[i].name}　·　${realmBook.cities[i].scale}</b><small>${['风磨与羊毛集','换马驿与试马坡','织户与赛马场','采珠与换绸','升降机与轮匠','驼商与双印'][k]}　›</small></div></a>`).join('')}</div>
+ <div class="farSpot">${[8,5,6,7,1,15,23].map((i,k)=>`<a href="#realm/${i}"><img src="${assetPath('realm/borough/block'+[10005,10001,13,16,6,7,9][k]+'.webp')}" alt=""><div><b>${realmBook.cities[i].name}　·　${realmBook.cities[i].scale}</b><small>${['草坡夜哨与领舞','风磨与羊毛集','换马驿与试马坡','织户与赛马场','采珠与换绸','升降机与轮匠','驼商与双印'][k]}　›</small></div></a>`).join('')}</div>
  <a class="farLead" href="${linkTo(guildRun[0],0)}"><img alt="" src="${assetPath('realm/field0.webp')}">
  <div><small>公会接单　·　${done(guildRun)} / ${guildRun.length}</small><h2>一批灯油的去向</h2><span>找熟手、接委托、随单搭运　→</span></div></a>
  <div class="farTags"><a href="${linkTo(guildRun[3])}">查看货源</a><a href="#realm/15">双轮城</a><a href="#realm/23">双印城</a><button id="jumpTowns">按城查阅 ↓</button></div>
