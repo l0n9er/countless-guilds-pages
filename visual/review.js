@@ -91,7 +91,7 @@ function home(){
  <div class="welcome"><div><div class="kicker">栖霞城　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
  <div class="folioTiles">${volumes.map((v,i)=>`<a class="volume" href="${leadURL(leads[i])}">${volArt(i)}<div class="leaf"><div>${two(i+1)}　 /　 ${v.short}</div><h2>${v.prompt}</h2>${badged(leads[i])}</div></a>`).join('')}</div>
- <div class="under"><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
+ <div class="under"><a href="#compare">${icon('frame')} 四轮实机对照　→</a><a href="#rules">${icon('book',21)} 分册目录 <small>4 册 · 32 项</small> <span>→</span></a><a href="#cast">人物档案　${painted.length} 人 · ${drafts.length} 份草案 →</a><a href="#archive">资产档案　${inventory.length} 项 →</a>${hasReview(row(last))&&byId.has(last)?`<a href="${linkTo(byId.get(last))}">上次查看　${byId.get(last).label}</a>`:''}</div>
  </section>`
 }
 function directoryPage(v){
@@ -279,7 +279,9 @@ function render(){
  const unit=/^m([0-5])-([0-3])-(\d{1,2})$/.exec(extra)
  deep={view:+raw,time:/^s[0-9]+(?:[.][0-9]+)?$/.test(extra)?+extra.slice(1):null,move:unit?[null,moveLabels[unit[1]],(+unit[1]<3?dirLabels:['右','左'])[unit[2]],unit[3]]:null,pin:parts.length===2&&parts.every(n=>Number.isFinite(n)&&n>=0&&n<=100)?parts:null,frame:/^f[0-9]+$/.test(extra)?+extra.slice(1):null}
  current=null
- if(byId.has(page)){
+ document.body.classList.toggle('comparing',page==='compare')
+ if(page==='compare')playReview.pick(raw)
+ else if(byId.has(page)){
   const t=byId.get(page)
   detail(t,raw===undefined?(focusMode&&!reviews[t.id]?volumes[t.v].start:row(t.id).ref):val(+raw,t.views.length))
  }else if(page==='archive')library(raw,extra)
@@ -288,7 +290,7 @@ function render(){
  else if(page==='rules')directoryPage(Math.max(0,volumes.findIndex(v=>v.key===raw)))
  else if(page==='records'){searchStatus=-2;records()}
  else home()
- document.title=(current?current.label:page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
+ document.title=(current?current.label:page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
  sync()
 }
 
@@ -327,10 +329,10 @@ function report(){
  }
  return md+earReport()
 }
-function download(json){
+function download(json,comparison=false){
  const a=document.createElement('a')
- const url=URL.createObjectURL(new Blob([json?JSON.stringify(payload(),null,2):'\ufeff'+report()],{type:json?'application/json':'text/markdown;charset=utf-8'}))
- a.href=url;a.download='无尽公会-视觉语言-'+(json?'进度.json':'审阅.md')
+ const url=URL.createObjectURL(new Blob([json?JSON.stringify(payload(),null,2):'\ufeff'+(comparison?playReview.report():report())],{type:json?'application/json':'text/markdown;charset=utf-8'}))
+ a.href=url;a.download=comparison?'无尽公会-四轮实机对照意见.md':'无尽公会-视觉语言-'+(json?'进度.json':'审阅.md')
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);box.close()
 }
 $('#file').onchange=async e=>{
@@ -403,5 +405,5 @@ document.addEventListener('click',e=>{
 })
 box.addEventListener('click',e=>{if(e.target===box)box.close();else if(box.className==='light'&&e.target.tagName==='IMG')box.classList.toggle('max')})
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);el.focus({preventScroll:true})})
-window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{const restored=JSON.parse(e.newValue);reviews=clean(restored);trial=cleanTrial(restored.trial);if(document.activeElement!==$('#note'))render()}catch{}})
+window.addEventListener('storage',e=>{if(e.key===storeKey&&e.newValue)try{const restored=JSON.parse(e.newValue);reviews=clean(restored);trial=cleanTrial(restored.trial);if(document.activeElement!==$('#note')&&document.activeElement!==$('#cr-input'))render()}catch{}})
 render()

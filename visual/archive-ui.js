@@ -67,7 +67,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="#compare">四轮实机对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -159,6 +159,36 @@ function routeStage(marks,frame){
  return marks.frames.reduce((index,start,i)=>frame>=start?i:index,0)
 }
 const archivePairs=[
+ {"ids":["asset-pathplay-refund","asset-pathplay-before-refund"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-refund","asset-pathplay-before-small-refund"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-route","asset-pathplay-before-route"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-pathplay-small-route","asset-pathplay-before-small-route"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-follow","asset-roadplay-before-follow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-follow","asset-roadplay-before-small-follow"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-dispatch","asset-roadplay-before-dispatch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-dispatch","asset-roadplay-before-small-dispatch"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-one","asset-roadplay-before-one"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-one","asset-roadplay-before-small-one"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-second","asset-roadplay-before-second"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-second","asset-roadplay-before-small-second"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-caravan","asset-roadplay-before-caravan"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-caravan","asset-roadplay-before-small-caravan"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-blocked","asset-roadplay-before-blocked"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-blocked","asset-roadplay-before-small-blocked"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-close","asset-roadplay-before-close"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-roadplay-small-close","asset-roadplay-before-small-close"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-solo","asset-ordersplay-before-solo"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-solo","asset-ordersplay-before-small-solo"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-contact","asset-ordersplay-before-contact"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-ordersplay-small-contact","asset-ordersplay-before-small-contact"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-pause","asset-lionplay-before-lion-pause"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-pause","asset-lionplay-before-small-lion-pause"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-immune","asset-lionplay-before-small-lion-immune"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-group","asset-lionplay-before-small-lion-group"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-release","asset-lionplay-before-lion-release"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-release","asset-lionplay-before-small-lion-release"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-lion-part","asset-lionplay-before-lion-part"],"labels":["看新版","看旧版"]},
+ {"ids":["asset-lionplay-small-lion-part","asset-lionplay-before-small-lion-part"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roomplay-members","asset-roomplay-before-members"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roomplay-small-members","asset-roomplay-before-small-members"],"labels":["看新版","看旧版"]},
  {"ids":["asset-roomplay-archive","asset-roomplay-before-archive"],"labels":["看新版","看旧版"]},
@@ -466,6 +496,13 @@ function wireComparison(t,v){
   nav.className='folioSteps'
   nav.setAttribute('role','navigation')
   nav.setAttribute('aria-label',title+'分项审阅')
+  if(playReview.lookup.has(t.id)){
+   const back=document.createElement('a')
+   back.href='#compare/'+t.id.slice(6)
+   back.textContent='实机对照'
+   $('.left .imageTop').before(back)
+   back.className='cr-return'
+  }
   const key=t.id.slice(prefix.length).replace(/^before-/,'')
   const small=key.startsWith('small-'),base=key.replace(/^small-/,'')
   const add=(id,label)=>{
