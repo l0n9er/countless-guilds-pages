@@ -1,6 +1,7 @@
 const personnel = {
   "groups": {
     "home": "出勤伙伴",
+    "lamps": "诸城招募",
     "squad": "远征成员",
     "river": "沿河居民",
     "patron": "五会委托人",
@@ -586,6 +587,258 @@ const personnel = {
         }
       ],
       "model": "art/wayfarers/cast/noah/场景模型.blend"
+    },
+    {
+      "key": "lia",
+      "name": "莉娅",
+      "group": "lamps",
+      "title": "鸥灯港 · 领航员",
+      "story": "莉娅曾摸黑把一条搁浅的渔船带回港。她把每处暗礁画在救生绳结旁，至今闭眼都能摸出一条航线。",
+      "anchors": "短栗发与左耳黄巾，右手持罗盘，左胯救生绳。",
+      "facts": [
+        [
+          "所属",
+          "白鸥救生会"
+        ],
+        [
+          "性格",
+          "直率 · 识路"
+        ],
+        [
+          "心愿",
+          "她想知道雾里先露出来的究竟是高处的座灯，还是小船送来的手灯。她说话直爽，见落水人会先数人头。"
+        ],
+        [
+          "关系",
+          "同窗伊芬留在逐浪船社。两人都认得旧礁图，一人愿守塔，一人更信小船。"
+        ],
+        [
+          "日常",
+          "读礁图、试夜航、数灯位。签约后在大厅校罗盘，给伊芬捎潮时。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完本站航灯委托，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再送图，海路少走 45 游戏分钟。"
+        ],
+        [
+          "战斗",
+          "远程 · 救生绳弩 · 瞄准。终结技可选穿林矢或逐风。习惯从侧翼截敌。"
+        ],
+        [
+          "台词",
+          "「离岸前我数过人了，一个都没少。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/lia/portrait.webp",
+          "source": "art/wayfarers/cast/lia/v001/候选全身.png",
+          "sha256": "6ca5cdfd05288c015a6295f71242827092e25fc9b7532fe3d2d6eade979abfbd"
+        },
+        {
+          "name": "笑迎",
+          "kind": "sheet",
+          "asset": "cast/lia/greeting.webp",
+          "source": "game/data/development/art/regional/lia/portrait.png",
+          "sha256": "a97ed2880a57639c566f68d4c493a84711ecc2d47760924305e97c86ed2fdea1"
+        },
+        {
+          "name": "凝望",
+          "kind": "sheet",
+          "asset": "cast/lia/reply.webp",
+          "source": "game/data/development/art/regional/lia/reply.png",
+          "sha256": "4a84d83faedcab5547c9b07fa4c96644273b6cfa37115572c7ca1d1255846bb4"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/lia/turn.webp",
+          "source": "art/wayfarers/cast/lia/v001/三视图.png",
+          "sha256": "dc08324f71b1b4a7c5423d4c6fcc6533dd0640cdad58121fa7b8d8e7524c870a"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/lia/motion.webp",
+          "source": "game/data/development/art/blue/lia.png",
+          "sha256": "e7fbd5b464513a584e6f759181565c8104b829307c65398c71dd025888494ae2"
+        }
+      ],
+      "model": "art/wayfarers/cast/lia/v001/场景模型.blend"
+    },
+    {
+      "key": "gaen",
+      "name": "伽恩",
+      "group": "lamps",
+      "title": "赤炉港 · 铸盾师",
+      "story": "船火过后，伽恩在灰里找到了折在焊缝上的灯架。那以后每批生铁他都留下一块试样，打上炉号，留给下一位修船人。",
+      "anchors": "额上护目镜、银鬓短须，左肩钢甲，腰佩锻锤。",
+      "facts": [
+        [
+          "所属",
+          "灰盾工会"
+        ],
+        [
+          "性格",
+          "谨慎 · 辨材"
+        ],
+        [
+          "心愿",
+          "他想把旧炉号一路追到矿口，找出那批脆铁。听人说话时常垂眼，笑起来眉梢先松。"
+        ],
+        [
+          "关系",
+          "旧搭档玛多帮他查验铁料。两人分别替两家行会干活，手里各留着半份炉号表。"
+        ],
+        [
+          "日常",
+          "拣生铁、淬试样、刻炉号。签约后检查铰链，向玛多传递验铁法。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完本站航灯委托，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再接件，换样式时省去 10 游戏分钟改模工时。"
+        ],
+        [
+          "战斗",
+          "前卫 · 灰铁手盾 · 盾击。终结技可选叩钟盾或还锋。习惯挡住靠近同伴或货车的敌人。"
+        ],
+        [
+          "台词",
+          "「我来试盾。你们站在我身后。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/gaen/portrait.webp",
+          "source": "art/wayfarers/cast/gaen/v001/候选全身.png",
+          "sha256": "2775b96caf0922d647b4f0021109c71f10b7547cd3149501c52de1fd6ad75a43"
+        },
+        {
+          "name": "沉思",
+          "kind": "sheet",
+          "asset": "cast/gaen/greeting.webp",
+          "source": "game/data/development/art/regional/gaen/portrait.png",
+          "sha256": "38c324b1dea09492cae06b001ec72248bcbb664f83df741f3754de51ac347705"
+        },
+        {
+          "name": "释然",
+          "kind": "sheet",
+          "asset": "cast/gaen/reply.webp",
+          "source": "game/data/development/art/regional/gaen/reply.png",
+          "sha256": "c421b379ea695c210188f24878a2e84ceb68b47389a31699657aae5b6e622b7c"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/gaen/turn.webp",
+          "source": "art/wayfarers/cast/gaen/v001/三视图.png",
+          "sha256": "cdcdb8812c2ae4817f3e06f12b62f0f21b16531c198afec9d53efa083c97bfa5"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/gaen/motion.webp",
+          "source": "game/data/development/art/blue/gaen.png",
+          "sha256": "07baf306a09f0e2ea00fd999c8942cf4b12dd22e560826e9632039e48695a4af"
+        }
+      ],
+      "model": "art/wayfarers/cast/gaen/v001/场景模型.blend"
+    },
+    {
+      "key": "nina",
+      "name": "妮娜",
+      "group": "lamps",
+      "title": "白松城 · 山地医师",
+      "story": "雪崩封了山口，妮娜背着受伤的妹妹，沿一排松脂灯走出山谷。她开始在巡山药囊里备一小瓶灯油。",
+      "anchors": "红帽、银辫和松绿呢袍，左髋药袋，右手持药瓶。",
+      "facts": [
+        [
+          "所属",
+          "暖屋公会"
+        ],
+        [
+          "性格",
+          "热心 · 耐力"
+        ],
+        [
+          "心愿",
+          "她想让最后一个下山的人也有引路灯。遇事先把同行人往背风处让，紧张时会捏住瓶塞。"
+        ],
+        [
+          "关系",
+          "表亲沃雅替她留好引路人。巡山队和守山口的人都等着这批灯油。"
+        ],
+        [
+          "日常",
+          "收松脂、埋灯试雪、分灯油。签约后照管药瓶，给巡山队寄药。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完本站航灯委托，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "先签约再送最后一程，回港时另增一名帮手。"
+        ],
+        [
+          "战斗",
+          "支援 · 雪松药囊 · 治愈。终结技可选春回或叩钟盾。习惯先牵制伤员身边的敌人。"
+        ],
+        [
+          "台词",
+          "「路上走慢些，我会跟上最后一个人。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/nina/portrait.webp",
+          "source": "art/wayfarers/cast/nina/v001/候选全身.png",
+          "sha256": "dce7cde7d93115dc73b4306f6048267158b0c7639795ae5d95e318ff1066e4bc"
+        },
+        {
+          "name": "微笑",
+          "kind": "sheet",
+          "asset": "cast/nina/greeting.webp",
+          "source": "game/data/development/art/regional/nina/portrait.png",
+          "sha256": "43b23f4a5685fd65e37704c818927e765030afbc057c2083f57430437e936a7f"
+        },
+        {
+          "name": "担忧",
+          "kind": "sheet",
+          "asset": "cast/nina/reply.webp",
+          "source": "game/data/development/art/regional/nina/reply.png",
+          "sha256": "ba15826095ba73764fd7a11a8543cea114952511166b140c8613fca9155e9458"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/nina/turn.webp",
+          "source": "art/wayfarers/cast/nina/v001/三视图.png",
+          "sha256": "8d5e68d312db7935edca6643db842803ad15186ed2919547b35160e668113bf7"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/nina/motion.webp",
+          "source": "game/data/development/art/blue/nina.png",
+          "sha256": "b14d550866b353872c5c8d898629961b67991afa15e17e8eb7a14a7efce41585"
+        }
+      ],
+      "model": "art/wayfarers/cast/nina/v001/场景模型.blend"
     },
     {
       "key": "erin",

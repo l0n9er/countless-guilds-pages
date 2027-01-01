@@ -706,3 +706,25 @@ body:has(.landing) footer{max-width:1220px}
 .far .sectionHead small{margin-left:auto}
 .farLead img{width:105%;right:-22%}
 @media(max-width:730px){.farLead img{width:132%;right:-31%}}
+
+/* 雪夜航灯。档案按人，实录按行程，城镇计数只统计当地条目。 */
+.lampCast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.4rem}
+.lampCard{border:1px solid var(--edge);background:linear-gradient(125deg,#2c4848,#142730 76%);border-radius:9px;overflow:hidden}
+.lampCard:nth-child(2){background:linear-gradient(125deg,#50413a,#1c2930 76%)}
+.lampCard:nth-child(3){background:linear-gradient(125deg,#354755,#152830 76%)}
+.lampCard>a,.lampCard>div{display:flex;align-items:center;justify-content:space-around}
+.lampCard>a{justify-content:flex-start;gap:1rem;padding:4px .6rem 0}
+.lampCard img{width:40%;max-width:165px;aspect-ratio:1;object-fit:contain;align-self:flex-end}
+.lampCard b{display:block;font:normal clamp(1.35rem,2.2vw,2.1rem) var(--head);margin-bottom:.4rem;color:#ffe5ae}
+.lampCard small{color:#e3eae5}
+.lampCard>div{background:#0b1b22a3;border-top:1px solid var(--edge)}
+.lampCard>div a{flex:1;line-height:2.8;text-align:center;color:var(--mint);white-space:nowrap}
+.lampCard a:hover,.lampCard a:focus-visible{background-color:#93d8c319}
+.far>.lampCard{margin:1.1rem 0;display:flex;justify-content:space-between;align-items:center}
+.far>.lampCard img{width:85px}
+.far>.lampCard>div{flex:.72;border:none;background:none}
+@media(max-width:850px){
+ .lampCast{grid-template-columns:1fr;gap:.65rem}
+ .lampCard img{width:94px}
+ .far>.lampCard{display:block}
+}
