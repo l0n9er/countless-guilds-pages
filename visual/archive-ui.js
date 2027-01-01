@@ -61,6 +61,7 @@ function assetArt(t){
  if(v.kind==='audio')return `<div class="listen">${wave(t)}<b>▶</b></div>`
  const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
  if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
+ if(v.key.startsWith('realm/borough/')&&v.kind==='movie')return `<img loading="lazy" src="${assetPath('realm/borough/'+(v.key.endsWith('pearls.mp4')?'reef1':v.key.endsWith('palace.mp4')?'small-family23':'family15')+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.kind==='movie')return `<video muted playsinline preload="metadata" src="${v.asset}#t=0.38"></video><i class="play">▶</i>`
  return `<img loading="lazy" alt="" decoding="async" src="${v.asset}">`
 }
@@ -159,6 +160,9 @@ function movieFrameTime(timing,pos,duration){
 // 可直接对照同一次出勤的不同状态、同一笔订单的两种选择或实录的新旧版本。两边独立审阅。
 // 两次同档出勤的分支时长不同。帧号从零开始，分支分别按实际操作和回执定位。
 const routeChapters={
+ 'realm/borough/pearls.mp4':{frames:[0,161,324,507,704,805,928,1029,1149,1272,1326,1379,1494,1592,1630,1686,1836,1867,2037,2074],labels:['公会','商路','买茧','织绸','银礁','采贝','养珠院','活结','串珠','交付','换珠','回信','收货处','验珠','收款','嵌珠','包扣','确认商路','收货','补路引'],fps:15,count:2097},
+ 'realm/borough/wheels.mp4':{frames:[0,113,128,354,393,410,591,727,872,954,1084,1188,1353,1370],labels:['公会','入城','街图','入夜','轮匠寝楼','请教','升降机','排水','送药','回信','开工','同行','饭堂','铜管'],fps:15,count:1385},
+ 'realm/borough/palace.mp4':{frames:[0,113,128,401,438,455,741,912,1097,1179,1308,1385,1528,1652,1728,1838],labels:['公会','入城','街图','夜访','藏书阁','校书灯','货栈','纸行','信使馆','回信','笔铺','茶棚','抄契','等开门','验副本','交蜡封'],fps:15,count:1853},
  'realm/guild.mp4':{frames:[0,47,80,128,227,275,333,350,432,553,679],labels:['公会','远行','领航员','熟手','生产街','炼油棚','接单','货源','回执','搭运','银礁城'],fps:15,count:702},
  'qixia/stairs.mp4':{frames:[0,161,273,367,420,464,528,611,834,920,1189],labels:['公会','钟门','柳井','绣绷','歇脚','归家','桑绵','二楼','木匠家','玩具阁','出巷'],fps:15,count:1206},
  'qixia/trade.mp4':{frames:[0,161,178,344,389,534,674,721,881,940,974,1175],labels:['公会','钟门','商路','蚕房','买茧','织绸','印花','取货','交货','入账','歇脚','次日'],fps:15,count:1206},
@@ -1127,15 +1131,25 @@ const districtLabels=['生活区','住宅','生产区','工坊']
 const realmStops=realmBook.cities.map(c=>[
  ...['city','living','home','industry'].map(k=>realmPoint(k,c.id)),realmWorkshop(c.id),
  ...['issue','guild'].flatMap(k=>[0,1].map(n=>realmPoint(k,2*c.id+n))),
- realmPoint('field',c.id),...Array.from({length:20},(_,j)=>realmPoint('npc',20*c.id+j))
+ realmPoint('field',c.id),...Array.from({length:20},(_,j)=>realmPoint('npc',20*c.id+j)),
+ ...inventory.filter(t=>t.id.startsWith('asset-realm-block-'+c.id+'-'))
 ])
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const [index,t] of batch.entries()){
+ if(index>=30){
+  if(t.views.length===2)t.views.forEach((v,i)=>v.name=i?'入夜':'晨市')
+  continue
+ }
  const views=index>0&&index<5?[districtLabels[index-1],"夜景","改造前"]:{
   land:['街面','地图近景','改造前','上批街面'],rooms:['会馆','外地支援','改造前'],
   events:['当地陈列','邻城收货'],residents:['场景像素造型']
  }[t.cat]
- t.views.forEach((v,i)=>v.name=v.asset.includes('before-map')?'地图改造前':index===9?'工坊委托':views[i])
+ t.views.forEach((v,i)=>{
+  if(v.key.startsWith('realm/borough/')){
+   v.name=v.key.includes('night-')?'扩建夜景':'扩建后'
+   if(!v.key.includes('night-'))t.updated=i
+  }else v.name=v.asset.includes('before-map')?'地图改造前':index===9?'工坊委托':views[i]
+ })
 }
 let farScale='',farRegion='',farQuery='',farPending=false,browsingTown=-1
 // 从城内进旧工坊时沿街走，从分镜进时延续剧情的上一项和下一项。
@@ -1143,23 +1157,46 @@ function realmContext(t){
  const city=realmTown(t)
  return waterSteps.includes(t)&&city!==browsingTown?-1:city
 }
+const openDistricts=new Set()
+function districtReview(points,city){
+ if(!points.length)return ''
+ const categories=new Map()
+ for(const t of points){
+  if(!categories.has(t.section))categories.set(t.section,[])
+  categories.get(t.section).push(t)
+ }
+ const seal=t=>`<button class="seal" aria-label="勾选通过 ${escapeHtml(t.label)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button>`
+ const tile=t=>`<article class="stop"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(t.label)}</b>${badged(t)}</div></a>${seal(t)}</article>`
+ return `<div class="farTags"><h2>沿街走访</h2><span>${city.scale}　·　${categories.size-1} 条新街</span></div>`+
+ [...categories].map(([name,batch],i)=>{
+  const key=batch[0].id
+  const first=batch.find(t=>!row(t.id).vote)
+  const heading=name.split(' · ').at(-1)
+  const image=i===0?batch.find(t=>t.id.includes('-mapview')):batch[0]
+  return `<details class="borough" data-key="${key}" ${openDistricts.has(key)||(!i&&!openDistricts.size)?'open':''}>
+   <summary>${assetArt(image)}<b>${i?heading:({1:"从一匹绸到一颗珠",15:"跟着轮匠走两岸",23:"驼队进城与旧契归档"})[city.id]}</b><small>${done(batch)} / ${batch.length}</small></summary>
+   <div class="streetProof">${batch.map(tile).join('')}</div></details>`
+ }).join('')
+}
+
 function realmIndex(raw=''){
  lastListing=null
  const total=[...new Set(realmStops.flat().concat(guildRun,journeySteps,lampSteps,waterSteps,echoSteps))]
  const city=/^[0-9]+$/.test(raw)?realmBook.cities[+raw]:null
  browsingTown=city?.id??-1
- const link=(t,subtitle='',label=t.label)=>`<a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(label)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}</div>${badged(t)}</a>`
+ const link=(t,subtitle='',label=t.label)=>`<a href="${linkTo(t,t.updated&&!row(t.id).note?t.updated:row(t.id).ref)}">${assetArt(t.updated?{...t,views:[t.views[t.updated]]}:t)}<div><b>${escapeHtml(label)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}</div>${badged(t)}</a>`
  const header=`<div class="sectionHead"><h1><a href="${city?'#realm':'#home'}">‹　${city?'诸城远行':'手册'}</a>　${city?city.name:'诸城远行'}</h1><small>${done(city?realmStops[city.id]:total)} / ${city?realmStops[city.id].length:total.length} 项</small></div>`
  if(city){
   const bucket=realmStops[city.id]
   const street=bucket[0],districts=bucket.slice(1,5)
-  const [a,b,g,h,field,...residents]=bucket.slice(5)
+  const [a,b,g,h,field,...residents]=bucket.slice(5,30)
   const member=t=>{
    const r=row(t.id)
    const who=realmBook.people[+t.id.slice('asset-realm-npc'.length)]
    return `<article>${link(t,who.craft===who.job?'':who.craft)}<button class="seal" aria-label="勾选通过 ${t.label}" data-confirm="${t.id}" aria-pressed="${r.vote===1}">${icon('check',17)}</button></article>`
   }
   el.innerHTML=`<section class="far">${header}<div class="farTags"><span>${city.region}　/　${city.scale}　/　${city.goods}</span><a href="#realm/${(city.id+49)%50}">上一城</a><a href="#realm/${(city.id+1)%50}">下一城 →</a></div>
+   ${districtReview(bucket.slice(30),city)}
    <div class="farPlan">
     <div class="farSpot farMarket">${link(street,'商业区 · '+city.goods,'商街 · '+city.landmark)}</div>
     <div class="farSpot farDistricts">${districts.map((t,i)=>link(t,districtLabels[i],city.districts[i])).join('')}</div>
@@ -1172,17 +1209,27 @@ function realmIndex(raw=''){
    <div class="farSpot farChoices">${[a,b].map((t,i)=>link(t,realmBook.cities[city.target].name+' · '+city.results[i])).join('')}</div>
    <div class="farOffices">${[g,h].map((guild,i)=>`<section>${link(guild)}<div class="farResidents">${residents.slice(10*i,10*(i+1)).map(member).join('')}</div></section>`).join('')}</div>
    <div class="farTags"><span>货物送往</span><a href="#realm/${city.target}">${realmBook.cities[city.target].name} →</a></div></section>`
+  for(const chapter of $$('.borough'))chapter.ontoggle=()=>{
+   if(chapter.open)openDistricts.add(chapter.dataset.key)
+   else openDistricts.delete(chapter.dataset.key)
+  }
   for(const btn of $$('[data-confirm]'))btn.onclick=()=>{
    const t=byId.get(btn.dataset.confirm),r=row(t.id)
    reviews[t.id]={...r,rev:t.rev,stale:false,vote:r.vote===1?0:1}
    save()
    btn.setAttribute('aria-pressed',row(t.id).vote===1)
    btn.previousElementSibling.querySelector('.badge').outerHTML=badged(t)
+   const chapter=btn.closest('.borough')
+   if(chapter){
+    const part=bucket.filter(x=>x.section===t.section)
+    chapter.querySelector('summary small').textContent=done(part)+' / '+part.length
+   }
    $('.far .sectionHead small').textContent=done(bucket)+' / '+bucket.length+' 项'
   }
   return
  }
  el.innerHTML=`<section class="far">${header}
+ <div class="farSpot">${[1,15,23].map((i,k)=>`<a href="#realm/${i}"><img src="${assetPath('realm/borough/block'+[6,7,9][k]+'.webp')}" alt=""><div><b>${realmBook.cities[i].name}　·　${realmBook.cities[i].scale}</b><small>${['采珠与换绸','升降机与轮匠','驼商与双印'][k]}　›</small></div></a>`).join('')}</div>
  <a class="farLead" href="${linkTo(guildRun[0],0)}"><img alt="" src="${assetPath('realm/field0.webp')}">
  <div><small>公会接单　·　${done(guildRun)} / ${guildRun.length}</small><h2>一批灯油的去向</h2><span>找熟手、接委托、随单搭运　→</span></div></a>
  <div class="farTags"><a href="${linkTo(guildRun[3])}">查看货源</a><a href="#realm/15">双轮城</a><a href="#realm/23">双印城</a><button id="jumpTowns">按城查阅 ↓</button></div>
@@ -1225,7 +1272,8 @@ function realmTrail(t){
  bar.setAttribute('role','navigation')
  bar.setAttribute('aria-label','诸城远行')
  let related=""
- const trail=i<0?realmRoute(t):realmStops[i].slice(0,10)
+ const trail=i<0?realmRoute(t):t.id.startsWith('asset-realm-block-')?
+  realmStops[i].filter(x=>x.section===t.section):realmStops[i].slice(0,10)
  const tag=x=>`<a href="${linkTo(x)}" ${x===t?'aria-current="page"':''}>${escapeHtml(x.label.replace(/^.*? · /,s=>x.cat==='rooms'?'' :s))}</a>`
  if(t.id.startsWith('asset-realm-npc')){
   const person=realmBook.people[+t.id.slice('asset-realm-npc'.length)]
@@ -1271,6 +1319,10 @@ const qBlocks=qBook.fronts.map((entries,i)=>{
  return [street,...entries.flatMap(j=>qBook.floors[j].map(n=>qDoors[n])),...qLocals[i]]
 })
 for(const t of [...qShots,...qDoors])if(t.views.length>1){
+ if(t.views[1].key.startsWith('realm/borough/')){
+  t.views.forEach((v,i)=>v.name=['店内','交货前','交货后','次日'][i])
+  continue
+ }
  t.views[0].name='当前'
  t.views[1].name='改造前'
 }

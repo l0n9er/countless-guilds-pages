@@ -896,3 +896,23 @@ body:has(.landing) footer{max-width:1220px}
 .qLinks details p{font-size:.9rem;color:var(--soft);line-height:1.55;margin:.35rem 0}
 @media(max-width:1100px){.qFilmList .qt :is(video,img){width:38%;object-fit:contain}.qFilmList .qt a div{padding:.6rem 2.7rem .6rem .55rem;font-size:.93rem}}
 @media(max-width:550px){.qBook .qFilmList .qt a div{padding-right:2.5rem}.qTabs button{font-size:.88rem;padding:.4rem .55rem}.qHome{padding:.55rem}.qHome .qBlocks{gap:7px}.qBook .qHome .qt:only-child{grid-column:1/-1}.qLinks a{min-height:34px}.qFilmList .play{left:5px;top:5px;font-size:.8rem}}
+
+/* 每条街按进门和楼层顺序展开。缩略图、批注和快捷勾选沿用原审阅号。 */
+.borough{margin:.6rem 0;border:1px solid var(--edge);background:#10242a}
+.borough>summary{display:flex;align-items:center;gap:.9rem;cursor:pointer;padding:.55rem .8rem;color:var(--gold)}
+.borough>summary img{width:min(18%,104px);aspect-ratio:16/9;object-fit:cover}
+.borough>summary b{font:1.1rem var(--head)}
+.borough>summary small{color:var(--mint);margin-left:auto;white-space:nowrap}
+.borough>summary::after{content:"＋";color:var(--soft)}
+.borough[open]>summary::after{content:"−"}
+.borough>summary:hover,.streetProof .stop:hover{background:#203d42}
+.streetProof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:1px;background:var(--rule);border-top:1px solid var(--edge)}
+.streetProof .stop{position:relative;background:#0f2028;min-width:0}
+.streetProof .stop>a{display:block;height:100%;position:relative}
+.streetProof img,.streetProof video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.streetProof .stop>a>div{display:flex;align-items:center;min-height:52px;padding:.5rem 3.5rem .5rem .8rem}
+.streetProof b{font:1rem var(--head);color:var(--gold)}
+.streetProof .badge{position:absolute;top:.4rem;right:.4rem;background:#10242ae6}
+.streetProof .seal{position:absolute;right:.25rem;bottom:.25rem;width:44px;height:44px}
+.streetProof .play{position:absolute;left:47%;top:33%;color:#fff;font-size:1.6rem;text-shadow:0 0 7px #000}
+@media(max-width:520px){.borough>summary{gap:.5rem;padding:.5rem}.borough>summary b{font-size:1rem}}
