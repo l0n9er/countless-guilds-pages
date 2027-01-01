@@ -4,7 +4,7 @@ const personnel = {
     "squad": "远征成员",
     "river": "沿河居民",
     "patron": "五会委托人",
-    "regional": "两城来信",
+    "regional": "三城来信",
     "study": "设定样例",
     "draft": "文字草案"
   },
@@ -2114,6 +2114,45 @@ const personnel = {
           "asset": "cast/cenxia/portrait.webp",
           "source": "art/wayfarers/cast/cenxia/v001/候选全身.png",
           "sha256": "8f7fc4476597ac9145d6b44c59bc17ef74a7982940d0102bbcc8f2ad6ee2dc13"
+        }
+      ]
+    },
+    {
+      "key": "guwei",
+      "name": "顾苇",
+      "group": "regional",
+      "title": "栖霞城 · 配舱人",
+      "story": "顾苇还在搬盐时，曾把一面褪色的旗认作空舱，害一船货在雨里等到天亮。后来她拿拆下的旧帆给每面旗缝了块白菱。如今小船靠岸，孩子们比她先喊出还有几舱。",
+      "anchors": "鬓角一线银灰，低髻插铜簪。本人右手举白菱燕尾旗，左臂夹蓝皮舱簿。右肩绣白鹭，右腰挂绳钩。",
+      "facts": [
+        [
+          "所属",
+          "白鹭公会"
+        ],
+        [
+          "性格",
+          "爱开玩笑，记得谁替谁留过位置。宁可分两条船，也不肯让同一条街的人每回都排在末尾。"
+        ],
+        [
+          "留舱",
+          "在盐仓分送两城。上月亲送的公会会替她留出舱位，白鹭没有空船的日子也能接下这批旗。"
+        ],
+        [
+          "台词",
+          "北边两面，东边一面。谁也别想独吞这阵好风。"
+        ],
+        [
+          "画稿",
+          "中性全身候选，待审。暂无场景模型与动作。"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身候选",
+          "kind": "sheet",
+          "asset": "cast/guwei/portrait.webp",
+          "source": "art/wayfarers/cast/guwei/v001/候选全身.png",
+          "sha256": "1ffea35928f9e87e4df7ad1472c9725116df44ade25d31c823e13730b57824ef"
         }
       ]
     },
