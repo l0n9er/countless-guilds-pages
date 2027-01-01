@@ -527,17 +527,19 @@ function wireOrigin(t,v){
 }
 function visitLinks(t){
  // 角色总评和逐件修改各用一条记录。返回档案时仍看同一张图或动作。
- for(const [stage,[key,city]] of lampPeople.entries()){
-  const actor=byId.get('person-'+key)
+ for(const {key,city,actor,met,atelier} of realmRecruits){
   const pieces=actor.views.map(v=>byId.get('asset-art-'+key+'-'+v.asset.split('/').pop().split('.')[0]))
   const index=t===actor?view:pieces.indexOf(t)
   if(index<0)continue
   const piece=pieces[index]
-  const other=t===actor?linkTo(piece,piece.performer?1:0):linkTo(actor,index)
-  const nav=document.createElement('nav')
+  const other=t===actor?(piece?linkTo(piece,piece.performer?1:0):''):linkTo(actor,index)
+  const nav=document.createElement('div')
   nav.className='folioSteps cityVisits'
+  nav.setAttribute('role','navigation')
   nav.setAttribute('aria-label','诸城招募')
-  nav.innerHTML=`<a href="#realm/${city}">${realmBook.cities[city].name}</a><a href="#asset-realm-lamp-met${stage}/0">招募过程</a><a href="${other}">${t===actor?'单项审阅':'回到人物档案'}</a>`
+  nav.innerHTML=`<a href="#realm/${city}">${realmBook.cities[city].name}</a>
+   ${atelier?`<a href="${linkTo(atelier)}">工坊</a>`:''}<a href="${linkTo(met,0)}">招募过程</a>
+   ${other?`<a href="${other}">${t===actor?'单项审阅':'回到人物档案'}</a>`:''}`
   $('.left .imageTop').before(nav)
   return
  }
@@ -1048,17 +1050,42 @@ function refitNico(){
 const realmBook=archiveData.realm
 const journeySteps=inventory.filter(t=>t.id.startsWith('asset-realm-trip-'))
 const lampSteps=inventory.filter(t=>t.id.startsWith('asset-realm-lamp-'))
-const realmRoute=t=>t.id.startsWith('asset-realm-lamp-')?lampSteps:journeySteps
-const lampPeople=[['lia',0],['gaen',10],['nina',25]]
-function lampCards(city){
- return lampPeople.map(([key,id],stage)=>{
-  if(city&&city.id!==id)return ''
-  const t=byId.get('person-'+key),met=byId.get('asset-realm-lamp-met'+stage)
-  return `<article class="lampCard">
-   <a href="${linkTo(t,0)}"><img alt="" src="cast/${key}/greeting.webp"><div><b>${t.label}</b><small>${t.title}</small></div></a>
+const waterSteps=inventory.filter(t=>t.id.startsWith('asset-realm-water-'))
+const realmRoute=t=>t.id.startsWith('asset-realm-water-')?waterSteps:t.id.startsWith('asset-realm-lamp-')?lampSteps:journeySteps
+// 两条招募线各自从 met0 起算。同一位居民的街面、小传和初遇在各自原编号下保存。
+const realmRecruits=[
+ ['lamp','lia',0,0],['lamp','gaen',10,1],['lamp','nina',25,2],
+ ['water','zhousong',15,0],['water','aziz',40,1]
+].map(([route,key,city,index])=>({
+ route,key,city,actor:byId.get('person-'+key),met:byId.get('asset-realm-'+route+'-met'+index),
+ atelier:byId.get('asset-realm-'+route+'-atelier'+city)
+})).filter(p=>p.actor&&p.met)
+function recruitCards(route,city){
+ return realmRecruits.map(({route:chain,city:id,actor:t,met,atelier})=>{
+  if(city?city.id!==id:chain!==route)return ''
+  const card=`<article class="lampCard">
+   <a href="${linkTo(t,0)}"><img alt="" src="${t.views[1].asset}"><div><b>${escapeHtml(t.label)}</b><small>${escapeHtml(t.title)}</small></div></a>
    <div><a href="${linkTo(t,3)}">三视图</a><a href="${linkTo(t,4)}">动作</a><a href="${linkTo(met,0)}">招募 ›</a></div>
   </article>`
+  if(!atelier)return card
+  return `<section class="farAtelier">${card}
+   <a href="${linkTo(atelier)}">${assetArt(atelier)}<b>${escapeHtml(atelier.label)}</b>${badged(atelier)}</a>
+  </section>`
  }).join('')
+}
+function waterChapter(){
+ if(!waterSteps.length)return ''
+ const film=byId.get('asset-realm-water-film')
+ const next=waterSteps.find(t=>!row(t.id).vote)||waterSteps[0]
+ const scenes=waterSteps.filter(t=>t!==film&&!realmRecruits.some(p=>p.met===t||p.atelier===t))
+ return `<section id="waterChapter" aria-label="清水入窑">
+  <div class="farTags"><h2>清水入窑</h2>
+   ${film?`<a href="${linkTo(film,0)}">▶　实机录像</a>`:''}
+   <a class="farContinue" href="#${next.id}">接着看　${done(waterSteps)} / ${waterSteps.length} ›</a></div>
+  <div class="lampCast">${recruitCards('water')}</div>
+  ${scenes.length?`<details class="farScenes"><summary>分步画面　${done(scenes)} / ${scenes.length}</summary>
+   <div>${scenes.map(t=>`<a href="${linkTo(t)}">${escapeHtml(t.label)}${badged(t)}</a>`).join('')}</div></details>`:''}
+ </section>`
 }
 const realmPoint=(kind,i)=>byId.get('asset-realm-'+kind+i)
 const realmStops=realmBook.cities.map(c=>[
@@ -1067,13 +1094,13 @@ const realmStops=realmBook.cities.map(c=>[
 ])
 const realmTown=t=>realmStops.findIndex(items=>items.includes(t))
 for(const batch of realmStops)for(const t of batch){
- const views={land:['街面','地图近景','改造前'],rooms:['会馆','外地支援','改造前'],events:['当地陈列','邻城收货'],residents:['场景像素造型']}[t.cat]
+ const views={land:['街面','地图近景','改造前','上批街面'],rooms:['会馆','外地支援','改造前'],events:['当地陈列','邻城收货'],residents:['场景像素造型']}[t.cat]
  t.views.forEach((v,i)=>v.name=views[i])
 }
 let farRegion='',farQuery='',farPending=false
 function realmIndex(raw=''){
  lastListing=null
- const all=realmStops.flat(),total=all.concat(journeySteps,lampSteps)
+ const all=realmStops.flat(),total=all.concat(journeySteps,lampSteps,waterSteps)
  const city=/^[0-9]+$/.test(raw)?realmBook.cities[+raw]:null
  const link=(t,subtitle='')=>`<a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(t.label)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}</div>${badged(t)}</a>`
  const header=`<div class="sectionHead"><h1><a href="${city?'#realm':'#home'}">‹　${city?'诸城远行':'手册'}</a>　${city?city.name:'诸城远行'}</h1><small>${done(city?realmStops[city.id]:total)} / ${city?25:total.length} 项</small></div>`
@@ -1086,7 +1113,7 @@ function realmIndex(raw=''){
   }
   el.innerHTML=`<section class="far">${header}<div class="farTags"><span>${city.region}　/　${city.goods}</span><a href="#realm/${(city.id+49)%50}">上一城</a><a href="#realm/${(city.id+1)%50}">下一城 →</a></div>
    <div class="farSpot">${link(street,city.issue)}${link(a,'查看外地回响') }${link(b,'查看外地回响')}</div>
-   ${lampCards(city)}
+   ${recruitCards(null,city)}
    <div class="farOffices">${[g,h].map((guild,i)=>`<section>${link(guild)}<div class="farResidents">${bucket.slice(5+10*i,15+10*i).map(member).join('')}</div></section>`).join('')}</div>
    <div class="farTags"><span>货物送往</span><a href="#realm/${city.target}">${realmBook.cities[city.target].name} →</a></div></section>`
   for(const btn of $$('[data-confirm]'))btn.onclick=()=>{
@@ -1100,8 +1127,9 @@ function realmIndex(raw=''){
   return
  }
  el.innerHTML=`<section class="far">${header}
+ ${waterChapter()}
  <div class="farTags"><h2>雪夜航灯</h2><a href="${linkTo(lampSteps[0],0)}">播放招募实录　›</a><a href="${linkTo(lampSteps.find(t=>!row(t.id).vote)||lampSteps[0])}">接着看　${done(lampSteps)} / ${lampSteps.length}</a></div>
- <div class="lampCast">${lampCards()}</div>
+ <div class="lampCast">${recruitCards('lamp')}</div>
  <a class="farLead" href="${linkTo(journeySteps[0],0)}"><img alt="" src="${assetPath('realm/city0.webp')}">
  <div><small>实机走访　·　${done(journeySteps)} / ${journeySteps.length}</small><h2>从鸥灯港到银礁城</h2><span>播放实录，逐项查看接单、托付和跨城回访　→</span></div></a>
  <div class="farTags"><a href="#asset-harbor-old-film/0">改造前实录</a><a href="${linkTo(journeySteps.find(t=>!row(t.id).vote)||journeySteps[0])}">继续走访 ›</a></div>
@@ -1114,6 +1142,8 @@ function realmIndex(raw=''){
   const visible=realmBook.cities.filter(c=>(!farRegion||farRegion===c.region)&&(!farPending||done(realmStops[c.id])!==25))
   $('#farResults').innerHTML=visible.map(c=>{
    const items=realmStops[c.id],hits=word?items.filter(t=>t.label.includes(word)):[]
+   const atelier=realmRecruits.find(p=>p.city===c.id)?.atelier
+   if(word&&atelier?.label.includes(word))hits.push(atelier)
    if(word&&!hits.length&&![c.region,c.name,c.goods,c.landmark,c.issue].some(s=>s.includes(word)))return ''
    return `<article><a href="#realm/${c.id}"><img src="${assetPath('realm/city'+c.id+'.webp')}" loading="lazy" alt=""><div><span>${c.region}　·　${c.goods}</span><b>${c.name}<small>${done(items)} / 25</small></b><progress max="25" value="${done(items)}"></progress></div></a>
     ${hits.slice(0,4).map(t=>`<a class="farHit" href="${linkTo(t)}">${escapeHtml(t.label)}　›</a>`).join('')}</article>`
@@ -1134,12 +1164,16 @@ function realmTrail(t){
  let related=""
  const trail=i<0?realmRoute(t):realmStops[i].slice(0,5)
  const tag=x=>`<a href="${linkTo(x)}" ${x===t?'aria-current="page"':''}>${escapeHtml(x.label.replace(/^.*? · /,s=>x.cat==='rooms'?'' :s))}</a>`
- if(t.cat==='residents'){
+ if(t.id.startsWith('asset-realm-npc')){
   const person=realmBook.people[+t.id.slice('asset-realm-npc'.length)]
   const peer=realmPoint('npc',person.kin)
-  const native=lampPeople.find(([key,city])=>person.id===20*city+1)
-  if(native)related=`<a href="#person-${native[0]}/0">立绘与动作</a><a href="#asset-realm-lamp-met${lampPeople.indexOf(native)}/0">招募</a>`
+  const native=realmRecruits.find(p=>person.id===20*p.city+1)
+  if(native)related=`<a href="${linkTo(native.actor,0)}">立绘与动作</a><a href="${linkTo(native.met,0)}">招募</a>
+   ${native.atelier?`<a href="${linkTo(native.atelier)}">工坊</a>`:''}`
   trail.splice(1,4,realmPoint('guild',person.guild),t,peer)
+ }else if(trail===waterSteps){
+  const owner=realmRecruits.find(p=>p.met===t||p.atelier===t)
+  if(owner)related=`<a href="#realm/${owner.city}">${realmBook.cities[owner.city].name}</a><a href="${linkTo(owner.actor,0)}">${owner.actor.label} · 档案</a>`
  }
  bar.innerHTML='<a href="#realm">十区</a>'+(i<0?'':`<a href="#realm/${i}">${realmBook.cities[i].name}</a>`)+related+trail.map(tag).join('')
  $('.left .imageTop').before(bar)

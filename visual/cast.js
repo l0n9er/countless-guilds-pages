@@ -841,6 +841,174 @@ const personnel = {
       "model": "art/wayfarers/cast/nina/v001/场景模型.blend"
     },
     {
+      "key": "zhousong",
+      "name": "周松",
+      "group": "lamps",
+      "title": "双轮城 · 水轮匠",
+      "story": "闸楼二层横梁上还留着一条泥线。那年洪水漫过楼梯，周松和白凌用一根闸钩轮流守绞盘，谁交班就刻一刀。退水时，钩上正好两道刻痕。",
+      "anchors": "横簪高髻、铜轮腰扣和青灰围裙，右手黄铜闸钩，左胯扳手。",
+      "facts": [
+        [
+          "所属",
+          "潜渠公会"
+        ],
+        [
+          "性格",
+          "热心 · 调停"
+        ],
+        [
+          "心愿",
+          "让两会轮流守闸，把当年的通宵值守留在记忆里。"
+        ],
+        [
+          "关系",
+          "同窗白凌守着另一家行会的水管。两人都信那两道刻痕，借管子却得先谈好谁来守夜。"
+        ],
+        [
+          "日常",
+          "听水轮、刮铜管、换班。签约后在大厅紧水阀，寄回分水图。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完这里的试水工作，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "改水路前签约，能说服两会借闸，省下改道工时。"
+        ],
+        [
+          "战斗",
+          "前卫 · 黄铜闸钩 · 盾击。终结技可选叩钟盾或逐风。用闸钩拦住逼近伤员的敌人。"
+        ],
+        [
+          "台词",
+          "「闸钩借我。前头路滑，跟着我走。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/zhousong/portrait.webp",
+          "source": "art/wayfarers/cast/zhousong/v001/候选全身.png",
+          "sha256": "9576bb74b24e2b6d6f90304d2d3a68272b6389aaf1b376d63ffb33883f962279"
+        },
+        {
+          "name": "开怀",
+          "kind": "sheet",
+          "asset": "cast/zhousong/greeting.webp",
+          "source": "game/data/development/art/regional/zhousong/portrait.png",
+          "sha256": "28ed2d96d3966da1a14be860e4f2787844105ffae7aa3530ef8fd4e942d23a3e"
+        },
+        {
+          "name": "察看齿轮",
+          "kind": "sheet",
+          "asset": "cast/zhousong/reply.webp",
+          "source": "game/data/development/art/regional/zhousong/reply.png",
+          "sha256": "5139d212f854c1f6711a5713641640a94486c90b3b9fc3b6291ad5fa368a253e"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/zhousong/turn.webp",
+          "source": "art/wayfarers/cast/zhousong/v001/三视图.png",
+          "sha256": "f13740c6686135a71b38d002cc10b132f235326fe9decf6c85aa63656e59672b"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/zhousong/motion.webp",
+          "source": "game/data/development/art/blue/zhousong.png",
+          "sha256": "b2539a2cba8b8b97b8033e90494a78fabdd3beef592ed875b702607466c3b1a6"
+        }
+      ],
+      "model": "art/wayfarers/cast/zhousong/v001/场景模型.blend"
+    },
+    {
+      "key": "aziz",
+      "name": "阿兹",
+      "group": "lamps",
+      "title": "赤陶城 · 制陶师",
+      "story": "跟着驼队换水时，阿兹专捡井边的破壶底。她把同一捧浑水分着往碎片上倒，找出滤完最少留砂的泥。那片陶一直带在身边。",
+      "anchors": "金黄头巾、深色长辫与陶红罩衣，右腰木刀，左手提青釉陶滤壶。",
+      "facts": [
+        [
+          "所属",
+          "砂井水盟"
+        ],
+        [
+          "性格",
+          "随和 · 心算"
+        ],
+        [
+          "心愿",
+          "做一把驼背上也能用的滤壶，走到下一个水井时还有水可分。"
+        ],
+        [
+          "关系",
+          "同窗法亚替她算每窑的坯数。阿兹想多留一件备品，法亚担心井边的队伍等不起。"
+        ],
+        [
+          "日常",
+          "标水位、算窑位、挑裂纹。签约后在大厅听杯声，给法亚算下一窑的用料。"
+        ],
+        [
+          "招募",
+          "帮一次忙或办完这里的试水工作，再商谈签约。"
+        ],
+        [
+          "签约后",
+          "开窑前签约，两种滤器各留一件。配错时能直接换备用件。"
+        ],
+        [
+          "战斗",
+          "支援 · 陶滤壶 · 治愈。终结技可选春回或封缄。优先收拾负伤的敌人，给同伴留出休整时间。"
+        ],
+        [
+          "台词",
+          "「壶里还有水，给走在后头的人留一口。」"
+        ]
+      ],
+      "views": [
+        {
+          "name": "全身立绘",
+          "kind": "sheet",
+          "asset": "cast/aziz/portrait.webp",
+          "source": "art/wayfarers/cast/aziz/v001/候选全身.png",
+          "sha256": "19ffed2454792892b636e8f2dadc8eb72260cec6731b9a5ed70939c3dc75c501"
+        },
+        {
+          "name": "捧壶迎客",
+          "kind": "sheet",
+          "asset": "cast/aziz/greeting.webp",
+          "source": "game/data/development/art/regional/aziz/portrait.png",
+          "sha256": "dd9b0216d2f37d1ed5390318dd0c9e38b0f6005a5f7adca2b954485360c979f3"
+        },
+        {
+          "name": "检查裂片",
+          "kind": "sheet",
+          "asset": "cast/aziz/reply.webp",
+          "source": "game/data/development/art/regional/aziz/reply.png",
+          "sha256": "bf6d1f49627da2f6e87efdbd1e2e13601033ed7bfdb7b08efee5fecfb78adbd2"
+        },
+        {
+          "name": "三视图",
+          "kind": "sheet",
+          "asset": "cast/aziz/turn.webp",
+          "source": "art/wayfarers/cast/aziz/v001/三视图.png",
+          "sha256": "a56dcb2ba74a60413991c6004eee4e0589319cb171760e1e508f28068b0832cc"
+        },
+        {
+          "name": "场景动作",
+          "kind": "sprite",
+          "asset": "cast/aziz/motion.webp",
+          "source": "game/data/development/art/blue/aziz.png",
+          "sha256": "3a7bf3642f018cb65a8888ecb87c640c0e700773bad848cd00faa25b2ad9a013"
+        }
+      ],
+      "model": "art/wayfarers/cast/aziz/v001/场景模型.blend"
+    },
+    {
       "key": "erin",
       "name": "艾琳",
       "group": "squad",

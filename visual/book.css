@@ -728,3 +728,41 @@ body:has(.landing) footer{max-width:1220px}
  .lampCard img{width:94px}
  .far>.lampCard{display:block}
 }
+
+/* 清水入窑。两城各有独立的工坊及主人，始终与招募链接相邻。 */
+#waterChapter .lampCast{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:.3rem}
+.farAtelier{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.far>.farAtelier{margin:1rem 0;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.far>.farAtelier .lampCard>a{justify-content:center;gap:clamp(.4rem,3vw,2.8rem)}
+.farAtelier .lampCard{min-width:0;display:grid;grid-template-rows:1fr auto;border:0;border-radius:0}
+.farAtelier:nth-child(2) .lampCard{background:linear-gradient(125deg,#784739,#292932 76%)}
+.farAtelier .lampCard>a{gap:.5rem}
+.farAtelier .lampCard img{max-width:125px}
+.farAtelier>a{position:relative;display:flex;align-items:end;isolation:isolate;min-height:9rem}
+.farAtelier>a img,.farAtelier>a:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.farAtelier>a:after{content:"";background:linear-gradient(0deg,#0b1b22 0,#0b1b22bf 16%,transparent 58%);z-index:-1}
+.farAtelier a:focus-visible{outline-offset:-3px}
+.farAtelier>a:hover img,.farAtelier>a:focus-visible img{filter:brightness(1.14)}
+.farAtelier>a b{padding:.75rem .9rem;font:normal 1.1rem var(--head);color:#ffe5ae}
+.farAtelier .badge{position:absolute;right:.4rem;top:.4rem;background:#10242ae6;padding:.15rem .5rem;border-radius:3px}
+.farScenes summary{color:var(--mint);cursor:pointer;padding:.65rem .4rem}
+.farScenes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1px;background:var(--rule)}
+.farScenes a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.72rem;background:#10242a}
+.farScenes a:hover,.farScenes a:focus-visible{background:#224148}
+@media(max-width:1000px){
+ #waterChapter .lampCast{grid-template-columns:1fr}
+ .farAtelier .lampCard img{width:38%}
+}
+@media(max-width:550px){
+ .farAtelier,.far>.farAtelier{grid-template-columns:55% 45%}
+ .farAtelier .lampCard img{width:42%}
+ .farAtelier .lampCard>a{padding:0 .3rem;gap:.3rem}
+ .farAtelier .lampCard small{font-size:.75rem}
+ .farAtelier>a b{font-size:.96rem;padding:.5rem}
+ .farAtelier .lampCard>div a{font-size:.86rem;line-height:3.1}
+ #waterChapter .farTags{gap:.4rem}
+}
+@media(max-width:380px){
+ .farTags h2{flex-basis:100%}
+ .farAtelier .lampCard small,.farAtelier>a b{display:block;word-break:keep-all;overflow-wrap:anywhere}
+}
