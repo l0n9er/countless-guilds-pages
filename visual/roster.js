@@ -31,7 +31,7 @@ function castGrid(){
 }
 function castIndex(group){
  castGroup=castTabs.some(([k])=>k===group)?group:'all'
- el.innerHTML=`<div class="sectionHead castHead"><h1>人物档案</h1><small>已审　${done(painted)} / ${painted.length} 人　·　草案 ${done(drafts)} / ${drafts.length}</small>
+ el.innerHTML=`<div class="sectionHead castHead"><h1>人物档案</h1><a class="textLink" href="#archive/residents">各地居民 1,000 人 ↗</a><small>已审　${done(painted)} / ${painted.length} 人　·　草案 ${done(drafts)} / ${drafts.length}</small>
  <input type="search" id="castQuery" maxlength="50" placeholder="姓名、职业、特征" aria-label="查找人物"></div>
  <div class="castNav">${[['all','全部'],...castTabs].map(([k,name])=>`<a href="#cast${k==='all'?'':'/'+k}" aria-current="${castGroup===k?'page':'false'}">${name}</a>`).join('')}</div><div class="castResults"></div>`
  $('#castQuery').value=castQuery

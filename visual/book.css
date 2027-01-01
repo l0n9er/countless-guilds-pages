@@ -623,3 +623,86 @@ body:has(.landing) footer{max-width:1220px}
  .fitCaption{font-size:.86rem}
 }
 @media print{.refit{display:none}}
+
+/* 远行档案从地区进城。图与名片沿用原作的颜色，投票与上一版共用。 */
+.farBanner,.farLead,.farTags,.farSpot a>div,.farOffices a>div,.farResidents article,.farResidents article>a,#farResults b{display:flex;align-items:center}
+.farBanner{border:1px solid var(--edge);background:#132b31;margin:0 0 .85rem;gap:1.25rem;overflow:hidden}
+.farBanner img{width:140px;height:78px;object-fit:cover}
+.farBanner strong,.farBanner span,.farLead span,#farResults span,.farResidents article>a span{display:block}
+.farBanner strong,.farTags h2,.farLead h2,.farSpot b,#farResults b,.farOffices>section>a b{font-family:var(--head);font-weight:normal;color:var(--gold)}
+.farBanner strong{font-size:1.45rem}
+.farBanner span,.farLead span,#farResults span,.farSpot small,.farOffices small{color:var(--soft);font-size:.9rem}
+.farBanner>b{margin-left:auto;color:var(--mint);margin-right:1.25rem;flex-shrink:0}
+.farBanner:hover,.farSpot a:hover,.farOffices a:hover,.farLead:hover,#farResults a:hover{background-color:#224148}
+.far{padding:1.2rem 0 3rem}
+.far .sectionHead h1 a,.farTags a,.farLead small{color:var(--mint)}
+.far .sectionHead small,.farTags span{color:var(--soft)}
+.farLead{position:relative;min-height:205px;border:1px solid var(--edge);background:#12292f;overflow:hidden;isolation:isolate;margin:1rem 0}
+.farLead img{position:absolute;width:82%;height:100%;top:0;right:0;object-fit:cover;object-position:30% 48%;z-index:-2}
+.farLead:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1a21 12%,#0a1a21eb 28%,#0a1a2100 72%);z-index:-1}
+.farLead div{padding:1.8rem}
+.farLead h2{font-size:clamp(1.65rem,3vw,2.4rem);margin:.6rem 0}
+.farTags{gap:1rem;flex-wrap:wrap;margin:1.35rem 0 .8rem}
+.farTags>*:first-child{margin:0 auto 0 0}
+.farTags a:hover,.farHit:hover{text-decoration:underline}
+#farPending[aria-pressed=true],.seal[aria-pressed=true]{color:var(--mint);background:#23534a}
+#farResults,.farSpot,.farOffices,.farResidents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#farResults{grid-template-columns:repeat(4,minmax(0,1fr))}
+#farResults article,.farSpot a,.farOffices>section{border:1px solid var(--edge);background:#10242a;position:relative}
+#farResults a,.farSpot a,.farOffices>section>a{display:block}
+#farResults img,.farSpot img,.farOffices>section>a img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#farResults article>a>div,.farSpot a>div,.farOffices>section>a div{padding:.8rem 1rem}
+#farResults b,.farSpot b,.farOffices>section>a b{font-size:1.28rem;justify-content:space-between;gap:.6rem}
+#farResults progress{display:block;width:100%;height:.26rem;margin:.65rem 0 0;accent-color:var(--mint)}
+#farResults small{color:var(--soft);font:normal .9rem system-ui}
+.farHit{border-top:1px solid var(--edge);padding:.55rem .85rem;color:var(--mint)}
+.farSpot a>div{align-items:flex-start;flex-direction:column}
+.farSpot .badge,.farOffices>section>a .badge{position:absolute;right:.5rem;top:.5rem;background:#10242ae6}
+.farOffices,.farResidents{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1rem}
+.farResidents{gap:1px;background:var(--rule);margin:0}
+.farResidents article,.farResidents article>a{background:#10242a;min-width:0}
+.farResidents article>a{flex:1;padding:.58rem .12rem;gap:.1rem;min-height:86px}
+.farResidents article img{width:clamp(42px,5.25vw,72px);image-rendering:pixelated}
+.farResidents article>a>div{flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.farResidents b{font-weight:normal;font-size:.93rem}
+.farResidents .badge{font-size:.77rem}
+.farResidents .seal{padding:.52rem;border:1px solid var(--edge);margin-right:.5rem;flex-shrink:0;min-height:38px;color:var(--gold)}
+.localResident{background:radial-gradient(ellipse,#364e4e 0,#122630 80%)}
+.localResident img,.sample img[src*="realm/npc"]{image-rendering:pixelated}
+@media(max-width:1040px){
+ #farResults{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .farResidents{grid-template-columns:1fr}
+}
+@media(max-width:730px){
+ #farResults,.farResidents,.farSpot{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+ .farResidents{gap:1px}
+ .farOffices{grid-template-columns:1fr}
+ .farSpot a:first-child{grid-column:1/-1}
+ .farBanner{gap:.65rem;padding-right:.45rem}
+ .farBanner>b{display:none}
+ .farBanner span{font-size:.77rem}
+ .farBanner img{width:95px;height:94px}
+ .farLead{min-height:229px;align-items:flex-end}
+ .farLead img{width:100%;object-position:35% center}
+ .farLead:after{background:linear-gradient(0deg,#0a1a21 0%,#0a1a21cf 35%,#0a1a2100 90%)}
+ .farLead div{padding:1rem}
+ .farLead h2{margin:.2rem 0}
+ .farLead span{font-size:.82rem}
+ .farTags{font-size:.86rem}
+ #farResults article>a>div,.farSpot a>div{padding:.65rem}
+ #farResults b,.farSpot b{font-size:1.04rem}
+ #farResults small,.farSpot small,#farResults span{font-size:.75rem}
+ .farResidents .seal{margin-right:.21rem;padding:.42rem}
+ .farResidents article>a{min-height:94px}
+ .farResidents b{font-size:.86rem}
+}
+@media(max-width:410px){
+ .farResidents{grid-template-columns:1fr}
+ .farResidents article>a{min-height:65px}
+ .farResidents article img{width:58px}
+}
+.far .sectionHead h1{display:flex;align-items:center;gap:1.1rem}
+.far .sectionHead h1 a{font:normal 1rem system-ui}
+.far .sectionHead small{margin-left:auto}
+.farLead img{width:105%;right:-22%}
+@media(max-width:730px){.farLead img{width:132%;right:-31%}}
