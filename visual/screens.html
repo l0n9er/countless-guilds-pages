@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#162e32">
+<title>交互界面图册 · 无尽公会</title>
+<link rel="stylesheet" href="screens.css?v=7eded40116b27e28">
+<script defer src="archive.js?v=7eded40116b27e28"></script>
+<script defer src="screens.js?v=7eded40116b27e28"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+ <div><a class="back" href="index.html#archive">无尽公会　／　审阅手册</a>
+ <h1>交互界面图册</h1><p id="summary"></p></div>
+ <div class="actions"><a class="link" href="#style">已确认样板</a><button id="export">导出整理表</button><button id="download">下载原图包</button></div>
+</div></header>
+<div class="rail"><div class="wrap tools">
+ <select id="chapters" aria-label="选择功能"></select>
+ <input id="search" type="search" aria-label="搜索界面" placeholder="搜索功能、人物或编号">
+ <select id="source" aria-label="筛选来源"><option value="">全部来源</option><option>本次实机</option><option>留档实机</option><option>网页样板</option></select>
+ <select id="marks" aria-label="筛选整理进度"><option value="">全部标记</option><option>已记录</option><option>待整理</option><option>保留</option><option>合并</option><option>精简</option><option>重做</option></select>
+ <span id="count" role="status"></span><button id="clear">重置筛选</button>
+</div></div>
+<div class="wrap layout"><nav aria-label="功能目录"></nav><main>
+ <div id="hint"></div>
+ <div id="gallery"><p>正在读取图册…</p></div>
+ <p id="notice" role="status"></p>
+</main></div>
+<dialog aria-labelledby="title">
+ <div class="bar"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button>
+ <div class="identity"><small id="position"></small><h2 id="title"></h2></div>
+ <a id="record" target="_blank" rel="noopener">档案</a><a id="original" target="_blank" rel="noopener">原图</a>
+ <button id="close" autofocus>关闭</button></div>
+ <div class="frame"><img id="full" alt=""><span id="load" role="status"></span></div>
+ <div class="notes"><select id="decision" aria-label="我的决定"><option value="">待整理</option><option>保留</option><option>合并</option><option>精简</option><option>重做</option></select>
+ <input type="text" id="memo" aria-label="修改意见" placeholder="合并到哪里、少走哪一步…" maxlength="600">
+ <small id="saved" role="status"></small></div>
+</dialog>
+</body>
+</html>
