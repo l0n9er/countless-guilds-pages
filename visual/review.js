@@ -100,6 +100,7 @@ function home(){
  el.innerHTML=`<section class="landing">
  <div class="welcome"><div><div class="kicker">无尽公会　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
+ <a class="farBanner" href="valley.html"><img src="valley/overview.webp" alt=""><div><strong>水磨镇至雾松口</strong><span>点地面带队过桥，进镇找莉娜聊聊。</span></div><b>试走河谷 →</b></a>
  <a class="farBanner" href="hall.html"><img src="hall/hearth.webp" alt=""><div><strong>公会大厅 · 交互提案</strong><span>在炉火前、窗边或地图桌旁选人，出发去雾松口。</span></div><b>试用三种方案 →</b></a>
  <a class="farBanner" href="#audit"><img src="${assetPath('realm/borough/link-joined.webp')}" alt=""><div><strong>游玩复查</strong><span>伙伴整备、委托同行、旧桥出战与林地战报</span></div></a>
  <a class="farBanner" href="#qixia"><img src="${assetPath('qixia/street5.webp')}" alt=""><div><strong>栖霞城 · 走街访户</strong><span>${qSummary}</span></div><b>按街区审阅 →</b></a>
