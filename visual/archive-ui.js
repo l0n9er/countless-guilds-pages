@@ -1538,6 +1538,7 @@ function qixiaTrail(t){
  if(html)$('.reader aside .features').insertAdjacentHTML('afterend','<div class="qLinks">'+html+'</div>')
 }
 const auditGroups=[
+ ['归队簿 · 这趟谁穿着甲','查林地驱兽的五人回执，比较莉娅上阵时和回城后选的两式。另一次派遣中罗恩穿甲出门，回来再把甲交给米娅。',['returnkit-ledger', 'returnkit-ron', 'returnkit-lia', 'returnkit-profile', 'returnkit-archive', 'returnkit-vest', 'returnkit-bow', 'returnkit-armor', 'returnkit-soup', 'returnkit-both', 'returnkit-second', 'returnkit-tuoya']],
  ['河谷 · 出发前的整备','去雾松口前，给候补的莉娅换一式终结技。对照取消与应用后的名单，核对同行人、绷带和出发方式。',['kittrip-leader', 'kittrip-lia', 'kittrip-gear', 'kittrip-back', 'kittrip-skills', 'kittrip-choose', 'kittrip-cancel', 'kittrip-applied', 'kittrip-dispatch', 'kittrip-sent']],
  ['谁在公会 · 出勤与归队','米娅出门送汤，这时谁可以换招？从伙伴名册切到远征，等交班再看。另两份旧档分别由塞拉和伊芙守夜。',['watch-soup', 'watch-skills', 'watch-free', 'watch-home', 'watch-shift', 'watch-gear', 'watch-lamp', 'watch-eve', 'watch-room']],
  ['随队整备 · 离线字库','跟随伊芙和莉娅打开出发名单。切换常规与小窗大字，核对标记、实物武器和终结技。再看两套字样和 Windows 程序中读回的两队。',['letter-ready','letter-open','letter-faces','letter-windows']],
