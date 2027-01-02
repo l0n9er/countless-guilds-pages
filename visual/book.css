@@ -1,5 +1,5 @@
-@font-face{font-family:Guild;src:url(art/GuildJournal-Regular.otf?v=dd514fc3dd8b2b7d);font-display:swap}
-@font-face{font-family:Heading;src:url(art/GuildHeading-Bold.otf?v=210bab9e965a1440);font-weight:700;font-display:swap}
+@font-face{font-family:Guild;src:url(art/GuildJournal-Regular.otf?v=a287937f17f9e4ba);font-display:swap}
+@font-face{font-family:Heading;src:url(art/GuildHeading-Bold.otf?v=c6b5378723126703);font-weight:700;font-display:swap}
 :root{--bg:#0a161d;--blue:#11242f;--panel:#11282e;--ink:#163033;--white:#f1ebdc;--soft:#b5c6bd;--gold:#e7ca92;--edge:#d1b77c54;--rule:#c2d3c326;--mint:#9bd5bb;--warn:#ff977d;--head:Heading,'Songti SC','Noto Serif CJK SC',serif;--body:Guild,'Microsoft Yahei',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse 80% 50% at 38% 0,#1d343ad1,transparent),linear-gradient(125deg,#08171e,#0c1b21 55%,#08161b);background-attachment:fixed;color:var(--white);font:1rem/1.6 var(--body);min-height:100vh}

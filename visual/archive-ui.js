@@ -1538,9 +1538,22 @@ function qixiaTrail(t){
  if(html)$('.reader aside .features').insertAdjacentHTML('afterend','<div class="qLinks">'+html+'</div>')
 }
 const auditGroups=[
+ ['河谷 · 出发前的整备','去雾松口前，给候补的莉娅换一式终结技。对照取消与应用后的名单，核对同行人、绷带和出发方式。',['kittrip-leader', 'kittrip-lia', 'kittrip-gear', 'kittrip-back', 'kittrip-skills', 'kittrip-choose', 'kittrip-cancel', 'kittrip-applied', 'kittrip-dispatch', 'kittrip-sent']],
+ ['谁在公会 · 出勤与归队','米娅出门送汤，这时谁可以换招？从伙伴名册切到远征，等交班再看。另两份旧档分别由塞拉和伊芙守夜。',['watch-soup', 'watch-skills', 'watch-free', 'watch-home', 'watch-shift', 'watch-gear', 'watch-lamp', 'watch-eve', 'watch-room']],
+ ['随队整备 · 离线字库','跟随伊芙和莉娅打开出发名单。切换常规与小窗大字，核对标记、实物武器和终结技。再看两套字样和 Windows 程序中读回的两队。',['letter-ready','letter-open','letter-faces','letter-windows']],
+ ['余纹 · 两趟白班之间','跟着余纹走完五天，核对钱庄到账、工资缺口和白班时间。再读旧约，查迟到、满额与月结后的两种余额。',['loom-meet', 'loom-one', 'loom-details', 'loom-two', 'loom-five', 'loom-done', 'loom-full', 'loom-promise', 'loom-honor', 'loom-late', 'loom-plate', 'loom-fullbank', 'loom-last', 'loom-short', 'loom-funded', 'loom-receipt']],
+ ['鸣盾 · 出赛换招与护盾','从中桥换招回到罗恩本人，再对照旧赛果、雾松口和六人试炼。重点看谁被救护、哪一击消耗护盾，以及什么时候能反击。',['ward-pair', 'ward-rule', 'ward-mark', 'ward-both', 'ward-draft', 'ward-return', 'ward-ready', 'ward-win', 'ward-give', 'ward-block', 'ward-heal', 'ward-hit', 'ward-shield', 'ward-counter']],
+ ['赛季复查 · 工资与上场选择','比较两本账。多人公会怎样发齐当月工资，冠军公会为何还欠 8 金。中间再看西墙失利和只换一招的东坡对照。',['bill-gap', 'bill-fund', 'bill-paid', 'bill-debt', 'bill-lose', 'bill-roster', 'bill-single', 'bill-win', 'bill-origin', 'bill-owe', 'bill-pay']],
+ ['公会大战 · 出赛整备与留守','从同一份五月存档出发，比较两条培养路线。核对谁穿皮甲、谁留守、第一轮用了哪招，再回大厅看两种结局。',['cup-scout', 'cup-notes', 'cup-pair', 'cup-route', 'cup-keeper', 'cup-skill', 'cup-lost', 'cup-desk', 'cup-record', 'cup-basic', 'cup-advance', 'cup-semi', 'cup-final', 'cup-cup', 'cup-old', 'cup-miss']],
+ ['栖霞花绸 · 留版与换珠','接着五月的交班档跑一趟栖霞。从同一早晨选留版或换珠，核对到账时刻，再看打烊和现货怎样改变订单。',['silk-market', 'silk-ordinary', 'silk-yu', 'silk-plate', 'silk-fast', 'silk-second', 'silk-pearl', 'silk-exchange', 'silk-bank', 'silk-paid', 'silk-late', 'silk-closing', 'silk-stock', 'silk-keep']],
+ ['两队同图 · 河港与飞蹄城','同一份五月档。米娅在南桥等候时，切回河谷选北桥，再到远行图看伊芙和罗恩还要走多久。',['duo-door', 'duo-dock', 'duo-offer', 'duo-sail', 'duo-alert', 'duo-bridge', 'duo-north', 'duo-moving', 'duo-return', 'duo-arrive', 'duo-paid', 'duo-log']],
+ ['河港白班 · 预排与结账','二月预排，三月出发。沿塞拉的两张药铺收条核对分账，再试撤回、晚到和工资不足。',['booking-minute', 'booking-future', 'booking-next', 'booking-schedule', 'booking-saved', 'booking-edit', 'booking-revoked', 'booking-due', 'booking-verify', 'booking-breakdown', 'booking-confirm', 'booking-posted', 'booking-accounts', 'booking-edge', 'booking-late', 'booking-short']],
+ ['诸城回礼 · 早班与寄存','同一份辔绳，试早班当面领、正午回原处和街上代收。再到鸥灯港核对六城七份回礼。',['gift-settled', 'gift-wait', 'gift-early', 'gift-early-after', 'gift-loft', 'gift-loft-after', 'gift-street', 'gift-noon', 'gift-saddle', 'gift-honey', 'gift-honey-after', 'gift-stag', 'gift-mixed', 'gift-map', 'gift-all', 'gift-received']],
+ ['河谷出勤 · 随队整备','从伊芙同行切到五人报名。跟着莉娅走过月结、归队和换招，对照手中武器与个人实领。',['duty-party', 'duty-manifest', 'duty-roster', 'duty-away', 'duty-arts', 'duty-bench', 'duty-home', 'duty-switch']],
+ ['地区伙伴 · 从签约到回城','从旧档接回八位伙伴，核对两式与装备。对照莉娅从旧桥、林地回城后买绷带前后的钱袋。',['region-bench', 'region-bridge', 'region-lia', 'region-lia-arts', 'region-gaen', 'region-gaen-arts', 'region-nina', 'region-nina-arts', 'region-zhousong', 'region-zhousong-arts', 'region-aziz', 'region-aziz-arts', 'region-tuoya', 'region-tuoya-arts', 'region-liucheng', 'region-liucheng-arts', 'region-duff', 'region-duff-arts', 'region-lia-3', 'region-lia-0', 'region-lia-4', 'region-upgrade', 'region-return', 'region-pocket', 'region-beren']],
  ['同一位伙伴 · 从整备到签收','同一份公会进度。先看塞拉的入口，再跟罗恩去旧桥。最后对照林地巡防中的双星与飞刃。',['link-sera', 'link-ron', 'link-gear', 'link-skills', 'link-ultimate', 'link-order', 'link-map', 'link-joined', 'link-deploy', 'link-battle', 'link-pay', 'link-journal', 'link-chart', 'link-back', 'link-report', 'link-mark', 'link-chain', 'link-trained']],
  ['上轮 · 交还与入账','东鱼市不必等人。临时守位交还后继续作战。远征回款计入当月履约。',['soup','resume','books','year']],
- ['仍需调整','飞蹄城同一个柜台，早上能取的回礼中午就消失。再看委托和结算，哪些信息适合收进详情？',['relay-morning','relay-noon','guild-default','outcome']],
+ ['旧版对照与待复查项','旧版飞蹄城同一柜台的早班与正午，现可对照「诸城回礼」。再看委托和结算，哪些信息适合收进详情？',['relay-morning','relay-noon','guild-default','outcome']],
  ['地区同伴 · 终结技','每人两招。同帧切换前后版本，听出手和命中。固定触发的战场片段，仍缺专属动作原画。',inventory.filter(t=>t.id.startsWith('asset-audit-finish-')).map(t=>t.id.slice('asset-audit-'.length))],
  ['居民动作','常规画质下停在面包炉前。两段实录均按每秒 24 帧采集。',['gait4','gait5','pace4','pace5']],
  ['接单与出发','对照同一公会的地图、委托与名册。每张图可切换常规窗口和小窗大字。',['overview','tasks','nearby','map','members','squads']],
@@ -1550,7 +1563,9 @@ const auditGroups=[
 const auditItems=auditGroups.flatMap(([, ,keys])=>keys.map(k=>byId.get('asset-audit-'+k)))
 for(const t of auditItems){
  const key=t.id.slice('asset-audit-'.length)
- const names=key==='link-sera'?['当前','小窗大字','改动前']:key.startsWith('finish-')?['当前','改动前','命中画面']:key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
+ const names=key==='letter-windows'?['读档前','继续出勤']:
+  key==='letter-faces'?['正文','标题']:
+  key==='link-sera'?['当前','小窗大字','改动前']:key.startsWith('finish-')?['当前','改动前','命中画面']:key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
  if(t.views.length>1)t.views.forEach((v,i)=>v.name=names[i])
 }
 function auditFront(tile,head){
