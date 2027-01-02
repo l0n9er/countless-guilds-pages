@@ -1416,8 +1416,9 @@ const qShots=inventory.filter(t=>t.id.startsWith('asset-qcity-play-'))
 const qFood=key=>qShots.filter(t=>t.id.startsWith('asset-qcity-play-'+key))
 const qCake=qFood('cake-'),qTea=qFood('small-teapot-')
 const qNeighbors=qShots.filter(t=>/^asset-qcity-play-(oven|spring|first-tea)-/.test(t.id))
-const qLegacy=qShots.filter(t=>![qCake,qTea,qNeighbors].some(group=>group.includes(t)))
-const qTour=[qFilms[0],...qCake,qFilms[1],...qTea,...qNeighbors,...qFilms.slice(2),...qLegacy]
+const qDough=qFood('dough-'),qFull=qFood('small-full-')
+const qLegacy=qShots.filter(t=>![qCake,qTea,qNeighbors,qDough,qFull].some(group=>group.includes(t)))
+const qTour=[qFilms[0],...qCake,qFilms[1],...qTea,...qNeighbors,...qDough,...qFull,...qFilms.slice(2),...qLegacy]
 const qDoors=qBook.names.map((_,j)=>qAsset('door'+j))
 const qBase=[],qLane=[]
 for(const [i,entries] of qBook.fronts.entries())for(const base of entries){
@@ -1425,7 +1426,7 @@ for(const [i,entries] of qBook.fronts.entries())for(const base of entries){
 }
 const qCitizens=qBook.people.map(([home],k)=>{
  const t=qAsset('person'+k)
- t.views.forEach((v,j)=>v.name=(home>=0?['像素形象','住所','当班地','捎话','次日指路']:['像素形象','街景'])[j])
+ t.views.forEach((v,j)=>v.name=(home>=0?['像素形象','住所','当班地','捎话','次日指路']:['像素形象','街景',...(k===106?['占炉','排满','交货后']:['送麦芽','加炉','到茶楼'])])[j])
  return t
 })
 const qLocals=qBook.streets.map((_,i)=>qCitizens.filter((p,k)=>{
@@ -1439,7 +1440,7 @@ const qBlocks=qBook.fronts.map((entries,i)=>{
 })
 for(const t of [...qShots,...qDoors])if(t.views.length>1){
  if([qDoors[68],qDoors[26]].includes(t)){
-  t.views.forEach((v,i)=>v.name=['原店','交蜜前','售出','取礼','两单同台','复访'][i])
+  t.views.forEach((v,i)=>v.name=['原店','交蜜前','售出','取礼','两单同台','复访',...(t===qDoors[68]?['预订','腾炉','再烤','加炉']:['送麦芽'])][i])
   continue
  }
  if(t.views[1].key.startsWith('realm/borough/')){
@@ -1492,8 +1493,10 @@ function qixiaTrail(t){
    html+=line('次晨',[qLink(qDoors[other],qBook.names[other])])
   }
   html+=line('货源',places(sources))+line('去向',places(outlets))
+  if(door===68)html+=line('熟客',[qLink(qCitizens[106],'池平'),qLink(qCitizens[107],'周酥'),qLink(qDough[0],'早市走访')])
+  if(door===26)html+=line('送货',[qLink(qCitizens[107],'周酥')])
   const sales=shop.offers.map(([verb,needs,product,minutes])=>{
-   const flow=needs.length&&product?'　'+needs.join('＋')+' → '+product:''
+   const flow=verb==='给池平面包'?'　09:05–10:55':needs.length&&product?'　'+needs.join('＋')+' → '+product:''
    return `<p>${escapeHtml(verb+flow)}　·　${minutes} 分钟</p>`
   }).join('')
   html+=`<details><summary>本店业务　${shop.hours}</summary>${sales}${(shop.news||[]).map(s=>'<p>'+escapeHtml(s)+'</p>').join('')}</details>`
@@ -1529,6 +1532,7 @@ function qixiaIndex(raw){
   <path d="${edges}" stroke="#162227" stroke-width="11" fill="none"/><path d="${edges}" stroke="#ac9463" stroke-width="3" fill="none"/>
   </svg>${xy.map((point,index)=>pin(index,point)).join('')}</div>
   <div class="qFilmList"><h2>实机走访</h2>${qFilms.map(t=>tile(t)).join('')}</div></div>
+  ${steps('曲水坊早市 · 让出烤位',qDough)}${steps('曲水坊早市 · 两炉排满',qFull)}
   ${steps('烤蜜饼换果茶',qCake)}${steps('煮蜜茶换面包',qTea)}${steps('方荞与曾桥 · 连供两日',qNeighbors)}
   ${steps('登楼寻人',qLegacy.slice(0,tradeAt))}${steps('买茧与交绸',qLegacy.slice(tradeAt))}
   <div class="qTitle"><h2>沿街走访</h2><input type="search" id="qFind" placeholder="街名、店名、人名、工种、货物" aria-label="搜索栖霞城"></div>
