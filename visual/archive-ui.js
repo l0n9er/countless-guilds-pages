@@ -62,7 +62,7 @@ function assetArt(t){
  const poster={'qixia/stairs.mp4':'upper','qixia/trade.mp4':'printing','qixia/walk.mp4':'before-well'}[v.key]
  if(poster)return `<img loading="lazy" src="${assetPath('qixia/'+poster+'.webp')}" alt=""><i class="play">▶</i>`
  if(v.key.startsWith('realm/borough/')&&v.kind==='movie'){
-  const covers={hearthcake:'cake-pour',teafeast:'small-teapot-pour',frosttrail:'dog-move',icecargo:'small-ice-road',lamplift:'sled-lift',reinlead:'rein-rope',swarmlift:'cage-pull',waxbrake:'small-brake-pull',hornpath:'spruce0-move',axlecart:'small-spruce1-rotate',hart:'trail0-signal',wheelwright:'small-trail1-motion',cliff:'lace0-pull',packfruit:'small-lace1-balance',beams:'timber0-aim',spars:'small-timber1-aim',whistler:'dart0-aim',longshot:'small-dart1-aim',sentinel:'piper0-night',embers:'small-piper1-night',flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
+  const covers={gait4:'pace4',gait5:'pace5',fishpot:'tide-drag',fishdock:'small-bare-buyer',fishwalk:'zhuangyin',hearthcake:'cake-pour',teafeast:'small-teapot-pour',frosttrail:'dog-move',icecargo:'small-ice-road',lamplift:'sled-lift',reinlead:'rein-rope',swarmlift:'cage-pull',waxbrake:'small-brake-pull',hornpath:'spruce0-move',axlecart:'small-spruce1-rotate',hart:'trail0-signal',wheelwright:'small-trail1-motion',cliff:'lace0-pull',packfruit:'small-lace1-balance',beams:'timber0-aim',spars:'small-timber1-aim',whistler:'dart0-aim',longshot:'small-dart1-aim',sentinel:'piper0-night',embers:'small-piper1-night',flour:'at5-01',weft:'small-family5-1',courier:'at6-01',ribbon:'small-yard7-1',gallop:'banner',packs:'s7t1-used',buckles:'s23t0-used',pearls:'reef1',palace:'small-family23',wheels:'family15'}
   const name=v.key.split('/').pop().split('.')[0]
   return `<img loading="lazy" src="${assetPath('realm/borough/'+covers[name]+'.webp')}" alt=""><i class="play">▶</i>`
  }
@@ -181,6 +181,11 @@ const routeChapters={
  'realm/borough/hart.mp4':{frames:[0,63,89,157,246,274,393,436,514,603,662,715,778,813,863,937,1037,1094,1122,1173,1233,1334],labels:['选城','到达','街巷','卸木埠','刨木坊','寄存','杉木桥','交货','回埠','工坊','鹿鸣里','入夜','吹哨','过桥','收蹄','木工家','次日','回信','出发','蜂蜜城','会馆','养蜂场'],fps:15,count:1346},
  'realm/borough/wheelwright.mp4':{frames:[0,63,89,157,246,274,393,436,514,603,647,735,770,820,919,1019,1076,1104,1155,1211,1271],labels:['选城','到达','街巷','卸木埠','刨木坊','寄存','杉木桥','交货','回埠','工坊','验轮','抬手','转轮','停稳','刨台','次日','回信','出发','蜂蜜城','会馆','养蜂场'],fps:15,count:1283},
  'realm/borough/reinlead.mp4':{frames:[0,167,230,295,367,409,531,568,709,745,914,950],labels:['三路会车','马厩院','认粮袋','牵缰','卸货','粮车先行','次晨约定','回驿','登楼','领青果','牧户围院','奶饼'],fps:15,count:967},
+ 'realm/borough/gait4.mp4':{frames:[0,12,27,42,91,112],labels:['起步','前迈','落脚','停步','折返','回走'],fps:24,count:119},
+ 'realm/borough/gait5.mp4':{frames:[0,12,27,42,91,112],labels:['起步','前迈','落脚','停步','折返','回走'],fps:24,count:119},
+ 'realm/borough/fishpot.mp4':{frames:[0,219,381,407,567,629,680,712,849,881],labels:['商路','汤铺','香料铺','拿货','备料','拖入','选去向','换鱼','饭馆','收款'],fps:15,count:884},
+ 'realm/borough/fishdock.mp4':{frames:[0,203,271,361,388,429,566,598],labels:['商路','挑鱼','买空','到店','交鱼','选去向','卖羹','收款'],fps:15,count:601},
+ 'realm/borough/fishwalk.mp4':{frames:[0,27,84,94,128,193],labels:['还筐','过街','放筐','挑罐','去冰窖','交罐'],fps:15,count:200},
  'realm/borough/hearthcake.mp4':{frames:[0,246,315,366,431,457,614,641,884,916,1168],labels:['商路', '台座', '交蜜', '售出', '次晨', '寻礼', '托盘', '领取', '送货', '入账', '复访'],fps:15,count:1171},
  'realm/borough/teafeast.mp4':{frames:[0,203,272,323,388,414,568,595,741,773,904],labels:['商路', '台座', '交蜜', '售出', '次晨', '寻礼', '托盘', '领取', '送货', '入账', '复访'],fps:15,count:907},
  'realm/borough/frosttrail.mp4':{frames:[0,39,226,264,390,497,611,682,791,820,886,922,972],labels:['到城', '街巷', '上楼', '编绳结', '训犬场', '牵引', '出发', '雪道', '次晨', '找人', '回礼', '领取', '复访'],fps:15,count:977},
@@ -907,6 +912,7 @@ function assetSample(v,t){
  return `<button class="picture" data-act="zoom" aria-label="放大原图">${pic(v.asset,escapeHtml(t.label))}</button>`
 }
 function assetNavigation(t){
+ if(t.id.startsWith('asset-audit-'))return [auditItems,auditItems.indexOf(t),'#audit']
  if(t.id.startsWith('asset-qcity-')){
   const i=qBlocks.findIndex(group=>group.includes(t)),path=i<0?qTour:qBlocks[i]
   return [path,path.indexOf(t),i<0?'#qixia':'#qixia/'+i]
@@ -1417,8 +1423,10 @@ const qFood=key=>qShots.filter(t=>t.id.startsWith('asset-qcity-play-'+key))
 const qCake=qFood('cake-'),qTea=qFood('small-teapot-')
 const qNeighbors=qShots.filter(t=>/^asset-qcity-play-(oven|spring|first-tea)-/.test(t.id))
 const qDough=qFood('dough-'),qFull=qFood('small-full-')
-const qLegacy=qShots.filter(t=>![qCake,qTea,qNeighbors,qDough,qFull].some(group=>group.includes(t)))
-const qTour=[qFilms[0],...qCake,qFilms[1],...qTea,...qNeighbors,...qDough,...qFull,...qFilms.slice(2),...qLegacy]
+const qFishFilms=['fishpot','fishdock','fishwalk'].map(qAsset)
+const qCatch=qFood('tide-'),qRescue=qFood('small-bare-'),qStreetWalk=qFood('fishway-'),qOldFish=qFood('fish-')
+const qLegacy=qShots.filter(t=>![qCatch,qRescue,qStreetWalk,qOldFish,qCake,qTea,qNeighbors,qDough,qFull].some(group=>group.includes(t)))
+const qTour=[qFishFilms[0],...qCatch,qFishFilms[1],...qRescue,qFishFilms[2],...qStreetWalk,...qOldFish,qFilms[0],...qCake,qFilms[1],...qTea,...qNeighbors,...qDough,...qFull,...qFilms.slice(2),...qLegacy]
 const qDoors=qBook.names.map((_,j)=>qAsset('door'+j))
 const qBase=[],qLane=[]
 for(const [i,entries] of qBook.fronts.entries())for(const base of entries){
@@ -1427,6 +1435,7 @@ for(const [i,entries] of qBook.fronts.entries())for(const base of entries){
 const qCitizens=qBook.people.map(([home],k)=>{
  const t=qAsset('person'+k)
  t.views.forEach((v,j)=>v.name=(home>=0?['像素形象','住所','当班地','捎话','次日指路']:['像素形象','街景',...(k===106?['占炉','排满','交货后']:['送麦芽','加炉','到茶楼'])])[j])
+ if(k===84||k===86)t.views.forEach((v,j)=>v.name=['像素形象','街景',...(k===84?['留鱼','空筐','还筐']:['卸鱼','挑罐','送汤'])][j])
  return t
 })
 const qLocals=qBook.streets.map((_,i)=>qCitizens.filter((p,k)=>{
@@ -1435,10 +1444,15 @@ const qLocals=qBook.streets.map((_,i)=>qCitizens.filter((p,k)=>{
 }))
 const qBlocks=qBook.fronts.map((entries,i)=>{
  const street=qAsset('street'+i)
- street.views.forEach((v,k)=>v.name=['日间','傍晚','改造前','新蜜上架'][k])
+ street.views.forEach((v,k)=>v.name=['日间','傍晚','改造前',...(i===6?['祁满还筐','庄银送汤']:['新蜜上架'])][k])
  return [street,...entries.flatMap(j=>qBook.floors[j].map(n=>qDoors[n])),...qLocals[i]]
 })
 for(const t of [...qShots,...qDoors])if(t.views.length>1){
+ const tideViews={30:['留鱼','空筐','午潮','添货'],31:['香料','分羹','补鱼','封罐'],34:['收汤','无汤','冰镇'],51:['冰鲜鱼','鱼羹']}[qDoors.indexOf(t)]
+ if(tideViews){
+  t.views.forEach((v,i)=>v.name=['原店',...tideViews][i])
+  continue
+ }
  if([qDoors[68],qDoors[26]].includes(t)){
   t.views.forEach((v,i)=>v.name=['原店','交蜜前','售出','取礼','两单同台','复访',...(t===qDoors[68]?['预订','腾炉','再烤','加炉']:['送麦芽'])][i])
   continue
@@ -1493,23 +1507,60 @@ function qixiaTrail(t){
    html+=line('次晨',[qLink(qDoors[other],qBook.names[other])])
   }
   html+=line('货源',places(sources))+line('去向',places(outlets))
+  if([30,31,34,51].includes(door)){
+   html+=line('熟客',[qLink(qCitizens[84],'祁满'),qLink(qCitizens[86],'庄银')])
+   html+=line('鱼市',qFishFilms.map((f,i)=>qLink(f,['换鱼 ▷','卖羹 ▷','沿街 ▷'][i])))
+  }
   if(door===68)html+=line('熟客',[qLink(qCitizens[106],'池平'),qLink(qCitizens[107],'周酥'),qLink(qDough[0],'早市走访')])
   if(door===26)html+=line('送货',[qLink(qCitizens[107],'周酥')])
   const sales=shop.offers.map(([verb,needs,product,minutes])=>{
-   const flow=verb==='给池平面包'?'　09:05–10:55':needs.length&&product?'　'+needs.join('＋')+' → '+product:''
+   const when={'给池平面包':'09:05–10:55'}[verb]
+   const flow=when?'　'+when:needs.length&&product?'　'+needs.join('＋')+' → '+product:''
    return `<p>${escapeHtml(verb+flow)}　·　${minutes} 分钟</p>`
   }).join('')
   html+=`<details><summary>本店业务　${shop.hours}</summary>${sales}${(shop.news||[]).map(s=>'<p>'+escapeHtml(s)+'</p>').join('')}</details>`
  }
  if(html)$('.reader aside .features').insertAdjacentHTML('afterend','<div class="qLinks">'+html+'</div>')
 }
+const auditGroups=[
+ ['本轮改动','东鱼市不必等人。临时守位交还后继续作战。远征回款计入当月履约。',['soup','resume','books','year']],
+ ['仍需调整','飞蹄城同一个柜台，早上能取的回礼中午就消失。再看委托和结算，哪些信息适合收进详情？',['relay-morning','relay-noon','guild-default','outcome']],
+ ['居民动作','常规画质下停在面包炉前。两段实录均按每秒 24 帧采集。',['gait4','gait5','pace4','pace5']],
+ ['接单与出发','对照同一公会的地图、委托与名册。每张图可切换常规窗口和小窗大字。',['overview','tasks','nearby','map','members','squads']],
+ ['六人交战','普通试演六个任务各三路，默认自动赢下十七路。这里用旧桥夺药核对守位与交还。',['deploy','order','return','manual']],
+ ['经营与存档','核对哪些决定应该由公会作出，哪些日常可以交给伙伴。',['policy','shop','research','month','archive']]
+]
+const auditItems=auditGroups.flatMap(([, ,keys])=>keys.map(k=>byId.get('asset-audit-'+k)))
+for(const t of auditItems){
+ const key=t.id.slice('asset-audit-'.length)
+ const names=key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
+ if(t.views.length>1)t.views.forEach((v,i)=>v.name=names[i])
+}
+function auditFront(tile,head){
+ const groups=auditGroups.map(([title,note,keys],i)=>{
+  const content=`<p>${escapeHtml(note)}</p><div class="qGrid">${keys.map(k=>tile(byId.get('asset-audit-'+k))).join('')}</div>`
+  return i<2?`<section><h2>${title}</h2>${content}</section>`:`<details class="qSteps"><summary>${title}　<small>${keys.length} 项</small></summary>${content}</details>`
+ })
+ el.innerHTML=`<section class="qBook auditFront">${head}
+ <div class="qTitle"><p>从接单到回城</p><a href="#qixia">栖霞城</a><a href="#realm">诸城远行</a><a href="#cast">人物</a><a href="#listen">声音</a></div>
+ ${groups[0]}
+ <div class="qLinks"><small>实机录像</small>${qFishFilms.map((t,i)=>qLink(t,['给船工 ▷','送饭馆 ▷','街上送货 ▷'][i])).join('')}</div>
+ ${groups.slice(1).join('')}
+ </section>`
+}
+
 function qixiaIndex(raw){
  lastListing=null
  const i=/^\d+$/.test(raw)&&Number(raw)<qBlocks.length?Number(raw):-1
- const all=[...qTour,...qBlocks.flat()],bucket=i<0?all:qBlocks[i]
+ const all=[...qTour,...qBlocks.flat()],bucket=raw==='audit'?auditItems:i<0?all:qBlocks[i]
  const counter=()=>done(bucket)+' / '+bucket.length+' 项'
- const head=`<div class="sectionHead"><h1><a href="${i<0?'#home':'#qixia'}">‹　${i<0?'手册':'栖霞城'}</a>　${i<0?'栖霞城':qBook.streets[i][0]}</h1><small>${counter()}</small></div>`
+ const head=`<div class="sectionHead"><h1><a href="${i<0?'#home':'#qixia'}">‹　${i<0?'手册':'栖霞城'}</a>　${raw==='audit'?'游玩复查':i<0?'栖霞城':qBook.streets[i][0]}</h1><small>${counter()}</small></div>`
  const tile=(t,title=t.label,subtitle='')=>`<article class="qt ${t.cat}"><a href="${linkTo(t)}">${assetArt(t)}<div><b>${escapeHtml(title)}</b>${subtitle?`<small>${escapeHtml(subtitle)}</small>`:''}${badged(t)}</div></a><button class="seal" aria-label="勾选通过 ${escapeHtml(t.label)}" data-confirm="${t.id}" aria-pressed="${row(t.id).vote===1}">${icon('check',17)}</button></article>`
+ if(raw==='audit'){
+  auditFront(tile,head)
+  bind()
+  return
+ }
  const streets=qBook.streets
  const density=j=>{
   const fronts=qBook.fronts[j],rooms=fronts.reduce((n,k)=>n+qBook.floors[k].length,0)
@@ -1531,7 +1582,9 @@ function qixiaIndex(raw){
   <use href="#qWater" style="opacity:.64" transform="translate(0 7)"/>
   <path d="${edges}" stroke="#162227" stroke-width="11" fill="none"/><path d="${edges}" stroke="#ac9463" stroke-width="3" fill="none"/>
   </svg>${xy.map((point,index)=>pin(index,point)).join('')}</div>
-  <div class="qFilmList"><h2>实机走访</h2>${qFilms.map(t=>tile(t)).join('')}</div></div>
+  <div class="qFilmList"><h2>实机走访</h2>${[...qFishFilms,...qFilms].map(t=>tile(t)).join('')}</div></div>
+  ${steps('东鱼市 · 合锅留给船工',qCatch)}${steps('东鱼市 · 买空再补鱼，现羹送饭馆',qRescue)}
+  ${steps('东鱼市 · 跟着扁担走',qStreetWalk)}${steps('东鱼市 · 改造前',qOldFish)}
   ${steps('曲水坊早市 · 让出烤位',qDough)}${steps('曲水坊早市 · 两炉排满',qFull)}
   ${steps('烤蜜饼换果茶',qCake)}${steps('煮蜜茶换面包',qTea)}${steps('方荞与曾桥 · 连供两日',qNeighbors)}
   ${steps('登楼寻人',qLegacy.slice(0,tradeAt))}${steps('买茧与交绸',qLegacy.slice(tradeAt))}

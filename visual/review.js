@@ -100,6 +100,7 @@ function home(){
  el.innerHTML=`<section class="landing">
  <div class="welcome"><div><div class="kicker">无尽公会　 /　 视觉审阅　 1.3</div><h1>视觉语言手册</h1></div>
  <div class="continue"><small>重点已审　${n} / 4</small><a class="gold" href="${next?leadURL(next):'#records'}">${next?(n?'继续审阅':'开始审阅'):'查看结论'} <span>→</span></a></div></div>
+ <a class="farBanner" href="#audit"><img src="${assetPath('realm/borough/tide-cook.webp')}" alt=""><div><strong>游玩复查</strong><span>鱼市交易、战斗交还、远征入账与待改项目</span></div></a>
  <a class="farBanner" href="#qixia"><img src="${assetPath('qixia/street5.webp')}" alt=""><div><strong>栖霞城 · 走街访户</strong><span>${qSummary}</span></div><b>按街区审阅 →</b></a>
  <a class="farBanner" href="#realm"><img src="${assetPath('realm/world.webp')}" alt=""><div><strong>诸城远行</strong><span>10 个地区　·　50 座城市　·　100 家公会　·　1,000 名居民　·　地方委托</span></div><b>分城审阅 →</b></a>
  ${visitShelf()}
@@ -300,6 +301,7 @@ function render(){
   const t=byId.get(page)
   detail(t,raw===undefined?(focusMode&&!reviews[t.id]?volumes[t.v].start:row(t.id).ref):val(+raw,t.views.length))
  }else if(page==='archive')library(raw,extra)
+ else if(page==='audit')qixiaIndex('audit')
  else if(page==='qixia')qixiaIndex(raw)
  else if(page==='realm')realmIndex(raw)
  else if(page==='listen')audition()
@@ -307,7 +309,7 @@ function render(){
  else if(page==='rules')directoryPage(Math.max(0,volumes.findIndex(v=>v.key===raw)))
  else if(page==='records'){searchStatus=-2;records()}
  else home()
- document.title=(current?current.label:page==='qixia'?'栖霞城':page==='realm'?'诸城远行':page==='films'?'操作录像对照':page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
+ document.title=(current?current.label:page==='audit'?'游玩复查':page==='qixia'?'栖霞城':page==='realm'?'诸城远行':page==='films'?'操作录像对照':page==='compare'?'四轮实机对照':page==='archive'?'资产档案':page==='listen'?'武器盲听':page==='cast'?'人物档案':page==='records'?'审阅记录':page==='rules'?'分册目录':'视觉语言手册')+' · 无尽公会'
  sync()
 }
 

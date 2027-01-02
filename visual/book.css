@@ -920,3 +920,7 @@ body:has(.landing) footer{max-width:1220px}
 .streetProof .seal{position:absolute;right:.25rem;bottom:.25rem;width:44px;height:44px}
 .streetProof .play{position:absolute;left:47%;top:33%;color:#fff;font-size:1.6rem;text-shadow:0 0 7px #000}
 @media(max-width:520px){.borough>summary{gap:.5rem;padding:.5rem}.borough>summary b{font-size:1rem}}
+.auditFront>section{margin:1.65rem 0 1rem}
+.auditFront h2{margin:0 0 .32rem}
+.auditFront p{line-height:1.7;color:var(--soft);margin:.25rem 0 .9rem;max-width:45em}
+.auditFront .qLinks{margin:1rem 0 2rem}
