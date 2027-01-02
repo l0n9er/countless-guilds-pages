@@ -66,6 +66,7 @@ function assetArt(t){
   const name=v.key.split('/').pop().split('.')[0]
   return `<img loading="lazy" src="${assetPath('realm/borough/'+covers[name]+'.webp')}" alt=""><i class="play">▶</i>`
  }
+ if(v.key.startsWith('realm/finish/')&&v.kind==='movie')return `<img loading="lazy" src="${t.views[2].asset}" alt=""><i class="play">▶</i>`
  if(v.kind==='movie')return `<video muted playsinline preload="metadata" src="${v.asset}#t=0.38"></video><i class="play">▶</i>`
  return `<img loading="lazy" alt="" decoding="async" src="${v.asset}">`
 }
@@ -209,7 +210,7 @@ const routeChapters={
  'w3route/lead.mp4':{frames:[0,156,245,368,549,631],action:'交锋',count:682}
 }
 function routeMarks(v,timing){
- const marks=routeChapters[v.key]
+ const marks=v.key.startsWith('realm/finish/')?{frames:[0,10,18,27],labels:['起手','蓄力','命中','收势'],fps:30,count:42}:routeChapters[v.key]
  return marks&&marks.count===timing?.count&&timing.step===1/(marks.fps||15)?marks:null
 }
 function routeStage(marks,frame){
@@ -847,6 +848,20 @@ function wireAssetMovie(v){
   const bar=$('.variants')
   bar.hidden=false
   bar.replaceChildren()
+  if(v.key.startsWith('realm/finish/')){
+   const swap=document.createElement('button')
+   swap.dataset.alternate=''
+   swap.textContent=view===0?'同帧看旧版':'同帧看新版'
+   swap.onclick=()=>{
+    const target=1-view
+    video.pause()
+    const sec=movieFrameTime(timing,movieIndex(timing,video.currentTime),video.duration)
+    history.replaceState(null,'',linkTo(current,target)+'/s'+sec.toFixed(6))
+    render()
+    $('[data-alternate]')?.focus({preventScroll:true})
+   }
+   bar.append(swap)
+  }
   bar.setAttribute('aria-label',marks.labels?'录像章节':'出勤阶段')
   bar.setAttribute('role','group')
   const labels=marks.labels||['大厅','出发','岔路',marks.action,'返程','归队']
@@ -1525,6 +1540,7 @@ function qixiaTrail(t){
 const auditGroups=[
  ['本轮改动','东鱼市不必等人。临时守位交还后继续作战。远征回款计入当月履约。',['soup','resume','books','year']],
  ['仍需调整','飞蹄城同一个柜台，早上能取的回礼中午就消失。再看委托和结算，哪些信息适合收进详情？',['relay-morning','relay-noon','guild-default','outcome']],
+ ['地区同伴 · 终结技','每人两招。同帧切换前后版本，听出手和命中。固定触发的战场片段，仍缺专属动作原画。',inventory.filter(t=>t.id.startsWith('asset-audit-finish-')).map(t=>t.id.slice('asset-audit-'.length))],
  ['居民动作','常规画质下停在面包炉前。两段实录均按每秒 24 帧采集。',['gait4','gait5','pace4','pace5']],
  ['接单与出发','对照同一公会的地图、委托与名册。每张图可切换常规窗口和小窗大字。',['overview','tasks','nearby','map','members','squads']],
  ['六人交战','普通试演六个任务各三路，默认自动赢下十七路。这里用旧桥夺药核对守位与交还。',['deploy','order','return','manual']],
@@ -1533,7 +1549,7 @@ const auditGroups=[
 const auditItems=auditGroups.flatMap(([, ,keys])=>keys.map(k=>byId.get('asset-audit-'+k)))
 for(const t of auditItems){
  const key=t.id.slice('asset-audit-'.length)
- const names=key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
+ const names=key.startsWith('finish-')?['当前','改动前','命中画面']:key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
  if(t.views.length>1)t.views.forEach((v,i)=>v.name=names[i])
 }
 function auditFront(tile,head){
@@ -1544,7 +1560,7 @@ function auditFront(tile,head){
  el.innerHTML=`<section class="qBook auditFront">${head}
  <div class="qTitle"><p>从接单到回城</p><a href="#qixia">栖霞城</a><a href="#realm">诸城远行</a><a href="#cast">人物</a><a href="#listen">声音</a></div>
  ${groups[0]}
- <div class="qLinks"><small>实机录像</small>${qFishFilms.map((t,i)=>qLink(t,['给船工 ▷','送饭馆 ▷','街上送货 ▷'][i])).join('')}</div>
+ <div class="qLinks"><small>实机录像</small>${qLink(byId.get('asset-audit-finish-lia-pierce'),'终结技对比 ▷')}${qFishFilms.map((t,i)=>qLink(t,['给船工 ▷','送饭馆 ▷','街上送货 ▷'][i])).join('')}</div>
  ${groups.slice(1).join('')}
  </section>`
 }
