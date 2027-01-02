@@ -84,7 +84,7 @@ function library(cat='',raw=''){
  if(cat!==activeList.cat||sub!==activeList.sub)Object.assign(activeList,{cat,sub,word:'',status:'',era:'',page:0})
  const label=archiveData.groups[cat],a=activeList
  el.innerHTML=`<section class="vault"><div class="sectionHead"><h1>${cat?`<a href="#archive">‹　资产档案</a> <em>/</em> ${label}`:'资产档案'}</h1>
- <small>${archiveTotal()}</small><a class="textLink" href="#qixia">栖霞城 ↗</a><a class="textLink" href="#realm">诸城远行 ↗</a><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-canopy-ridge-town/0">杉桥上街 ↗</a><a class="textLink" href="#asset-canopy-trade/0">七会商路 ↗</a><a class="textLink" href="#asset-canopy-mirror-town/0">镜泉城 ↗</a><a class="textLink" href="#asset-cedar-town/0">鹿过杉桥 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
+ <small>${archiveTotal()}</small><a class="textLink" href="hall.html">大厅提案 ↗</a><a class="textLink" href="#qixia">栖霞城 ↗</a><a class="textLink" href="#realm">诸城远行 ↗</a><a class="textLink" href="#films">操作录像 ↗</a><a class="textLink" href="#asset-canopy-ridge-town/0">杉桥上街 ↗</a><a class="textLink" href="#asset-canopy-trade/0">七会商路 ↗</a><a class="textLink" href="#asset-canopy-mirror-town/0">镜泉城 ↗</a><a class="textLink" href="#asset-cedar-town/0">鹿过杉桥 ↗</a><a class="textLink" href="#asset-flags-map-faded0/0">雪地信号旗 ↗</a><a class="textLink" href="#asset-visits-frost-gate/0">两城回访 ↗</a><a class="textLink" href="#compare">截图对照 ↗</a>${cat==='sfx'?'<a class="textLink" href="#listen">武器盲听 ↗</a>':'<a class="textLink" href="#cast">人物档案 ↗</a>'}</div>
  <div class="findbar">
  <input type="search" maxlength="70" id="look" placeholder="${cat?'在'+label+'中查找':'搜索所有资产'}" aria-label="搜索资产">
  ${cat?`<select id="part" aria-label="二级分类">${opt('','全部分组',sub)}${sections.map(s=>opt(s,s+'　'+inventory.filter(t=>t.cat===cat&&t.section===s).length,sub)).join('')}</select>`:''}
@@ -1575,7 +1575,7 @@ function auditFront(tile,head){
   return i<2?`<section><h2>${title}</h2>${content}</section>`:`<details class="qSteps"><summary>${title}　<small>${keys.length} 项</small></summary>${content}</details>`
  })
  el.innerHTML=`<section class="qBook auditFront">${head}
- <div class="qTitle"><p>从接单到回城</p><a href="#qixia">栖霞城</a><a href="#realm">诸城远行</a><a href="#cast">人物</a><a href="#listen">声音</a></div>
+ <div class="qTitle"><p>从接单到回城</p><a href="hall.html">试用三款大厅与大地图 ↗</a><a href="#qixia">栖霞城</a><a href="#realm">诸城远行</a><a href="#cast">人物</a><a href="#listen">声音</a></div>
  ${groups[0]}
  <div class="qLinks"><small>实机录像</small>${qLink(byId.get('asset-audit-finish-lia-pierce'),'终结技对比 ▷')}${qFishFilms.map((t,i)=>qLink(t,['给船工 ▷','送饭馆 ▷','街上送货 ▷'][i])).join('')}</div>
  ${groups.slice(1).join('')}

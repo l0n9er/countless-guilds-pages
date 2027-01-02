@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d20">
+<meta name="robots" content="noindex">
+<title>公会大厅 · 交互提案 | 无尽公会</title>
+<link rel="icon" href="../tower.svg">
+<link rel="stylesheet" href="hall.css?v=de0ced78e5a00ae8">
+<script defer src="hall.js?v=de0ced78e5a00ae8"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./#home" aria-label="返回无尽公会审阅手册"><img src="../tower.svg" alt="">无尽公会</a>
+  <nav aria-label="切换交互提案">
+    <a href="#hearth"><i>A</i>炉火大厅</a>
+    <a href="#window"><i>B</i>窗边会谈</a>
+    <a href="#table"><i>C</i>行前沙盘</a>
+    <a href="#map"><span data-icon="map"></span>大地图</a>
+  </nav>
+  <button data-act="review" class="review"><span data-icon="pen"></span>写反馈</button>
+</header>
+<main>
+  <div id="player">
+    <section id="stage" aria-label="交互提案" tabindex="-1"></section>
+    <div id="controls">
+      <button data-act="sound" aria-label="交互音效" aria-pressed="false" title="交互音效"></button>
+      <button data-act="reset" aria-label="重来" title="重来" data-icon="reset"></button>
+      <button data-act="full" aria-label="全屏" title="全屏" data-icon="full"></button>
+    </div>
+    <div id="announce" role="status"></div>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  </div>
+  <div class="bar">
+    <span class="version">交互提案</span><span id="tip"></span>
+    <div><button data-act="before"><span data-icon="compare"></span>原版对照</button><a href="./#audit">审阅手册 <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <p class="fine">概念原型 · 不读写存档<span>切换方案可保留各自的选择。横屏或全屏查看更接近游戏视野。</span></p>
+</main>
+<noscript>请启用 JavaScript 以操作大厅提案。</noscript>
+</body></html>
