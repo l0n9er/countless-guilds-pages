@@ -1538,7 +1538,8 @@ function qixiaTrail(t){
  if(html)$('.reader aside .features').insertAdjacentHTML('afterend','<div class="qLinks">'+html+'</div>')
 }
 const auditGroups=[
- ['本轮改动','东鱼市不必等人。临时守位交还后继续作战。远征回款计入当月履约。',['soup','resume','books','year']],
+ ['同一位伙伴 · 从整备到签收','同一份公会进度。先看塞拉的入口，再跟罗恩去旧桥。最后对照林地巡防中的双星与飞刃。',['link-sera', 'link-ron', 'link-gear', 'link-skills', 'link-ultimate', 'link-order', 'link-map', 'link-joined', 'link-deploy', 'link-battle', 'link-pay', 'link-journal', 'link-chart', 'link-back', 'link-report', 'link-mark', 'link-chain', 'link-trained']],
+ ['上轮 · 交还与入账','东鱼市不必等人。临时守位交还后继续作战。远征回款计入当月履约。',['soup','resume','books','year']],
  ['仍需调整','飞蹄城同一个柜台，早上能取的回礼中午就消失。再看委托和结算，哪些信息适合收进详情？',['relay-morning','relay-noon','guild-default','outcome']],
  ['地区同伴 · 终结技','每人两招。同帧切换前后版本，听出手和命中。固定触发的战场片段，仍缺专属动作原画。',inventory.filter(t=>t.id.startsWith('asset-audit-finish-')).map(t=>t.id.slice('asset-audit-'.length))],
  ['居民动作','常规画质下停在面包炉前。两段实录均按每秒 24 帧采集。',['gait4','gait5','pace4','pace5']],
@@ -1549,7 +1550,7 @@ const auditGroups=[
 const auditItems=auditGroups.flatMap(([, ,keys])=>keys.map(k=>byId.get('asset-audit-'+k)))
 for(const t of auditItems){
  const key=t.id.slice('asset-audit-'.length)
- const names=key.startsWith('finish-')?['当前','改动前','命中画面']:key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
+ const names=key==='link-sera'?['当前','小窗大字','改动前']:key.startsWith('finish-')?['当前','改动前','命中画面']:key==='soup'?['当前','已舍弃的等待方案']:['books','year'].includes(key)?['当前','改动前','小窗大字']:['常规','小窗大字']
  if(t.views.length>1)t.views.forEach((v,i)=>v.name=names[i])
 }
 function auditFront(tile,head){
